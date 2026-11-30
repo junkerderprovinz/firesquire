@@ -13,7 +13,7 @@ const de = JSON.parse(read('lang/de.json'));
 function hubTest(hubs, answers, lang = 'en') {
   const code = `require '${LIB}';
 $calls = array();
-$run = function ($args) use (&$calls) { $calls[] = $args; $a = json_decode('${JSON.stringify(answers).replace(/'/g, "\'")}', true); $id = $args[5] ?? ''; return array_key_exists($id, $a) ? $a[$id] : array(1, '', 'gone'); };
+$run = function ($args) use (&$calls) { $calls[] = $args; $a = json_decode('${JSON.stringify(answers).replace(/[\\']/g, '\\$&')}', true); $id = $args[5] ?? ''; return array_key_exists($id, $a) ? $a[$id] : array(1, '', 'gone'); };
 $took = fs_hub_test(${JSON.stringify(hubs)}, '/tmp/fortress', '${lang}', $run);
 echo json_encode(array('took' => $took, 'calls' => $calls));`;
   return JSON.parse(execFileSync('php', ['-r', code], { encoding: 'utf8' }));
@@ -32,6 +32,7 @@ ok('a hub that is off is skipped for the next', r.took === true && r.calls.lengt
 r = hubTest(['t1'], { t1: [0, '{"error":"hub_off"}', ''] });
 ok('no hub that takes it is no hub', r.took === false);
 ok('without a hub nothing is asked', hubTest([], {}).calls.length === 0);
+ok('an answer with a quote and a backslash reaches the stand-in whole', hubTest(['t1'], { t1: [0, '{"taken":true,"note":"it\'s C:\\\\x"}', ''] }).took === true);
 
 ok('it links to FireSquire\'s settings by the page\'s path', JSON.parse(hubTest(['t1'], { t1: [0, '{"taken":true}', ''] }).calls[0][7]).link === '/Settings/FireSquireTools');
 const lang = (env) => execFileSync('php', ['-r', `require '${LIB}'; echo fs_ui_lang();`], { encoding: 'utf8', env: { ...process.env, ...env } });
