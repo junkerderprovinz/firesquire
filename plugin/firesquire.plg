@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.5.5">
+<!ENTITY version   "1.5.6">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,18 @@
 </ICON>
 
   <CHANGES>
+## 1.5.6
+🎨 **Design**
+- **Built on GlimStone 5.0.3.** In the report a group of findings has a plain title, and the button to the page that fixes a finding stays on its card instead of appearing under the pointer.
+- **Health areas are rows without lines** under TowerTorch. A row lights up under the pointer, and the state's words stand in a quiet grey beside its coloured light.
+- **An empty channel list shows the bell over one muted line,** and a button you can't press yet keeps a faint fill and dims its words.
+
+⚡ **Improved**
+- **Fortress helpers 1.3.9.** A message of several lines reaches Unraid's notifications in full. Your fortress membership, channels and settings carry over as they are.
+
+🐛 **Fixed**
+- **A channel's test shows how it went on its button** under TowerTorch, as a soft green or red. The settings page's own button colour covered it.
+
 ## 1.5.5
 🎨 **Design**
 - **Built on GlimStone 4.9.2,** each notification channel stands in one row with its switch, Send a test, Edit and Remove. The switch saves right away, a test shows how it went on its button and in the channel's line, and a channel without an address says so.
