@@ -344,9 +344,11 @@ html.tt-popups-on .fs-v-word { font-size: 2.5rem; letter-spacing: .02em; line-he
    TowerTorch's, whose tokens only recolour them. The cards stand by level,
    each group under its name. */
 .fs-level { margin-top: 16px; }
+/* A group's title is plain text at 15px: letter-spaced capitals belong to
+   the notch alone. */
 .fs-level-h {
   margin: 0 0 8px; padding: 0; border: 0;
-  color: color-mix(in srgb, var(--fs-text) 35%, var(--fs-dim)); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--fs-text); font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: normal; text-transform: none;
 }
 .fs-f { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: var(--fs-r-card); background: var(--fs-card); }
 .fs-f + .fs-f { margin-top: 8px; }
@@ -367,19 +369,14 @@ html.tt-popups-on .fs-st-fail { --fs-st: var(--tt-err, #ff8389); }
 html.tt-popups-on .fs-st-warn .fs-f-ic { color: var(--tt-warn-fg, #161616); }
 html.tt-popups-on .fs-st-fail .fs-f-ic { color: var(--tt-err-fg, #161616); }
 html.tt-popups-on .fs-st-info .fs-f-ic { color: var(--fs-ground); }
-/* The way to the page that can fix a finding shows on its card under the
-   pointer or the focus, and always on a touch screen. */
-.fs-f-act { flex: none; opacity: 0; }
-.fs-f:is(:hover, :focus-within) .fs-f-act { opacity: 1; }
-@media (hover: none) { .fs-f-act { opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) {
-  .fs-f-act { transition: opacity var(--tt-motion-control-dur, 0s); }
-}
+/* The way to the page that can fix a finding stays in view on its card, as
+   a list row's action does, so nobody has to find it with the pointer. */
+.fs-f-act { flex: none; }
 .fs-win a.fs-f-go {
   display: inline-flex; align-items: center; gap: .45em; min-height: 28px; padding: 4px 12px; border-radius: var(--fs-r-ctl);
   background: var(--fs-chip); color: var(--fs-text); font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none;
 }
-html.tt-popups-on :is(.fs-level-h, .fs-win a.fs-f-go) { font-size: var(--tt-text-meta, 12px); }
+html.tt-popups-on .fs-win a.fs-f-go { font-size: var(--tt-text-meta, 12px); }
 .fs-win a.fs-f-go:hover { background: var(--fs-hue, var(--fs-head)); color: var(--fs-hue-ink, var(--fs-head-ink)); }
 html.tt-popups-on .fs-win a.fs-f-go:is(:hover, :focus-visible) { background: var(--tt-hover, color-mix(in srgb, var(--fs-chip), var(--fs-btn-tint) 22%)); color: var(--fs-text); }
 html.tt-popups-on .fs-win a.fs-f-go:is(:hover, :focus-visible) .fs-btn-g { color: var(--fs-btn-tint); }

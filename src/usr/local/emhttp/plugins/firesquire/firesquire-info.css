@@ -272,20 +272,29 @@ html.tt-popups-on .fs-win .fs-copy { align-self: center; }
   #fs-info a.fs-ver:focus-visible { color: var(--fs-link) !important; outline: var(--tt-focus-ring-width, 2px) solid var(--fs-focus) !important; outline-offset: 2px !important; }
   /* TowerTorch makes every button on a settings page an accent pill. Here a
      button has rounded corners, the run button keeps the accent at the size
-     of a key, and the way to the Plugins tab keeps it at the usual size. */
+     of a key, and the way to the Plugins tab keeps it at the usual size. This
+     layer comes before the channel card's, so the fill leaves a test's
+     outcome to the card. */
   html.tt-popups-on #fs-info .fs-btn {
     --fs-btn-ground: color-mix(in srgb, var(--tt-text, #e6e6e6) 18%, var(--fs-card));
     min-width: 0 !important; height: 32px !important; margin: 0 !important; padding: 0 14px !important;
     border: none !important; border-radius: var(--fs-r-ctl) !important; box-shadow: none !important;
-    background: var(--fs-btn-ground) !important; color: var(--tt-text, #e6e6e6) !important;
     font-size: var(--tt-text-body, 14px) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: normal !important;
   }
-  html.tt-popups-on #fs-info .fs-btn:not(.fs-acc):not(:disabled):is(:hover, :focus-visible) { background: var(--tt-hover, color-mix(in srgb, var(--fs-btn-ground), var(--fs-btn-tint) 22%)) !important; color: var(--tt-text, #e6e6e6) !important; }
-  html.tt-popups-on #fs-info .fs-btn:not(.fs-acc):not(:disabled):is(:hover, :focus-visible) .fs-btn-g { color: var(--fs-btn-tint) !important; }
-  html.tt-popups-on #fs-info .fs-btn.fs-acc:hover { box-shadow: inset 0 0 0 100vmax var(--tt-hover-wash, rgba(230, 230, 230, .15)) !important; }
+  html.tt-popups-on #fs-info .fs-btn:not(.glim-nc-tone-ok, .glim-nc-tone-bad) { background: var(--fs-btn-ground) !important; color: var(--tt-text, #e6e6e6) !important; }
+  html.tt-popups-on #fs-info .fs-btn:not(.fs-acc):not(:disabled):not(.glim-nc-tone-ok, .glim-nc-tone-bad):is(:hover, :focus-visible) { background: var(--tt-hover, color-mix(in srgb, var(--fs-btn-ground), var(--fs-btn-tint) 22%)) !important; color: var(--tt-text, #e6e6e6) !important; }
+  html.tt-popups-on #fs-info .fs-btn:not(.fs-acc):not(:disabled):not(.glim-nc-tone-ok, .glim-nc-tone-bad):is(:hover, :focus-visible) .fs-btn-g { color: var(--fs-btn-tint) !important; }
+  html.tt-popups-on #fs-info .fs-btn.fs-acc:not(:disabled):hover { box-shadow: inset 0 0 0 100vmax var(--tt-hover-wash, rgba(230, 230, 230, .15)) !important; }
   html.tt-popups-on #fs-info .fs-btn.fs-acc {
     background: var(--tt-rbaccent, var(--tt-accent, #FCC419)) !important; color: var(--tt-rbaccent-text, var(--tt-accent-text, #161616)) !important;
   }
+  /* A disabled button keeps a faint wash and dims only its words, so the
+     accent button does not turn murky while its check runs. */
+  html.tt-popups-on #fs-info .fs-btn:disabled {
+    background: color-mix(in srgb, var(--tt-text, #e6e6e6) 6%, transparent) !important; color: color-mix(in srgb, var(--tt-text, #e6e6e6) 38%, transparent) !important;
+    opacity: 1 !important; cursor: not-allowed !important;
+  }
+  html.tt-popups-on #fs-info .fs-btn:disabled .fs-btn-g { color: inherit !important; }
   html.tt-popups-on #fs-info .fs-btn.fs-key { height: 40px !important; padding: 0 18px !important; }
   html.tt-popups-on:is([data-tt-labels-buttons="glyph"], [data-tt-labels-buttons="reactive"]) #fs-info .fs-btn { padding: 0 9px !important; }
   html.tt-popups-on:is([data-tt-labels-buttons="glyph"], [data-tt-labels-buttons="reactive"]) #fs-info .fs-btn.fs-key { padding: 0 12px !important; }
@@ -321,6 +330,14 @@ html.tt-popups-on #fs-info .fs-key .fs-btn-g svg { width: 1rem; height: 1rem; }
 [dir="rtl"] #fs-info .fs-finding { padding: 3px 16px 3px 0; }
 #fs-info .fs-finding::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--fs-l); }
 #fs-info .fs-card-config .fs-findings { padding-inline-start: 0; }
+/* Under TowerTorch an area is a list row: no line between the rows, a light
+   under the pointer, and its state a mark in the state's colour beside
+   neutral words. */
+html.tt-popups-on #fs-info .fs-area { border-top: none; }
+html.tt-popups-on #fs-info .fs-area-sum { padding-inline: 8px; border-radius: var(--fs-r-ctl); }
+html.tt-popups-on #fs-info .fs-area-sum:hover { background: var(--tt-hover, var(--fs-chip)); }
+html.tt-popups-on #fs-info .fs-area-word { color: var(--fs-dim); font-weight: 500; }
+html.tt-popups-on #fs-info .fs-area .fs-findings { padding-inline-start: 32px; }
 @media (max-width: 599px) {
   #fs-info .fs-days { order: 4; width: 100%; }
   #fs-info .fs-day { flex: 1 1 0; width: auto; }
