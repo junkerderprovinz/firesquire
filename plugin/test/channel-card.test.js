@@ -617,14 +617,16 @@ test("an empty list reads as GlimStone's quiet empty state over the foot with Ad
   assert.match(css, /\.glim-nc-foot \{ display: flex; flex-wrap: wrap; justify-content: flex-end;/);
 });
 
-test("a test's outcome is a wash of its state under the state's ink, on a row and in the window", () => {
+test("a test's outcome is a wash of its state under words drawn toward the text, on a row and in the window", () => {
   const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');
   const layer = css.slice(css.indexOf('@layer glim-notify-card'));
   for (const [tone, ink] of [['ok', 'ok'], ['bad', 'err']]) {
     const wash = (pct) => `color-mix\\(in srgb, var\\(--nc-${ink}\\) ${pct}%, transparent\\)`;
-    assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)}; color: var\\(--nc-${ink}\\); \\}`), tone);
+    // The red alone stands 3.3:1 on its wash over a light row; a share of the text lifts it past 4.5:1.
+    const words = `color-mix\\(in oklab, var\\(--nc-${ink}\\) 60%, currentColor\\)`;
+    assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)}; color: ${words}; \\}`), tone);
     assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\):not\\(:disabled\\) \\{ background: ${wash(26)}; \\}`), tone);
-    assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)} !important; color: var\\(--nc-${ink}\\) !important; \\}`), tone);
+    assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)} !important; color: ${words} !important; \\}`), tone);
     assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\) \\{ background: ${wash(26)} !important; \\}`), tone);
   }
   assert.doesNotMatch(css, /tone-bad\) \{ color: #161616/, 'no solid state button with dark words');
