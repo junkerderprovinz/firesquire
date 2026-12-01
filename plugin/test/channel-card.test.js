@@ -630,7 +630,10 @@ test("a test's outcome is a wash of its state under words drawn toward the shade
     assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\) \\{ background: ${wash(26)} !important; \\}`), tone);
   }
   assert.doesNotMatch(css, /tone-bad\) \{ color: #161616/, 'no solid state button with dark words');
-  const block = (sel) => (new RegExp('^' + sel.replace(/[.()]/g, '\\$&') + ' \\{[^}]*\\}', 'm').exec(css) || [''])[0];
+  const block = (sel) => {
+    const at = css.indexOf('\n' + sel + ' {');
+    return at < 0 ? '' : css.slice(at, css.indexOf('}', at) + 1);
+  };
   assert.match(block('.glim-nc'), /--nc-shade: currentColor;/, 'the shade is the text colour');
   assert.match(block('.glim-nc-wins'), /--nc-shade: currentColor;/, 'in the window too');
   // Unraid's azure text is a light blue grey, which would pull the words lighter.
