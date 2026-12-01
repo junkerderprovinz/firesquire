@@ -617,19 +617,25 @@ test("an empty list reads as GlimStone's quiet empty state over the foot with Ad
   assert.match(css, /\.glim-nc-foot \{ display: flex; flex-wrap: wrap; justify-content: flex-end;/);
 });
 
-test("a test's outcome is a wash of its state under words drawn toward the text, on a row and in the window", () => {
+test("a test's outcome is a wash of its state under words drawn toward the shade, on a row and in the window", () => {
   const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');
   const layer = css.slice(css.indexOf('@layer glim-notify-card'));
   for (const [tone, ink] of [['ok', 'ok'], ['bad', 'err']]) {
     const wash = (pct) => `color-mix\\(in srgb, var\\(--nc-${ink}\\) ${pct}%, transparent\\)`;
-    // The red alone stands 3.3:1 on its wash over a light row; a share of the text lifts it past 4.5:1.
-    const words = `color-mix\\(in oklab, var\\(--nc-${ink}\\) 60%, currentColor\\)`;
+    // The red alone stands 3.3:1 on its wash over a light row; a share of the shade lifts it past 4.5:1.
+    const words = `color-mix\\(in oklab, var\\(--nc-${ink}\\) 60%, var\\(--nc-shade\\)\\)`;
     assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)}; color: ${words}; \\}`), tone);
     assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\):not\\(:disabled\\) \\{ background: ${wash(26)}; \\}`), tone);
     assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)} !important; color: ${words} !important; \\}`), tone);
     assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\) \\{ background: ${wash(26)} !important; \\}`), tone);
   }
   assert.doesNotMatch(css, /tone-bad\) \{ color: #161616/, 'no solid state button with dark words');
+  const block = (sel) => (new RegExp('^' + sel.replace(/[.()]/g, '\\$&') + ' \\{[^}]*\\}', 'm').exec(css) || [''])[0];
+  assert.match(block('.glim-nc'), /--nc-shade: currentColor;/, 'the shade is the text colour');
+  assert.match(block('.glim-nc-wins'), /--nc-shade: currentColor;/, 'in the window too');
+  // Unraid's azure text is a light blue grey, which would pull the words lighter.
+  assert.match(block('html:is(.Theme--white, .Theme--azure) .glim-nc'), /--nc-shade: #1c1b1b;/, 'a light theme leans on a dark shade');
+  assert.match(block('html:is(.Theme--white, .Theme--azure):not(.tt-popups-on) .glim-nc-wins'), /--nc-shade: #1c1b1b;/, 'in the window too');
 });
 
 test('a disabled window button keeps a faint wash and dims only its words', () => {

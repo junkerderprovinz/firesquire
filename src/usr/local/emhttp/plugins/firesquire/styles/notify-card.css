@@ -7,6 +7,7 @@
  * window a filled ground one step above it. */
 
 .glim-nc {
+  --nc-shade: currentColor;
   --nc-sub: color-mix(in srgb, currentColor 5%, transparent);
   --nc-field: color-mix(in srgb, currentColor 9%, transparent);
   --nc-field-focus: color-mix(in srgb, currentColor 14%, transparent);
@@ -33,6 +34,7 @@
   display: flex; flex-direction: column; gap: 10px; margin-top: 10px;
 }
 html:is(.Theme--white, .Theme--azure) .glim-nc {
+  --nc-shade: #1c1b1b;
   --nc-ok: #0a4a1e;
   --nc-err: #a2191f;
   --brand-discord-0: #5865F2;
@@ -192,6 +194,7 @@ html.tt-popups-on .glim-nc {
    colours, as the fortress card's windows do: Unraid's theme on its own, and
    with the theme plugin a window that stays dark on every theme. */
 .glim-nc-wins {
+  --nc-shade: currentColor;
   --nc-w-ground: var(--background-color, #1c1b1b);
   --nc-w-raised: color-mix(in srgb, currentColor 12%, transparent);
   --nc-w-raised-hover: color-mix(in srgb, currentColor 20%, transparent);
@@ -221,6 +224,7 @@ html.tt-popups-on .glim-nc {
   color: var(--nc-w-ink); font-size: 14px; line-height: 1.45;
 }
 html:is(.Theme--white, .Theme--azure):not(.tt-popups-on) .glim-nc-wins {
+  --nc-shade: #1c1b1b;
   --nc-ok: #0a4a1e;
   --nc-err: #a2191f;
   --brand-discord-0: #5865F2;
@@ -423,12 +427,13 @@ html.tt-popups-on[data-oled]:is(.Theme--black, .Theme--gray) .glim-nc-wins {
 .glim-nc-wins button.glim-nc-win-btn:disabled { background: color-mix(in srgb, var(--nc-w-ink) 6%, transparent); color: color-mix(in srgb, var(--nc-w-ink) 38%, transparent); cursor: not-allowed; }
 .glim-nc-wins button.glim-nc-win-btn[aria-busy="true"] { opacity: .7; cursor: progress; }
 /* A test that ran wears its outcome as a wash of its state, as GlimStone
-   draws a state button. Its words take a share of the text colour, which
-   darkens them on a light ground and lightens them on a dark one, as
-   GlimStone's state text does, so they hold 4.5:1 on the wash. */
-.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok { background: color-mix(in srgb, var(--nc-ok) 17%, transparent); color: color-mix(in oklab, var(--nc-ok) 60%, currentColor); }
+   draws a state button. Its words take a share of the shade, the text
+   colour or a dark tone on Unraid's light themes, whose blue grey text would
+   lighten them. That darkens them on a light ground and lightens them on a
+   dark one, as GlimStone's state text does, so they hold 4.5:1 on the wash. */
+.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok { background: color-mix(in srgb, var(--nc-ok) 17%, transparent); color: color-mix(in oklab, var(--nc-ok) 60%, var(--nc-shade)); }
 .glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--nc-ok) 26%, transparent); }
-.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad { background: color-mix(in srgb, var(--nc-err) 17%, transparent); color: color-mix(in oklab, var(--nc-err) 60%, currentColor); }
+.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad { background: color-mix(in srgb, var(--nc-err) 17%, transparent); color: color-mix(in oklab, var(--nc-err) 60%, var(--nc-shade)); }
 .glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--nc-err) 26%, transparent); }
 .glim-nc-wins button.glim-nc-win-btn:focus-visible { outline: 2px solid var(--nc-w-focus); outline-offset: 2px; }
 html.tt-popups-on .glim-nc-wins button.glim-nc-win-btn:not(.glim-nc-key, .glim-nc-tone-ok, .glim-nc-tone-bad):is(:hover, :focus-visible):not(:disabled) .glim-nc-g { color: var(--nc-w-head); }
@@ -464,9 +469,9 @@ html.tt-popups-on .glim-nc-wins button.glim-nc-win-btn:not(.glim-nc-key, .glim-n
   html.tt-popups-on .glim-nc .glim-nc-conn-actions button.glim-nc-btn:not(:disabled, .glim-nc-tone-ok, .glim-nc-tone-bad):is(:hover, :focus-visible) {
     background: var(--nc-accent) !important; color: var(--nc-accent-ink) !important;
   }
-  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-ok { background: color-mix(in srgb, var(--nc-ok) 17%, transparent) !important; color: color-mix(in oklab, var(--nc-ok) 60%, currentColor) !important; }
+  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-ok { background: color-mix(in srgb, var(--nc-ok) 17%, transparent) !important; color: color-mix(in oklab, var(--nc-ok) 60%, var(--nc-shade)) !important; }
   .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-ok:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--nc-ok) 26%, transparent) !important; }
-  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-bad { background: color-mix(in srgb, var(--nc-err) 17%, transparent) !important; color: color-mix(in oklab, var(--nc-err) 60%, currentColor) !important; }
+  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-bad { background: color-mix(in srgb, var(--nc-err) 17%, transparent) !important; color: color-mix(in oklab, var(--nc-err) 60%, var(--nc-shade)) !important; }
   .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-bad:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--nc-err) 26%, transparent) !important; }
   .glim-nc-wins button.glim-nc-tile { border: none !important; }
   .glim-nc-wins button.glim-nc-search-clear {
