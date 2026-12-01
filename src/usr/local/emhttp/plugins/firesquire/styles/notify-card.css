@@ -58,10 +58,13 @@ html.tt-popups-on .glim-nc {
   --nc-accent-ink: var(--tt-accent-text, #161616);
 }
 .glim-nc *, .glim-nc *::before, .glim-nc *::after { box-sizing: border-box; }
-/* GlimStone's empty state inside a card, which is its surface: one quiet
-   line in the middle. Unraid justifies every paragraph, so the line centres
-   itself. */
-.glim-nc-empty { padding: 24px; }
+/* GlimStone's empty state inside a card, which is its surface: the bare
+   glyph over one title, both in the muted ink, compact and of one height, so
+   an empty card stands as tall as the next and does not read as a message.
+   Unraid justifies every paragraph, so the title centres itself. */
+.glim-nc-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 80px; padding: 6px 24px; }
+.glim-nc-empty-glyph { display: inline-flex; color: var(--nc-dim); }
+.glim-nc-empty-glyph svg { display: block; width: 20px; height: 20px; }
 .glim-nc .glim-nc-empty-title { margin: 0; color: var(--nc-dim); font-size: 14px; line-height: 20px; text-align: center; }
 
 /* A channel as GlimStone's ConnectionRow: a flat group on the well's surface
@@ -91,11 +94,11 @@ html.tt-popups-on .glim-nc {
 .glim-nc input.glim-nc-sw {
   -webkit-appearance: none; appearance: none; position: relative; flex: none; vertical-align: middle;
   width: 44px; height: 24px; margin: 0; padding: 0; border: none; border-radius: 9999px;
-  background: var(--nc-track); cursor: pointer; transition: background-color .12s;
+  background: var(--nc-track); cursor: pointer; transition: background-color var(--tt-motion-control-dur, 120ms);
 }
 .glim-nc input.glim-nc-sw::before {
   content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
-  border-radius: 9999px; background: #fff; transition: left .15s;
+  border-radius: 9999px; background: #fff; transition: left var(--tt-motion-control-dur, 150ms);
 }
 .glim-nc input.glim-nc-sw:checked { background: var(--nc-on); }
 .glim-nc input.glim-nc-sw:checked::before { left: 23px; background: var(--nc-on-ink); }
@@ -417,13 +420,14 @@ html.tt-popups-on[data-oled]:is(.Theme--black, .Theme--gray) .glim-nc-wins {
 .glim-nc-wins button.glim-nc-win-btn:is(:hover, :focus-visible):not(:disabled) { background: var(--nc-w-hover); }
 .glim-nc-wins button.glim-nc-win-btn.glim-nc-key { background: var(--nc-w-head); color: var(--nc-w-head-ink); }
 .glim-nc-wins button.glim-nc-win-btn.glim-nc-key:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--nc-w-head), #000 12%); }
-.glim-nc-wins button.glim-nc-win-btn:disabled { opacity: .5; cursor: default; }
+.glim-nc-wins button.glim-nc-win-btn:disabled { background: color-mix(in srgb, var(--nc-w-ink) 6%, transparent); color: color-mix(in srgb, var(--nc-w-ink) 38%, transparent); cursor: not-allowed; }
 .glim-nc-wins button.glim-nc-win-btn[aria-busy="true"] { opacity: .7; cursor: progress; }
-.glim-nc-wins button.glim-nc-win-btn:is(.glim-nc-tone-ok, .glim-nc-tone-bad) { color: #161616; }
-.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok,
-.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok:is(:hover, :focus-visible):not(:disabled) { background: var(--nc-ok); }
-.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad,
-.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad:is(:hover, :focus-visible):not(:disabled) { background: var(--nc-err); }
+/* A test that ran wears its outcome as a wash of its state under the
+   state's own ink, as GlimStone draws a state button. */
+.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok { background: color-mix(in srgb, var(--nc-ok) 17%, transparent); color: var(--nc-ok); }
+.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-ok:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--nc-ok) 26%, transparent); }
+.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad { background: color-mix(in srgb, var(--nc-err) 17%, transparent); color: var(--nc-err); }
+.glim-nc-wins button.glim-nc-win-btn.glim-nc-tone-bad:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--nc-err) 26%, transparent); }
 .glim-nc-wins button.glim-nc-win-btn:focus-visible { outline: 2px solid var(--nc-w-focus); outline-offset: 2px; }
 html.tt-popups-on .glim-nc-wins button.glim-nc-win-btn:not(.glim-nc-key, .glim-nc-tone-ok, .glim-nc-tone-bad):is(:hover, :focus-visible):not(:disabled) .glim-nc-g { color: var(--nc-w-head); }
 
@@ -449,7 +453,7 @@ html.tt-popups-on .glim-nc-wins button.glim-nc-win-btn:not(.glim-nc-key, .glim-n
    well, as GlimStone 4.8.1 sets them, and the switch its distance from them.
    The theme plugin's hover ground would vanish into the row, so under the
    pointer a row's button fills with the accent, as GlimStone 4.9.2 has it.
-   A test that ran wears its outcome. */
+   A test that ran wears its outcome as a wash. */
 @layer glim-notify-card {
   .glim-nc button.glim-nc-btn { display: inline-flex !important; align-items: center !important; gap: 6px !important; border: none !important; }
   .glim-nc input.glim-nc-sw { margin: 0 !important; }
@@ -458,9 +462,10 @@ html.tt-popups-on .glim-nc-wins button.glim-nc-win-btn:not(.glim-nc-key, .glim-n
   html.tt-popups-on .glim-nc .glim-nc-conn-actions button.glim-nc-btn:not(:disabled, .glim-nc-tone-ok, .glim-nc-tone-bad):is(:hover, :focus-visible) {
     background: var(--nc-accent) !important; color: var(--nc-accent-ink) !important;
   }
-  .glim-nc .glim-nc-conn-actions button.glim-nc-btn:is(.glim-nc-tone-ok, .glim-nc-tone-bad) { color: #161616 !important; }
-  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-ok { background: var(--nc-ok) !important; }
-  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-bad { background: var(--nc-err) !important; }
+  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-ok { background: color-mix(in srgb, var(--nc-ok) 17%, transparent) !important; color: var(--nc-ok) !important; }
+  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-ok:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--nc-ok) 26%, transparent) !important; }
+  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-bad { background: color-mix(in srgb, var(--nc-err) 17%, transparent) !important; color: var(--nc-err) !important; }
+  .glim-nc .glim-nc-conn-actions button.glim-nc-btn.glim-nc-tone-bad:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--nc-err) 26%, transparent) !important; }
   .glim-nc-wins button.glim-nc-tile { border: none !important; }
   .glim-nc-wins button.glim-nc-search-clear {
     width: 22px !important; min-width: 0 !important; height: 22px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;

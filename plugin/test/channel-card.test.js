@@ -595,16 +595,55 @@ test('a removal the service refuses brings the channel back', async () => {
   assert.deepEqual(p.saved, [[false, en.nc_not_saved]]);
 });
 
-test("an empty list reads as GlimStone's empty state over the foot with Add", async () => {
+test("an empty list reads as GlimStone's quiet empty state over the foot with Add", async () => {
   const p = mounted([]);
   await settle();
   const root = p.el.children[0];
   assert.deepEqual(root.children.map((n) => n.className), ['glim-nc-empty', 'glim-nc-foot']);
+  const empty = root.byClass('glim-nc-empty')[0];
+  assert.deepEqual(empty.children.map((n) => n.className), ['glim-nc-empty-glyph', 'glim-nc-empty-title'], 'the glyph, then one title and no line under it');
+  assert.match(empty.children[0].html, /^<svg viewBox=/);
+  assert.equal(empty.children[0].getAttribute('aria-hidden'), 'true');
   assert.equal(root.byClass('glim-nc-empty-title')[0].text, en.nc_empty);
   assert.equal(root.byClass('glim-nc-foot')[0].children[0], p.el.byClass('glim-nc-add')[0]);
   const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');
-  assert.match(css, /\.glim-nc \.glim-nc-empty-title \{[^}]*text-align: center;/, 'the line centres itself, since Unraid justifies every paragraph');
+  assert.match(css, /\.glim-nc \.glim-nc-empty-title \{[^}]*color: var\(--nc-dim\);[^}]*text-align: center;/, 'the title is muted and centres itself, since Unraid justifies every paragraph');
+  assert.match(css, /\.glim-nc-empty \{[^}]*flex-direction: column;[^}]*min-height: 80px;/, 'an empty card is compact and of one height');
+  const glyph = /\.glim-nc-empty-glyph \{[^}]*\}/.exec(css);
+  assert.ok(glyph, 'the glyph has a rule');
+  assert.match(glyph[0], /color: var\(--nc-dim\);/, 'the glyph rests in the muted ink');
+  assert.doesNotMatch(glyph[0], /background/, 'no tile stands behind the glyph');
+  assert.match(css, /\.glim-nc-empty-glyph svg \{[^}]*width: 20px; height: 20px;/);
   assert.match(css, /\.glim-nc-foot \{ display: flex; flex-wrap: wrap; justify-content: flex-end;/);
+});
+
+test("a test's outcome is a wash of its state under the state's ink, on a row and in the window", () => {
+  const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');
+  const layer = css.slice(css.indexOf('@layer glim-notify-card'));
+  for (const [tone, ink] of [['ok', 'ok'], ['bad', 'err']]) {
+    const wash = (pct) => `color-mix\\(in srgb, var\\(--nc-${ink}\\) ${pct}%, transparent\\)`;
+    assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)}; color: var\\(--nc-${ink}\\); \\}`), tone);
+    assert.match(css, new RegExp(`\\.glim-nc-wins button\\.glim-nc-win-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\):not\\(:disabled\\) \\{ background: ${wash(26)}; \\}`), tone);
+    assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone} \\{ background: ${wash(17)} !important; color: var\\(--nc-${ink}\\) !important; \\}`), tone);
+    assert.match(layer, new RegExp(`\\.glim-nc \\.glim-nc-conn-actions button\\.glim-nc-btn\\.glim-nc-tone-${tone}:is\\(:hover, :focus-visible\\) \\{ background: ${wash(26)} !important; \\}`), tone);
+  }
+  assert.doesNotMatch(css, /tone-bad\) \{ color: #161616/, 'no solid state button with dark words');
+});
+
+test('a disabled window button keeps a faint wash and dims only its words', () => {
+  const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');
+  const rule = /\.glim-nc-wins button\.glim-nc-win-btn:disabled \{[^}]*\}/.exec(css);
+  assert.ok(rule, 'the disabled button has a rule');
+  assert.match(rule[0], /background: color-mix\(in srgb, var\(--nc-w-ink\) 6%, transparent\);/);
+  assert.match(rule[0], /color: color-mix\(in srgb, var\(--nc-w-ink\) 38%, transparent\);/);
+  assert.doesNotMatch(rule[0], /opacity/, 'the button does not turn see-through');
+});
+
+test('the switch moves on the motion tokens', () => {
+  const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');
+  assert.match(css, /\.glim-nc input\.glim-nc-sw \{[^}]*transition: background-color var\(--tt-motion-control-dur, 120ms\);/);
+  assert.match(css, /\.glim-nc input\.glim-nc-sw::before \{[^}]*transition: left var\(--tt-motion-control-dur, 150ms\);/);
+  assert.doesNotMatch(css, /transition: [a-z-]+ \.\d+s/, 'no transition keeps a time of its own');
 });
 
 test('the window buttons wear their glyphs before their words', async () => {
