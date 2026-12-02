@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.5.6">
+<!ENTITY version   "1.5.7">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,10 @@
 </ICON>
 
   <CHANGES>
+## 1.5.7
+🎨 **Design**
+- **Built on GlimStone 5.0.4.**
+
 ## 1.5.6
 🎨 **Design**
 - **Built on GlimStone 5.0.3.** In the report a group of findings has a plain title, and the button to the page that fixes a finding stays on its card instead of appearing under the pointer.
