@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.5.7">
+<!ENTITY version   "1.5.8">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -11,10 +11,10 @@
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/&pkg;">
 <!ENTITY plgPath   "/boot/config/plugins/&pkg;">
 <!ENTITY sha256 "4ddaf3a0a2ee64e6e6fc85722b5e509cdbe02452615f2848be323007656b7c56">
-<!ENTITY helperVer "v1.3.9">
+<!ENTITY helperVer "v1.4.0">
 <!ENTITY helperURL "https://github.com/junkerderprovinz/parleyport/releases/download/&helperVer;">
-<!ENTITY fortressSHA "dbe58c844c3f35e22e507abe42568ca8908d7d0e8af0572eb0ad83939168c4ec">
-<!ENTITY notifySHA "d2589d283878bfe9c7557c1d8c6cbdd4e3c8ac76f6d6139a2f64b31117e9f368">
+<!ENTITY fortressSHA "fd019d0b941c0f5acba854f0d3e5e868fc325575b53d2fbd1ac90d32ba28ac70">
+<!ENTITY notifySHA "f78ed0c608531fbdc56f0d53e4d5601f30b0259ab2d7b11ef8fd8d0fa99fc414">
 ]>
 
 <PLUGIN name="&name;"
@@ -32,6 +32,13 @@
 </ICON>
 
   <CHANGES>
+## 1.5.8
+⚡ **Improved**
+- **Fortress helpers 1.4.0 from ParleyPort.** Every call FireSquire makes to another app of your fortress is sealed to that app alone, with post-quantum keys. Apps that haven't moved up yet still answer as before. Your fortress membership, channels and settings carry over as they are.
+
+🐛 **Fixed**
+- **A new install loads the fortress and notify helpers again.** Their old download was gone, so a fresh FireSquire came without its Fortress card and its notifications.
+
 ## 1.5.7
 🎨 **Design**
 - **Built on GlimStone 5.0.4.**
