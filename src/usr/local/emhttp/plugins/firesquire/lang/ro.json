@@ -177,6 +177,8 @@
   "comp_hint": "Tot ce alcătuiește FireSquire sau aduce cu el, cu versiunea sa.",
   "comp_design": "Sistem de design",
   "comp_helpers": "Asistenții pentru fortăreață și notificări pe care FireSquire îi aduce cu el.",
+  "comp_yggdrasil": "Folosit când dispozitivele se conectează direct prin propriul tău releu.",
+  "comp_age": "Sigilează apelurile pentru dispozitivul căruia îi sunt destinate, cu chei post-cuantice.",
   "help_title": "Ajutor",
   "help_body": "Probleme, dorințe sau sugestii? Deschide liniștit un issue pe GitHub sau treci să saluți pe Discord.",
   "about_title": "Despre",

@@ -165,6 +165,8 @@
   "comp_hint": "Everything FireSquire is made of or brings along, with its version.",
   "comp_design": "Design system",
   "comp_helpers": "The fortress and notification helpers that FireSquire brings along.",
+  "comp_yggdrasil": "Used when devices connect directly through your own relay.",
+  "comp_age": "Seals calls for the device they are meant for, with post-quantum keys.",
   "help_title": "Help",
   "help_body": "Problems, wishes or suggestions? You're welcome to open an issue on GitHub, or come say hi on Discord.",
   "about_title": "About",

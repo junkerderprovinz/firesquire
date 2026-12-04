@@ -141,6 +141,8 @@
   "comp_hint": "FireSquire uygulamasının oluştuğu ya da beraberinde getirdiği her şey, sürümüyle.",
   "comp_design": "Tasarım sistemi",
   "comp_helpers": "FireSquire'ın beraberinde getirdiği kale ve bildirim yardımcıları.",
+  "comp_yggdrasil": "Cihazlar kendi aktarıcın üzerinden doğrudan bağlandığında kullanılır.",
+  "comp_age": "Çağrıları, gönderildikleri cihaz için kuantum sonrası anahtarlarla mühürler.",
   "help_title": "Yardım",
   "help_body": "Sorun, dilek ya da öneri mi var? GitHub'da bir issue açabilir ya da Discord'a uğrayıp merhaba diyebilirsin.",
   "about_title": "Hakkında",

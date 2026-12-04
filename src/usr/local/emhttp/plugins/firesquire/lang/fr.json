@@ -165,6 +165,8 @@
   "comp_hint": "Tout ce dont FireSquire est fait ou qu'il apporte, avec sa version.",
   "comp_design": "Système de design",
   "comp_helpers": "Les assistants de la forteresse et des notifications que FireSquire apporte avec lui.",
+  "comp_yggdrasil": "Utilisé quand des appareils se connectent directement via ton propre relais.",
+  "comp_age": "Scelle les appels pour l’appareil auquel ils sont destinés, avec des clés post-quantiques.",
   "help_title": "Aide",
   "help_body": "Un problème, une envie ou une idée ? N’hésite pas à ouvrir une issue sur GitHub, ou à passer dire bonjour sur Discord.",
   "about_title": "À propos",

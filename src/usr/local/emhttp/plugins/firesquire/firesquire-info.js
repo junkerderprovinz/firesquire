@@ -295,19 +295,31 @@
     });
   }
   /* GlimStone's Components card: every other version FireSquire brings along,
-     what each is in its (i), and GlimStone's row last. ParleyPort's helpers
-     come with the plugin's own release, so there is no switch to update them. */
+     what each is in its (i), the programs by name and GlimStone's row last.
+     ParleyPort's helpers come with the plugin's own release, so there is no
+     switch to update them. Yggdrasil and age are what the fortress helper
+     carries; a program it lists that FireSquire has no words for stays out. */
   function componentsCard(into) {
     var c = card(t("comp_title"), into, t("comp_hint")), list = el("ul", "fs-ver-rows");
-    var helpers = root.getAttribute("data-fs-helpers");
-    if (helpers) list.appendChild(componentRow("ParleyPort", t("comp_helpers"), version(helpers, PARLEYPORT_REPO)));
+    var helpers = root.getAttribute("data-fs-helpers"), rows = [];
+    var hints = { Yggdrasil: "comp_yggdrasil", age: "comp_age" };
+    if (helpers) rows.push({ name: "ParleyPort", li: componentRow("ParleyPort", t("comp_helpers"), version(helpers, PARLEYPORT_REPO)) });
+    JSON.parse(root.getAttribute("data-fs-components") || "[]").forEach(function (p) {
+      if (!hints[p.name]) return;
+      var lic = blank(el("a", "fs-ver-lic", p.license));
+      lic.href = p.licenseUrl;
+      rows.push({ name: p.name, li: componentRow(p.name, t(hints[p.name]), version(p.version, p.repoUrl), lic) });
+    });
+    rows.sort(function (a, b) { return a.name.localeCompare(b.name, "en", { sensitivity: "base" }); });
+    rows.forEach(function (r) { list.appendChild(r.li); });
     list.appendChild(componentRow("GlimStone", t("comp_design"), version(GLS_VER, GLS_REPO)));
     c.appendChild(list);
   }
-  function componentRow(name, hint, number) {
+  function componentRow(name, hint, number, licence) {
     var li = el("li", "fs-ver-row"), nm = el("span", "fs-ver-name");
     nm.appendChild(el("span", "fs-ver-part", name));
     nm.appendChild(UI.info(hint));
+    if (licence) nm.appendChild(licence);
     li.appendChild(nm);
     li.appendChild(number);
     return li;

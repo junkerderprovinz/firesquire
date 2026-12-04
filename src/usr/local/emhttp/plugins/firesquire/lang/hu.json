@@ -141,6 +141,8 @@
   "comp_hint": "Minden, amiből a(z) FireSquire áll, vagy amit magával hoz, a verziójával.",
   "comp_design": "Dizájnrendszer",
   "comp_helpers": "Az erőd és az értesítések segédprogramjai, amelyeket a FireSquire magával hoz.",
+  "comp_yggdrasil": "Akkor használatos, amikor az eszközök közvetlenül a saját relayeden keresztül kapcsolódnak.",
+  "comp_age": "Lepecsételi a hívásokat annak az eszköznek, amelynek szólnak, poszt-kvantum kulcsokkal.",
   "help_title": "Súgó",
   "help_body": "Problémád, kívánságod vagy ötleted van? Nyiss nyugodtan egy issue-t a GitHubon, vagy ugorj be köszönni a Discordon.",
   "about_title": "Névjegy",

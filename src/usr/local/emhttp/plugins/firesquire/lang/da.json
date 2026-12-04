@@ -162,6 +162,8 @@
   "comp_hint": "Alt, hvad FireSquire består af eller har med, med sin version.",
   "comp_design": "Designsystem",
   "comp_helpers": "Hjælperne til fæstningen og notifikationerne, som FireSquire har med.",
+  "comp_yggdrasil": "Bruges, når enheder forbindes direkte gennem dit eget relay.",
+  "comp_age": "Forsegler kald til den enhed, de er tiltænkt, med post-kvante-nøgler.",
   "help_title": "Hjælp",
   "help_body": "Problemer, ønsker eller forslag? Du er velkommen til at oprette et issue på GitHub eller kigge forbi og sige hej på Discord.",
   "about_title": "Om",

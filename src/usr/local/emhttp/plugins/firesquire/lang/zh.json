@@ -131,6 +131,8 @@
   "comp_hint": "FireSquire 由哪些部分组成或附带了什么，以及它们的版本。",
   "comp_design": "设计系统",
   "comp_helpers": "FireSquire 自带的堡垒与通知助手。",
+  "comp_yggdrasil": "设备通过你自己的中继直接相连时使用。",
+  "comp_age": "用后量子密钥为目标设备封存调用。",
   "help_title": "帮助",
   "help_body": "遇到问题、有愿望或建议？欢迎在 GitHub 上提 issue，或者来 Discord 打个招呼。",
   "about_title": "关于",

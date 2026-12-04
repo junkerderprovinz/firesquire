@@ -84,9 +84,15 @@ if (preg_match('/<!ENTITY\s+helperVer\s+"([^"]+)"/', $fsPlg, $fsM)) $fsHelperVer
 $fsWeb = '/usr/local/emhttp/plugins/firesquire';
 $fsFortress = is_executable("$fsWeb/fortress");
 $fsNotify = is_executable("$fsWeb/notify");
+// Yggdrasil and age for the Components card, as the fortress helper carries them.
+$fsComponents = '';
+if ($fsFortress) {
+  exec(escapeshellarg("$fsWeb/fortress") . ' components -json 2>/dev/null', $fsOut, $fsRc);
+  if ($fsRc === 0 && is_array(json_decode(implode('', $fsOut)))) $fsComponents = implode('', $fsOut);
+}
 ?>
 <link type="text/css" rel="stylesheet" href="<?autov('/plugins/firesquire/firesquire-info.css')?>">
-<div id="fs-info" data-fs-ver="<?=htmlspecialchars($fsVer, ENT_QUOTES)?>"<?=$fsFortress ? ' data-fs-fortress' : ''?><?=$fsNotify ? ' data-fs-notify' : ''?><?=($fsFortress || $fsNotify) && $fsHelperVer !== '' ? ' data-fs-helpers="' . htmlspecialchars($fsHelperVer, ENT_QUOTES) . '"' : ''?>></div>
+<div id="fs-info" data-fs-ver="<?=htmlspecialchars($fsVer, ENT_QUOTES)?>"<?=$fsFortress ? ' data-fs-fortress' : ''?><?=$fsNotify ? ' data-fs-notify' : ''?><?=($fsFortress || $fsNotify) && $fsHelperVer !== '' ? ' data-fs-helpers="' . htmlspecialchars($fsHelperVer, ENT_QUOTES) . '"' : ''?><?=$fsComponents !== '' ? ' data-fs-components="' . htmlspecialchars($fsComponents, ENT_QUOTES) . '"' : ''?>></div>
 <script src="<?autov('/plugins/firesquire/firesquire-marks.js')?>"></script>
 <script src="<?autov('/plugins/firesquire/firesquire-info.js')?>"></script>
 <script src="<?autov('/plugins/firesquire/firesquire-health.js')?>"></script>

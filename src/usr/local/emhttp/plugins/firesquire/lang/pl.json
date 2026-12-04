@@ -189,6 +189,8 @@
   "comp_hint": "Wszystko, z czego składa się FireSquire lub co przynosi ze sobą, z wersją.",
   "comp_design": "System projektowy",
   "comp_helpers": "Pomocnicy twierdzy i powiadomień, których FireSquire przynosi ze sobą.",
+  "comp_yggdrasil": "Używany, gdy urządzenia łączą się bezpośrednio przez twój własny przekaźnik.",
+  "comp_age": "Pieczętuje wywołania dla urządzenia, dla którego są przeznaczone, kluczami postkwantowymi.",
   "help_title": "Pomoc",
   "help_body": "Problemy, życzenia albo pomysły? Śmiało otwórz zgłoszenie na GitHub albo wpadnij się przywitać na Discordzie.",
   "about_title": "O wtyczce",

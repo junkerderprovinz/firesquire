@@ -165,6 +165,8 @@
   "comp_hint": "Alles waaruit FireSquire bestaat of wat het meebrengt, met de versie.",
   "comp_design": "Ontwerpsysteem",
   "comp_helpers": "De helpers voor de vesting en de meldingen die FireSquire meebrengt.",
+  "comp_yggdrasil": "Wordt gebruikt als apparaten rechtstreeks verbinden via je eigen relay.",
+  "comp_age": "Verzegelt aanroepen voor het apparaat waarvoor ze bedoeld zijn, met post-kwantumsleutels.",
   "help_title": "Hulp",
   "help_body": "Problemen, wensen of ideeën? Open gerust een issue op GitHub, of kom even hallo zeggen op Discord.",
   "about_title": "Over",

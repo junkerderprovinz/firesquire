@@ -15,6 +15,8 @@ const en = JSON.parse(read('lang/en.json'));
 const de = JSON.parse(read('lang/de.json'));
 // The helpers' version as the page reads it from the installed plugin file.
 const helperVer = /<!ENTITY helperVer "([^"]+)">/.exec(fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8'))[1];
+// What `fortress components -json` of those helpers prints.
+const helperComponents = fs.readFileSync(path.join(__dirname, 'fixtures', 'fortress-components.json'), 'utf8').trim();
 
 class N {
   constructor(tag, cls, txt) { this.tagName = tag.toUpperCase(); this.cls = new Set((cls || '').split(' ').filter(Boolean)); this.kids = []; this.attrs = {}; this.style = {}; this.on = {}; this._t = txt == null ? '' : String(txt); this.disabled = false; }
@@ -55,6 +57,7 @@ function load(L, opts) {
     },
   };
   const root = new N('div'); if (o.helpers) root.setAttribute('data-fs-helpers', o.helpers);
+  if (o.components) root.setAttribute('data-fs-components', o.components);
   const win = { csrf_token: 'tok', open: (u) => log.opened.push(u), location: { set href(v) { log.went.push(v); } } };
   class FormData { constructor() { this.f = []; } append(k, v) { this.f.push(k + '=' + v); } toString() { return this.f.join('&'); } }
   const consts = ['REPO', 'RELEASES_API', 'GLS_VER', 'GLS_REPO', 'PARLEYPORT_REPO', 'UPDATE_URL'].map((n) => (new RegExp('  var ' + n + ' = [^;]+;').exec(info) || [''])[0]).join('\n');
@@ -237,6 +240,29 @@ console.log('\nEvery version reads as text and opens its newest release');
     const into2 = bare.into(); bare.componentsCard(into2);
     ok('without the helpers, only GlimStone', into2.kids[0].all().filter((n) => n.cls.has('fs-ver-row')).length === 1);
     ok('and no switch, since everything ships with the plugin', !/comp_update|comp_auto/.test(info));
+  }
+
+  console.log('\nYggdrasil and age from the fortress helper');
+  {
+    const rowsOf = (s) => { const into = s.into(); s.componentsCard(into); return into.kids[0].all().filter((n) => n.cls.has('fs-ver-row')); };
+    const name = (r) => r.find('fs-ver-part').textContent;
+    const rows = rowsOf(load(en, { components: helperComponents }));
+    ok('the programs by name, GlimStone last', rows.map(name).join() === 'age,ParleyPort,Yggdrasil,GlimStone', rows.map(name).join());
+    const age = rows[0], ygg = rows[2];
+    ok('age shows the version the helper carries, opening age\'s newest release', age.kids[1].textContent === '1.4.0' && age.kids[1].href === 'https://github.com/FiloSottile/age/releases/latest');
+    ok('Yggdrasil shows the release its fork builds on, opening Yggdrasil\'s newest release', ygg.kids[1].textContent === '0.5.15' && ygg.kids[1].href === 'https://github.com/yggdrasil-network/yggdrasil-go/releases/latest');
+    const lic = (r) => r.find('fs-ver-lic');
+    ok('each names its licence with a link to the text', lic(age).textContent === 'BSD-3-Clause' && lic(age).href === 'https://github.com/FiloSottile/age/blob/main/LICENSE'
+      && lic(ygg).textContent === 'LGPL-3.0 with a linking exception' && lic(ygg).href === 'https://github.com/junkerderprovinz/parleyport/blob/main/kit/ygg/LICENSE.yggdrasil-go');
+    ok('the licence opens in a new tab', lic(age).target === '_blank' && lic(age).rel === 'noopener noreferrer');
+    ok('what each is stands in its (i), from FireSquire\'s own strings', age.find('fs-info').getAttribute('data-tip') === en.comp_age && ygg.find('fs-info').getAttribute('data-tip') === en.comp_yggdrasil);
+    const deRows = rowsOf(load(de, { components: helperComponents }));
+    ok('in German too', deRows[0].find('fs-info').getAttribute('data-tip') === de.comp_age && deRows[2].find('fs-info').getAttribute('data-tip') === de.comp_yggdrasil && de.comp_age !== en.comp_age);
+    ok('age seals the calls, since FireSquire keeps no logins of its own', en.comp_age === 'Seals calls for the device they are meant for, with post-quantum keys.' && en.comp_yggdrasil === 'Used when devices connect directly through your own relay.');
+    const other = '[{"name":"other","version":"v1.0.0","repoUrl":"https://example.org","license":"MIT","licenseUrl":"https://example.org/L"}]';
+    ok('a program the plugin has no words for stays out', rowsOf(load(en, { components: other })).map(name).join() === 'ParleyPort,GlimStone');
+    ok('without the helper\'s list, neither row', rowsOf(load(en)).map(name).join() === 'ParleyPort,GlimStone');
+    ok('the page asks the fortress helper for the list, only when it is there', /if \(\$fsFortress\) \{\s*exec\(escapeshellarg\("\$fsWeb\/fortress"\) \. ' components -json/.test(page) && /data-fs-components="/.test(page));
   }
   ok('the page reads the helpers\' version from the installed plugin file', /<!ENTITY\\s\+helperVer\\s\+"\(\[\^"\]\+\)"\//.test(page) && /data-fs-helpers="/.test(page));
 

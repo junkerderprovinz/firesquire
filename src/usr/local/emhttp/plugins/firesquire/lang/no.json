@@ -159,6 +159,8 @@
   "comp_hint": "Alt FireSquire består av eller har med seg, med versjon.",
   "comp_design": "Designsystem",
   "comp_helpers": "Hjelperne for festningen og varslene som FireSquire har med seg.",
+  "comp_yggdrasil": "Brukes når enheter kobles direkte gjennom ditt eget relay.",
+  "comp_age": "Forsegler kall til enheten de er ment for, med post-kvante-nøkler.",
   "help_title": "Hjelp",
   "help_body": "Problemer, ønsker eller forslag? Du må gjerne åpne en sak på GitHub eller stikke innom og si hei på Discord.",
   "about_title": "Om",

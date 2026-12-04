@@ -159,6 +159,8 @@
   "comp_hint": "Allt som FireSquire består av eller har med sig, med version.",
   "comp_design": "Designsystem",
   "comp_helpers": "Hjälparna för fästningen och aviseringarna som FireSquire har med sig.",
+  "comp_yggdrasil": "Används när enheter ansluter direkt via ditt eget relä.",
+  "comp_age": "Förseglar anrop till den enhet de är avsedda för, med postkvantnycklar.",
   "help_title": "Hjälp",
   "help_body": "Problem, önskemål eller förslag? Öppna gärna ett ärende på GitHub eller titta in och säg hej på Discord.",
   "about_title": "Om",

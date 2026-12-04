@@ -93,7 +93,12 @@ html.tt-popups-on #fs-info .fs-h .fs-info { margin-inline-start: 6px; color: inh
 /* on a narrow card a row breaks before its number, which keeps to the end */
 #fs-info .fs-ver-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
 #fs-info .fs-ver-row > .fs-ver { margin-inline-start: auto; }
-#fs-info .fs-ver-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+#fs-info .fs-ver-name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+/* a licence beside its program's name, quieter than the name */
+#fs-info a.fs-ver-lic { color: var(--fs-dim); font-size: 12px; text-decoration: none; }
+@media (hover: hover) {
+  #fs-info a.fs-ver-lic:hover { color: var(--fs-link); }
+}
 
 /* The README's buttons as TowerTorch draws them: the mark and the name at
    rest, the brand's own colour and one sheen under the pointer. */
@@ -270,6 +275,10 @@ html.tt-popups-on .fs-win .fs-copy { align-self: center; }
     #fs-info a.fs-ver:hover { color: var(--fs-link) !important; }
   }
   #fs-info a.fs-ver:focus-visible { color: var(--fs-link) !important; outline: var(--tt-focus-ring-width, 2px) solid var(--fs-focus) !important; outline-offset: 2px !important; }
+  #fs-info a.fs-ver-lic { color: var(--fs-dim) !important; filter: none !important; }
+  @media (hover: hover) {
+    #fs-info a.fs-ver-lic:hover { color: var(--fs-link) !important; }
+  }
   /* TowerTorch makes every button on a settings page an accent pill. Here a
      button has rounded corners, the run button keeps the accent at the size
      of a key, and the way to the Plugins tab keeps it at the usual size. This

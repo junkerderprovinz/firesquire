@@ -162,6 +162,8 @@
   "comp_hint": "Kaikki, mistä FireSquire koostuu tai mitä se tuo mukanaan, versioineen.",
   "comp_design": "Suunnittelujärjestelmä",
   "comp_helpers": "Linnoituksen ja ilmoitusten apuohjelmat, jotka FireSquire tuo mukanaan.",
+  "comp_yggdrasil": "Käytetään, kun laitteet yhdistyvät suoraan oman välityspalvelimesi kautta.",
+  "comp_age": "Sinetöi kutsut sille laitteelle, jolle ne on tarkoitettu, kvanttiturvallisilla avaimilla.",
   "help_title": "Ohje",
   "help_body": "Ongelmia, toiveita tai ehdotuksia? Avaa ihmeessä issue GitHubissa tai tule moikkaamaan Discordiin.",
   "about_title": "Tietoja",
