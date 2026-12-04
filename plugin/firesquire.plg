@@ -11,10 +11,10 @@
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/&pkg;">
 <!ENTITY plgPath   "/boot/config/plugins/&pkg;">
 <!ENTITY sha256 "794b80d04ebdf5c20e8733a380e51f9a28b22e799b9827571d1b986bf9cfa08a">
-<!ENTITY helperVer "v1.4.0">
+<!ENTITY helperVer "v1.4.1">
 <!ENTITY helperURL "https://github.com/junkerderprovinz/parleyport/releases/download/&helperVer;">
-<!ENTITY fortressSHA "fd019d0b941c0f5acba854f0d3e5e868fc325575b53d2fbd1ac90d32ba28ac70">
-<!ENTITY notifySHA "f78ed0c608531fbdc56f0d53e4d5601f30b0259ab2d7b11ef8fd8d0fa99fc414">
+<!ENTITY fortressSHA "5a73857b5fe40060367493772b37a4c8eb6fdf8839ec3d0596d8ad82ea805883">
+<!ENTITY notifySHA "cda8bd3a8a79974b105aff32d8b5b5663a71fef93afc439cab2873682ceb9f70">
 ]>
 
 <PLUGIN name="&name;"
