@@ -34,7 +34,7 @@
   <CHANGES>
 ## 1.5.8
 ⚡ **Improved**
-- **Fortress helpers 1.4.0 from ParleyPort.** Every call FireSquire makes to another app of your fortress is sealed to that app alone, with post-quantum keys. Apps that haven't moved up yet still answer as before. Your fortress membership, channels and settings carry over as they are.
+- **Calls to the other apps of your fortress are sealed with age.** FireSquire takes the Fortress helpers 1.4.0 from ParleyPort, so every call is sealed to the one app it is for, with post-quantum keys. Apps that haven't moved up yet still answer as before. Your fortress membership, channels and settings carry over as they are.
 
 🐛 **Fixed**
 - **A new install loads the fortress and notify helpers again.** Their old download was gone, so a fresh FireSquire came without its Fortress card and its notifications.
