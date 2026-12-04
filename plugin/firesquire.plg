@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.5.8">
+<!ENTITY version   "1.5.9">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,13 @@
 </ICON>
 
   <CHANGES>
+## 1.5.9
+✨ **Added**
+- **The Components card lists age and Yggdrasil.** Next to ParleyPort's helpers, each shows the version the fortress helper carries, a link to its licence and a short line on what it does. Without the fortress helper, both rows stay out.
+
+⚡ **Improved**
+- **Every call to the other apps of your fortress is sealed with age, the first one too.** FireSquire takes the Fortress helpers 1.4.1 from ParleyPort. Your fortress now has an age key of its own, so a first call to an app that reads age goes out sealed with post-quantum keys, even before FireSquire knows that app's own key. Apps on older helpers keep answering, and nobody has to join again.
+
 ## 1.5.8
 ⚡ **Improved**
 - **Calls to the other apps of your fortress are sealed with age.** FireSquire takes the Fortress helpers 1.4.0 from ParleyPort, so every call is sealed to the one app it is for, with post-quantum keys. Apps that haven't moved up yet still answer as before. Your fortress membership, channels and settings carry over as they are.
