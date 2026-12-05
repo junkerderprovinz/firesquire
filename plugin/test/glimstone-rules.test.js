@@ -45,7 +45,17 @@ ok('a disabled button stays as it is', tinted.length > 0 && tinted.every((r) => 
 {
   const lit = css.filter((r) => gated(r) && /:hover/.test(r.selector) && /background:\s*var\(--tt-hover, var\(--fs-(tab|chip)\)\)/.test(r.body)).map((r) => r.selector).join(' | ');
   ok('an idle tab lights in the hover too', /#fs-info \.fs-tab:not\(\[aria-selected="true"\]\):hover/.test(lit), lit);
-  ok('and so does a choice in a strip and a network', /\.fs-seg-opt:not\(\[aria-checked="true"\]\)/.test(lit) && /\.fs-net:not\(\[aria-selected="true"\]\)/.test(lit), lit);
+  ok('and so does a choice in a strip', /\.fs-seg-opt:not\(\[aria-checked="true"\]\)/.test(lit), lit);
+  const raised = css.find((r) => gated(r) && /\.fs-net:not\(\[aria-selected="true"\]\):hover/.test(r.selector));
+  ok('a network steps up to the raised hover', !!raised && /background:\s*var\(--tt-hover-raised, var\(--tt-hover, var\(--fs-chip\)\)\)/.test(raised.body), raised && raised.body);
+}
+{
+  const edge = css.find((r) => gated(r) && /:is\(\.fs-net, \.fs-coin\)$/.test(r.selector));
+  ok("the networks and the coins wear a button's edge", !!edge && /box-shadow:\s*var\(--tt-elev-control/.test(edge.body), edge && edge.body);
+  const picked = css.find((r) => gated(r) && /:is\(\.fs-net, \.fs-coin\)\[aria-selected="true"\]/.test(r.selector));
+  ok("the chosen one the accent's sheen and halo", !!picked && /background-image:\s*var\(--tt-light-sheen/.test(picked.body) && /var\(--tt-elev-accent[^;]*var\(--tt-light-halo/.test(picked.body), picked && picked.body);
+  const tile = css.find((r) => r.selector === '.fs-win .fs-coin' && !r.at.length);
+  ok("a coin rests in a button's fill", !!tile && /background:\s*var\(--fs-chip\)/.test(tile.body), tile && tile.body);
 }
 ok('Unraid\'s look keeps its own hover', css.some((r) => r.selector === '.fs-win button.fs-win-btn:hover' && /var\(--fs-head\)/.test(r.body)));
 

@@ -191,14 +191,15 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) #fs-info .fs-rbtn-unit:not(:h
 .fs-win .fs-copy { margin: 0; }
 .fs-copy-src { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
 
-/* The coins as square tiles, the mark half the tile. At rest each mark wears
-   its coin's colour; under the pointer the tile lights up in that colour and
-   the mark turns its ink, and the picked one keeps the page's colour. */
+/* The coins as square tiles, the mark half the tile, in a button's fill so
+   they read as something to press. At rest each mark wears its coin's colour;
+   under the pointer the tile lights up in that colour and the mark turns its
+   ink, and the picked one keeps the page's colour. */
 .fs-coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .fs-win .fs-coin {
   aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   min-width: 0; height: auto; margin: 0; padding: 0 8px;
-  border: none; border-radius: var(--fs-r-ctl); box-shadow: none; background: var(--fs-card); color: var(--fs-dim);
+  border: none; border-radius: var(--fs-r-ctl); box-shadow: none; background: var(--fs-chip); color: var(--fs-dim);
   font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-transform: none; cursor: pointer;
 }
 .fs-coin-mark { flex: none; display: flex; align-items: center; justify-content: center; height: 50%; color: var(--fs-coin); }
@@ -241,10 +242,17 @@ html.tt-popups-on #fs-info {
 html.tt-popups-on #fs-info .fs-tab[aria-selected="true"],
 html.tt-popups-on #fs-info .fs-tab[aria-selected="true"]:hover { background: var(--fs-hue, var(--fs-head)); color: var(--fs-hue-ink, var(--fs-head-ink)); }
 html.tt-popups-on .fs-tab .fs-tabico { color: var(--fs-hue, var(--tt-accent, #FCC419)); }
-/* An idle tab, a choice in a strip and a network lights in TowerTorch's hover,
-   as its own settings tabs and rows do. */
+/* An idle tab and a choice in a strip light in TowerTorch's hover, as its own
+   settings tabs and rows do. */
 html.tt-popups-on #fs-info .fs-tab:not([aria-selected="true"]):hover { background: var(--tt-hover, var(--fs-tab)); box-shadow: none; }
-html.tt-popups-on .fs-win :is(.fs-seg-opt:not([aria-checked="true"]), .fs-net:not([aria-selected="true"])):hover { background: var(--tt-hover, var(--fs-chip)); }
+html.tt-popups-on .fs-win .fs-seg-opt:not([aria-checked="true"]):hover { background: var(--tt-hover, var(--fs-chip)); }
+/* The networks and the coins wear a button's edge, and the chosen one the
+   sheen and halo of an accent button, so on a card of the same lightness they
+   still stand out. A network steps up to the raised hover, a coin keeps its
+   brand's colour. */
+html.tt-popups-on .fs-win :is(.fs-net, .fs-coin) { box-shadow: var(--tt-elev-control, none); }
+html.tt-popups-on .fs-win :is(.fs-net, .fs-coin)[aria-selected="true"] { background-image: var(--tt-light-sheen, none); box-shadow: var(--tt-elev-accent, 0 0 0 0 transparent), var(--tt-light-halo, 0 0 0 0 transparent); }
+html.tt-popups-on .fs-win .fs-net:not([aria-selected="true"]):hover { background: var(--tt-hover-raised, var(--tt-hover, var(--fs-chip))); }
 html.tt-popups-on .fs-tab[aria-selected="true"] .fs-tabico { color: inherit; }
 html.tt-popups-on .fs-win input.fs-amount {
   height: 32px; padding: 7px 10px; border: none; border-radius: var(--fs-r-ctl); box-shadow: none;
