@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.5.9">
+<!ENTITY version   "1.5.10">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,13 @@
 </ICON>
 
   <CHANGES>
+## 1.5.10
+🎨 **Design**
+- **Built on GlimStone 5.0.5.** The coins and networks in the crypto window look like buttons, so you can tell them apart from the card behind them. With TowerTorch's Glow or Stone light, the one you pick also catches the accent's sheen and glow.
+
+⚡ **Improved**
+- **A screen reader names each coin by the word on its tile first,** such as "BTC, Bitcoin".
+
 ## 1.5.9
 ✨ **Added**
 - **The Components card lists age and Yggdrasil.** Next to ParleyPort's helpers, each shows the version the fortress helper carries, a link to its licence and a short line on what it does. Without the fortress helper, both rows stay out.
