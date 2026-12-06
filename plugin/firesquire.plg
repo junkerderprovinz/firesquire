@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.5.10">
+<!ENTITY version   "1.6.0">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,16 @@
 </ICON>
 
   <CHANGES>
+## 1.6.0
+🎨 **Design**
+- **Built on GlimStone 5.0.5.** The coins and networks in the crypto window look like buttons, so you can tell them apart from the card behind them. With TowerTorch's Glow or Stone light, the one you pick also catches the accent's sheen and glow.
+
+⚡ **Improved**
+- **A screen reader names each coin by the word on its tile first,** such as "BTC, Bitcoin".
+
+🐛 **Fixed**
+- **Every server gets this update.** Unraid compares plugin versions as text, so the last release looked older than the one before it, and servers on that one never saw it. This release brings the same changes again.
+
 ## 1.5.10
 🎨 **Design**
 - **Built on GlimStone 5.0.5.** The coins and networks in the crypto window look like buttons, so you can tell them apart from the card behind them. With TowerTorch's Glow or Stone light, the one you pick also catches the accent's sheen and glow.
