@@ -33,107 +33,42 @@
 
   <CHANGES>
 ## 1.6.0
-🎨 **Design**
-- **Built on GlimStone 5.0.5.** The coins and networks in the crypto window look like buttons, so you can tell them apart from the card behind them. With TowerTorch's Glow or Stone light, the one you pick also catches the accent's sheen and glow.
-
-⚡ **Improved**
-- **A screen reader names each coin by the word on its tile first,** such as "BTC, Bitcoin".
-
-🐛 **Fixed**
-- **Every server gets this update.** Unraid compares plugin versions as text, so the last release looked older than the one before it, and servers on that one never saw it. This release brings the same changes again.
-
-## 1.5.10
-🎨 **Design**
-- **Built on GlimStone 5.0.5.** The coins and networks in the crypto window look like buttons, so you can tell them apart from the card behind them. With TowerTorch's Glow or Stone light, the one you pick also catches the accent's sheen and glow.
-
-⚡ **Improved**
-- **A screen reader names each coin by the word on its tile first,** such as "BTC, Bitcoin".
-
-## 1.5.9
-✨ **Added**
-- **The Components card lists age and Yggdrasil.** Next to ParleyPort's helpers, each shows the version the fortress helper carries, a link to its licence and a short line on what it does. Without the fortress helper, both rows stay out.
-
-⚡ **Improved**
-- **Every call to the other apps of your fortress is sealed with age, the first one too.** FireSquire takes the Fortress helpers 1.4.1 from ParleyPort. Your fortress now has an age key of its own, so a first call to an app that reads age goes out sealed with post-quantum keys, even before FireSquire knows that app's own key. Apps on older helpers keep answering, and nobody has to join again.
-
-## 1.5.8
-⚡ **Improved**
-- **Calls to the other apps of your fortress are sealed with age.** FireSquire takes the Fortress helpers 1.4.0 from ParleyPort, so every call is sealed to the one app it is for, with post-quantum keys. Apps that haven't moved up yet still answer as before. Your fortress membership, channels and settings carry over as they are.
-
-🐛 **Fixed**
-- **A new install loads the fortress and notify helpers again.** Their old download was gone, so a fresh FireSquire came without its Fortress card and its notifications.
-
-## 1.5.7
-🎨 **Design**
-- **Built on GlimStone 5.0.4.**
-
-## 1.5.6
-🎨 **Design**
-- **Built on GlimStone 5.0.3.** In the report a group of findings has a plain title, and the button to the page that fixes a finding stays on its card instead of appearing under the pointer.
-- **Health areas are rows without lines** under TowerTorch. A row lights up under the pointer, and the state's words stand in a quiet grey beside its coloured light.
-- **An empty channel list shows the bell over one muted line,** and a button you can't press yet keeps a faint fill and dims its words.
-
-⚡ **Improved**
-- **Fortress helpers 1.3.9.** A message of several lines reaches Unraid's notifications in full. Your fortress membership, channels and settings carry over as they are.
-
-🐛 **Fixed**
-- **A channel's test shows how it went on its button** under TowerTorch, as a soft green or red. The settings page's own button colour covered it.
-
-## 1.5.5
-🎨 **Design**
-- **Built on GlimStone 4.9.2,** each notification channel stands in one row with its switch, Send a test, Edit and Remove. The switch saves right away, a test shows how it went on its button and in the channel's line, and a channel without an address says so.
-- **A switch the service refuses opens the channel's form** with the reason, so you can fix the channel there.
-- **The schedule's time field shows its focus as a step in its fill** instead of a ring.
-
-⚡ **Improved**
-- **Fortress helpers 1.3.8.** A call to an app that is reconnecting goes through, an action runs once, and a renamed app shows up again at once. Your fortress membership, channels and settings carry over as they are.
-- **Send a test also works on a channel that is switched off.**
-
-🐛 **Fixed**
-- **The time field no longer wears Unraid's orange button frame** on a server without the theme plugin.
-
-🌐 **Translations**
-- **Edit, Switched off and No address yet in all 26 languages.**
-
-## 1.5.4
 ✨ **Added**
 - **Version in Info.** It shows FireSquire's number and where its updates stand, as Unraid's Plugins tab sees them. Check for updates runs Unraid's own check for FireSquire, and once a new version is out, Update in the Plugins tab takes you there. Until Unraid has checked, the card says Not checked yet.
 - **What's new opens in a window.** It shows the notes of the version you run, or of the new one while it waits in the Plugins tab, with a link to the release on GitHub.
-- **Components in Info.** The fortress helpers from ParleyPort and GlimStone each show their version, and the (i) beside each name says what it is.
+- **Components in Info.** The fortress helpers from ParleyPort, age, Yggdrasil and GlimStone each show their version, a link to their licence and a short line on what they do. age and Yggdrasil come with the fortress helper and stay out without it.
 
 🎨 **Design**
+- **Built on GlimStone 5.0.5.** The coins and networks in the crypto window look like buttons, so you can tell them apart from the card behind them. With TowerTorch's Glow or Stone light, the one you pick also catches the accent's sheen and glow.
 - **Info in four cards:** Version, Components, Help and About, in both looks.
 - **Version numbers are plain text.** A number opens its project's newest release and is easy to tap on a phone, and a long one moves under the name.
-- **GlimStone 4.9.0.**
+- **In the report a group of findings has a plain title,** and the button to the page that fixes a finding stays on its card instead of appearing under the pointer.
+- **Health areas are rows without lines** under TowerTorch. A row lights up under the pointer, and the state's words stand in a quiet grey beside its coloured light.
+- **Each notification channel stands in one row** with its switch, Send a test, Edit and Remove. The switch saves right away, a test shows how it went on its button and in the channel's line, and a channel without an address says so.
+- **A switch the service refuses opens the channel's form** with the reason, so you can fix the channel there.
+- **An empty channel list shows the bell over one muted line,** and a button you can't press yet keeps a faint fill and dims its words.
+- **Channels from GlimStone's catalog.** In the window that adds a channel, mail shows SMTP as its second line, the search also knows other words for a service, such as HTTP for the webhook, and the webhook comes last. Back from a channel's form marks the tile you picked before and puts the focus on it.
+- **A window that fits the form.** Once you pick a tile, the window narrows to the form's width, and a click beside it keeps what you typed. The test sits in the window's foot and shows its result next to the button.
+- **A search with its own clear button.** The search field carries a magnifier, and a small grey button empties it. With TowerTorch, quiet buttons in the channel window hover in its accent colour.
+- **The schedule's time field shows its focus as a step in its fill** instead of a ring.
 
 ⚡ **Improved**
-- **Fortress helpers 1.3.2.** Your fortress membership, channels and settings carry over as they are.
+- **Every call to the other apps of your fortress is sealed with age.** FireSquire takes the Fortress helpers 1.4.1 from ParleyPort, so each call is sealed to the one app it is for, with post-quantum keys. Your fortress has an age key of its own, so even a first call to an app goes out sealed. Apps on older helpers keep answering, and your fortress membership, channels and settings carry over as they are.
+- **A screen reader names each coin by the word on its tile first,** such as "BTC, Bitcoin".
+- **A message of several lines reaches Unraid's notifications in full.**
+- **A call to an app that is reconnecting goes through,** an action runs once, and a renamed app shows up again at once.
+- **The all-clear goes straight to channels that only take failures.** The notify helper sends it and marks it as a recovery, so FireSquire no longer needs a short-lived copy of your channels set to take everything.
+- **Send a test also works on a channel that is switched off.**
+
+🐛 **Fixed**
+- **A new install loads the fortress and notify helpers again.** Their old download was gone, so a fresh FireSquire came without its Fortress card and its notifications.
+- **Two apps that first meet while one of them restarts still find each other.**
+- **A channel's test shows how it went on its button** under TowerTorch, as a soft green or red. The settings page's own button colour covered it.
+- **The time field no longer wears Unraid's orange button frame** on a server without the theme plugin.
+- **Letters keep their descenders.** The bottom of a g, p or y is no longer cut off in a tile's name in the channel window or on the buttons under Help and About.
 
 🌐 **Translations**
 - **Every new text in all 26 languages.**
-
-## 1.5.3
-🐛 **Fixed**
-- **README buttons keep their descenders.** The bottom of the p and y on the buttons under Help and About is no longer cut off.
-
-## 1.5.2
-🎨 **Design**
-- **Channels from GlimStone's catalog.** In the window that adds a channel, mail shows SMTP as its second line, the search also knows other words for a service, such as HTTP for the webhook, and the webhook comes last. Back from a channel's form marks the tile you picked before and puts the focus on it.
-- **A window that fits the form.** Once you pick a tile, the window narrows to the form's width, and a click beside it keeps what you typed. The test sits in the window's foot and shows its result next to the button.
-- **A search with its own clear button.** The search field carries a magnifier, and a small grey button empties it.
-- **GlimStone 4.7.0.** With TowerTorch, quiet buttons in the channel window hover in its accent colour.
-
-🐛 **Fixed**
-- **Tile names keep their descenders.** The bottom of a g, p or y in a tile's name in the channel window is no longer cut off.
-- **Fortress helpers 1.3.1.** Two apps that first meet while one of them restarts still find each other.
-
-🌐 **Translations**
-- **The clear button of the search in all 26 languages.**
-
-## 1.5.1
-⚡ **Improved**
-- **Fortress helpers 1.3.0.** The notify helper itself sends the all-clear to channels that only take failures.
-- **The all-clear goes straight to those channels.** FireSquire marks it as a recovery, so it no longer needs a short-lived copy of your channels set to take everything.
 
 ## 1.5.0
 ✨ **Added**
