@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.0">
+<!ENTITY version   "1.6.1">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,16 @@
 </ICON>
 
   <CHANGES>
+## 1.6.1
+✨ **Added**
+- **Lightning in the crypto window.** Under Bitcoin you can pick Lightning, which shows the Lightning address junkerderprovinz@cake.cash with a QR code and Copy, as every other network does.
+
+🎨 **Design**
+- **Built on GlimStone 5.0.6.** Outside a fortress, the Fortress card is an empty card that says "Not in a fortress yet", with Enter phrase at its foot. The (i) beside its name says what joining brings.
+
+🌐 **Translations**
+- **Every new text in all 26 languages.**
+
 ## 1.6.0
 ✨ **Added**
 - **Version in Info.** It shows FireSquire's number and where its updates stand, as Unraid's Plugins tab sees them. Check for updates runs Unraid's own check for FireSquire, and once a new version is out, Update in the Plugins tab takes you there. Until Unraid has checked, the card says Not checked yet.
