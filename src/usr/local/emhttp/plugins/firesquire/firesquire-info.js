@@ -39,6 +39,8 @@
   // chain nobody receives on. An EVM address is not a Tron or Solana address,
   // which is why Tron is absent.
   var BTC = "bc1q078lt57t4n5zq5md3knz3ythum0w78zmjw5eda";
+  // A Lightning address, which the donor's wallet resolves by itself.
+  var LN = "junkerderprovinz@cake.cash";
   var EVM = "0xFF6726C5bd76C8FD6b6bE7Ea5CEd4621fde5e841";
   var SOL = "GrTyhSbZVArdaZAr3TqWDrkEGahomLtNZJ41qPLm3dHd";
   var SUI = "0xa76677f71d107c9a957c2d1814b68027cbd4ad9dbf28d911a97fad5d2fc3a414";
@@ -49,7 +51,7 @@
   var BSC = { id: "bsc", name: "BNB Smart Chain", address: EVM };
   var SOLANA = { id: "solana", name: "Solana", address: SOL };
   var COINS = [
-    { id: "btc", symbol: "BTC", name: "Bitcoin", tile: ["#f7931a", "#ffffff"], networks: [{ id: "bitcoin", name: "Bitcoin", address: BTC }] },
+    { id: "btc", symbol: "BTC", name: "Bitcoin", tile: ["#f7931a", "#ffffff"], networks: [{ id: "bitcoin", name: "Bitcoin", address: BTC }, { id: "lightning", name: "Lightning", address: LN }] },
     // Native ETH only; on BNB Smart Chain it is a bridged token.
     { id: "eth", symbol: "ETH", name: "Ethereum", tile: ["#627eea", "#ffffff"], networks: [ETHEREUM, BASE, OPTIMISM] },
     { id: "usdt", symbol: "USDT", name: "Tether", tile: ["#26a17b", "#ffffff"], networks: [ETHEREUM, BSC, SOLANA] },

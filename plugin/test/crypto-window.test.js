@@ -35,6 +35,14 @@ ok('Bitcoin reads as BTC, Bitcoin', label('BTC') === 'BTC, Bitcoin', label('BTC'
 ok('USD Coin reads as USDC, USD Coin', label('USDC') === 'USDC, USD Coin', label('USDC'));
 ok('every tile opens with the word it shows', tiles.every((b) => b.getAttribute('aria-label').startsWith(b.kids.find((k) => k.cls.has('fs-coin-tick')).textContent + ', ')));
 
+console.log('\nBitcoin also pays out on Lightning');
+const COINS = new Function(coins + '\nreturn COINS;')();
+const btc = COINS.find((c) => c.id === 'btc');
+const ln = btc.networks.find((n) => n.id === 'lightning');
+// The wallet looks up a Lightning address of the form name@domain by itself. An on-chain address would go nowhere.
+ok('Lightning sits right under Bitcoin', btc.networks.map((n) => n.id).join(' ') === 'bitcoin lightning', btc.networks.map((n) => n.id).join(' '));
+ok('Lightning takes a name@domain address', !!ln && /^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(ln.address), ln && ln.address);
+
 console.log('\nPicking a coin');
 ok('the first coin starts chosen', tiles[0].getAttribute('aria-selected') === 'true' && tiles.slice(1).every((b) => b.getAttribute('aria-selected') === 'false'));
 tiles[3].click();
