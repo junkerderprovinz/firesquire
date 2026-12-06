@@ -54,15 +54,16 @@ jobs:
           fi
 
       # Unraid compares plugin versions with strcmp, so 1.2.10 counts as older
-      # than 1.2.9 and installed servers never see it as an update. The .plg
-      # already carries the new number, so the last release tag is the one to beat.
+      # than 1.2.9 and installed servers never see it as an update. A server can
+      # sit on whichever release sorts highest as text, so that tag is the one to
+      # beat; the .plg already carries the new number.
       - name: Check that Unraid sees the version as newer
         if: startsWith(github.ref, 'refs/tags/')
         env:
           LC_ALL: C
           VERSION: ${{ steps.v.outputs.version }}
         run: |
-          prev=$(git tag -l 'v*' --sort=-v:refname | grep -vx "v$VERSION" | head -n1)
+          prev=$(git tag -l 'v*' | grep -vx "v$VERSION" | sort | tail -n1)
           prev=${prev#v}
           if [[ -n "$prev" && "$VERSION" < "$prev" ]]; then
             echo "::error::Unraid compares versions as text and takes $VERSION for older than $prev. Pick a number that sorts after it"
