@@ -40,6 +40,6 @@ console.log('\nThe palette');
 const tt = css.find((r) => r.selector === 'html.tt-popups-on .glim-art');
 ok('under TowerTorch the picture takes its accent, stone, ground and text', !!tt && ['--tt-accent', '--tt-surface-3', '--tt-surface-base', '--tt-text-dim', '--tt-text', '--tt-ok'].every((v) => tt.body.includes(v)));
 ok('without it the picture follows Unraid\'s theme', css.some((r) => r.selector === '.glim-art' && /var\(--background-color/.test(r.body)) && css.some((r) => /Theme--white/.test(r.selector)));
-ok('an empty card\'s picture stands 6rem wide', css.some((r) => r.selector === '.glim-empty-art > svg' && /width:\s*6rem/.test(r.body)));
+ok('an empty card\'s picture stands 96px wide', css.some((r) => r.selector === '.glim-empty-art > svg' && /width:\s*96px/.test(r.body)));
 
 done();
