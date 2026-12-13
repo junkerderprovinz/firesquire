@@ -609,7 +609,7 @@ test("an empty list shows GlimStone's empty picture and one title over the foot 
   assert.deepEqual(parts.map((m) => m[1]), ['plinth', 'bell', 'clapper', 'mote'], 'the ground first, then the bell, its clapper and a spark');
   assert.ok(parts.every((m) => !m[3] || /^glim-art-l[1-7]$/.test(m[3])), 'a part carries only its layer');
   assert.match(art.html, /data-part="clapper"[^]*glim-art-pop glim-art-idle glim-art-idle-x/, 'the clapper pops in and swings on');
-  assert.match(art.html, /data-part="mote"[^]*glim-art-pop glim-art-idle"/, 'the spark pops in and drifts on');
+  assert.match(art.html, /data-part="mote"[^>]*><g class="glim-art-pop"><g class="glim-art-orbit"><circle/, 'the spark pops in and circles in place');
   assert.equal(root.byClass('glim-nc-empty-title')[0].text, en.nc_empty);
   assert.equal(root.byClass('glim-nc-foot')[0].children[0], p.el.byClass('glim-nc-add')[0]);
   const css = fs.readFileSync(path.join(PLUGIN, 'styles', 'notify-card.css'), 'utf8');

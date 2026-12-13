@@ -3,7 +3,8 @@
  * picture palette, each lit on its upper left half, and its parts come in on
  * the motion engine as TowerTorch stamps it: from their own depth, the nearer
  * the later, then a round part pops, a wheel turns home or a line draws
- * itself, and small yellow marks drift on once they have landed.
+ * itself, and small yellow marks drift on once they have landed, a round
+ * spark on a circle and any other mark on an ellipse.
  *
  * Without TowerTorch the palette follows Unraid's theme. */
 
@@ -49,7 +50,8 @@ html {
    brightest marks, and the settled green. The stone takes a share of the text
    colour, so a body stands clear of the card it sits on in every mode, and on
    a light ramp its shade leans toward the text, since a shade toward the white
-   ground would turn lighter than the lit half. Shades are their colour mixed toward
+   ground would turn lighter than the lit half. On OLED black the shade keeps
+   more of the stone, so the body does not drop into the ground. Shades are their colour mixed toward
    black, the stone's toward the ground, since black on a light ramp turns a
    stripe into a heavy band. */
 .glim-art {
@@ -82,6 +84,9 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) .glim-art {
   --art-stone-shade: color-mix(in oklab, var(--art-stone) 55%, var(--art-deep));
   --art-ok-shade: color-mix(in oklab, var(--art-ok) 78%, black);
 }
+html[data-oled]:not(.Theme--white, .Theme--azure) .glim-art {
+  --art-stone-shade: color-mix(in oklab, var(--art-stone) 70%, var(--art-deep));
+}
 html:is(.Theme--white, .Theme--azure) .glim-art {
   --art-on-ok: #fff;
   --art-stone-shade: color-mix(in oklab, var(--art-stone) 84%, var(--art-cut));
@@ -110,7 +115,7 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
    motion show. A part moves about the picture, a pop or a turn about its own
    middle. The layer classes give the order the parts arrive in. */
 .glim-art [data-part] { transform-box: view-box; }
-.glim-art :is(.glim-art-pop, .glim-art-turn) {
+.glim-art :is(.glim-art-pop, .glim-art-turn, .glim-art-orbit) {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -166,6 +171,10 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
 @keyframes glim-art-idle-y {
   50% { translate: 0 calc(var(--art-idle-y, -10px) * var(--motion-art-idle, 0)); }
 }
+@keyframes glim-art-orbit {
+  from { transform: rotate(-360deg); }
+  to { transform: none; }
+}
 @keyframes glim-art-idle-x {
   from { transform: none; animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
   25% { transform: translateX(calc(var(--art-idle-x, 8px) * var(--motion-art-idle, 0))); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
@@ -205,6 +214,16 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
       calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
       var(--art-idle-from),
       var(--art-idle-from);
+  }
+  /* A round spark circles a point just below it at an even speed, so it never
+     slows to a crawl. Nothing inside it may turn: Firefox then measures the
+     orbit's fill-box wrongly and flings the spark across the page. */
+  html:not([data-tt-motion="off"]) .glim-art .glim-art-orbit {
+    --art-orbit-round: calc(var(--motion-art-dur) * (4.5 + var(--layer, 0) * .75));
+    --art-orbit-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
+    transform-origin: 50% calc(50% + var(--art-orbit-r, 12px) * var(--motion-art-idle, 0));
+    animation: glim-art-orbit var(--art-orbit-round) linear infinite;
+    animation-delay: var(--art-orbit-from);
   }
   .glim-art .glim-art-turn {
     animation: glim-art-turn var(--motion-art-dur) var(--tt-motion-spring, cubic-bezier(.34, 1.4, .64, 1)) backwards;

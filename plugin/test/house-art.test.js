@@ -23,6 +23,7 @@ const moving = css.filter((r) => /(^|;)\s*animation\s*:/.test(r.body));
 ok('every animation is gated', moving.length > 0 && moving.every(NO_PREF), moving.filter((r) => !NO_PREF(r)).map((r) => r.selector).join(' | '));
 ok('nothing keys on a lively level', !/data-tt-motion="(wild|storm)"/.test(sheet));
 const loops = css.filter((r) => /infinite/.test(r.body));
+ok('a round spark circles until off, with nothing turning inside it', css.some((r) => r.selector === 'html:not([data-tt-motion="off"]) .glim-art .glim-art-orbit' && /animation:\s*glim-art-orbit [^;]*infinite/.test(r.body)) && !/orbit-keep/.test(sheet));
 ok('what keeps moving stops at off', loops.length > 0 && loops.every((r) => /^html:not\(\[data-tt-motion="off"\]\) /.test(r.selector)), loops.map((r) => r.selector).join(' | '));
 
 console.log('\nA part comes to rest');
