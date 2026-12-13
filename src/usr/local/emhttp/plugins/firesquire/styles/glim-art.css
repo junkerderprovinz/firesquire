@@ -3,8 +3,8 @@
  * picture palette, each lit on its upper left half, and its parts come in on
  * the motion engine as TowerTorch stamps it: from their own depth, the nearer
  * the later, then a round part pops, a wheel turns home or a line draws
- * itself, and small yellow marks drift on once they have landed, a round
- * spark on a circle and any other mark on an ellipse.
+ * itself, and the picture keeps moving once it has landed: a yellow mark
+ * drifts on an ellipse, a round spark circles and a glint twinkles.
  *
  * Without TowerTorch the palette follows Unraid's theme. */
 
@@ -120,6 +120,9 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
   transform-origin: center;
 }
 .glim-art-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.glim-art [data-part]:nth-child(2) > .glim-art-twinkle { --art-twinkle-beat: calc(var(--motion-art-dur) * 1.1); }
+.glim-art [data-part]:nth-child(3) > .glim-art-twinkle { --art-twinkle-beat: calc(var(--motion-art-dur) * 2.3); }
+.glim-art [data-part]:nth-child(4) > .glim-art-twinkle { --art-twinkle-beat: calc(var(--motion-art-dur) * 3.1); }
 .glim-art-idle-x {
   --art-idle-x: 15px;
   --art-idle-y: 0px;
@@ -163,6 +166,11 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
 @keyframes glim-art-pop {
   from { transform: scale(.4); rotate: 1deg; }
   to { transform: none; rotate: none; }
+}
+@keyframes glim-art-twinkle {
+  0%, 55%, 100% { scale: 1; }
+  70% { scale: calc(1 + .6 * var(--motion-art-idle, 0)); }
+  85% { scale: calc(1 - .3 * var(--motion-art-idle, 0)); }
 }
 @keyframes glim-art-draw {
   from { stroke-dashoffset: 1; }
@@ -214,6 +222,29 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
       calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
       var(--art-idle-from),
       var(--art-idle-from);
+  }
+  /* A picture in an empty card is drawn small, so its accent idles quicker
+     and further to be seen at all. */
+  html:not([data-tt-motion="off"]) .glim-empty-art .glim-art .glim-art-pop.glim-art-idle {
+    --art-idle-round: calc(var(--motion-art-dur) * 4.5);
+    --art-idle-x: 14px;
+    --art-idle-y: -12px;
+  }
+  html:not([data-tt-motion="off"]) .glim-empty-art .glim-art .glim-art-pop.glim-art-idle-x {
+    --art-idle-x: 15px;
+    --art-idle-y: 0px;
+  }
+  /* A glint swells and settles once a beat after its pop, each glint of a
+     picture on a beat of its own. */
+  html:not([data-tt-motion="off"]) .glim-art .glim-art-pop.glim-art-twinkle {
+    animation:
+      glim-art-pop var(--motion-art-dur) var(--tt-motion-spring, cubic-bezier(.34, 1.4, .64, 1)) backwards,
+      glim-art-fade calc(var(--motion-art-dur) / 3) ease-out backwards,
+      glim-art-twinkle calc(var(--motion-art-dur) * 4) ease-in-out infinite;
+    animation-delay:
+      calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+      calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+      calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step) + var(--art-twinkle-beat, 0s));
   }
   /* A round spark circles a point just below it at an even speed, so it never
      slows to a crawl. Nothing inside it may turn: Firefox then measures the

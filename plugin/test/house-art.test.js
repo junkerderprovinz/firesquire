@@ -24,6 +24,8 @@ ok('every animation is gated', moving.length > 0 && moving.every(NO_PREF), movin
 ok('nothing keys on a lively level', !/data-tt-motion="(wild|storm)"/.test(sheet));
 const loops = css.filter((r) => /infinite/.test(r.body));
 ok('a round spark circles until off, with nothing turning inside it', css.some((r) => r.selector === 'html:not([data-tt-motion="off"]) .glim-art .glim-art-orbit' && /animation:\s*glim-art-orbit [^;]*infinite/.test(r.body)) && !/orbit-keep/.test(sheet));
+ok('a glint twinkles on a beat until off', css.some((r) => r.selector === 'html:not([data-tt-motion="off"]) .glim-art .glim-art-pop.glim-art-twinkle' && /glim-art-twinkle [^,;]*infinite/.test(r.body)));
+ok('a small picture in an empty card idles far enough to be seen', css.some((r) => r.selector === 'html:not([data-tt-motion="off"]) .glim-empty-art .glim-art .glim-art-pop.glim-art-idle' && /--art-idle-x:\s*14px/.test(r.body)));
 ok('what keeps moving stops at off', loops.length > 0 && loops.every((r) => /^html:not\(\[data-tt-motion="off"\]\) /.test(r.selector)), loops.map((r) => r.selector).join(' | '));
 
 console.log('\nA part comes to rest');
