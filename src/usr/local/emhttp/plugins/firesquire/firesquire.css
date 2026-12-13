@@ -58,7 +58,7 @@ html {
 @keyframes fs-sweep { from { left: -38%; } to { left: 100%; } }
 @keyframes fs-prog-sheen { to { translate: 100% 0; } }
 @keyframes fs-glow { 0%, 100% { opacity: .6; transform: none; } 50% { opacity: 1; transform: scale(1.12); } }
-@keyframes fs-beacon { from { transform: rotate(-360deg); } to { transform: none; } }
+@keyframes fs-beacon { 0%, 100% { transform: none; } 50% { transform: scaleX(.06); } }
 
 #fs-info, .fs-win, .fs-scrim {
   --fs-card: var(--mild-background-color, rgba(128, 128, 128, .08));
@@ -291,47 +291,35 @@ html.tt-popups-on .fs-win .fs-btn:focus-visible { outline: var(--tt-focus-ring-w
 .fs-v-nogo { --fs-v: var(--fs-nogo); }
 .fs-v-unknown { --fs-v: var(--fs-neutral); }
 .fs-verdict { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 10px; background: var(--fs-card); }
-/* The warning beacon leads the verdict, like the light on a patrol car: a dome
-   with a bright core in the level's colour, a halo that lights the verdict
-   around it, and two beams lying flat around the dome. The front half of the
-   beams passes before the dome, the back half behind it. The beams sweep round
-   while something smoulders or burns, faster when the roof is on fire. All
-   clear keeps them still. The glow breathes calmly on top, about every two
-   seconds while something smoulders, faster when the roof is on fire, slower
-   when all is clear. Without motion every beacon stays lit and still. */
-.fs-v-lamp { position: relative; flex: none; width: 72px; height: 44px; }
-.fs-lamp-halo, .fs-lamp-beam { position: absolute; left: 50%; top: 20px; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; }
-.fs-lamp-halo {
-  z-index: 0; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--fs-v) 65%, transparent) 0, color-mix(in srgb, var(--fs-v) 25%, transparent) 32%, transparent 68%);
-}
-.fs-lamp-beam { transform: rotateX(64deg); }
-.fs-lamp-beam::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(transparent 0 130deg, color-mix(in srgb, var(--fs-v) 75%, transparent) 174deg, color-mix(in srgb, var(--fs-v) 35%, #fff) 180deg,
-    transparent 181deg 310deg, color-mix(in srgb, var(--fs-v) 75%, transparent) 354deg, color-mix(in srgb, var(--fs-v) 35%, #fff) 360deg);
-  -webkit-mask: radial-gradient(circle, #000 18%, transparent 70%);
-  mask: radial-gradient(circle, #000 18%, transparent 70%);
-}
-.fs-lamp-back { z-index: 1; }
-.fs-lamp-front { z-index: 3; clip-path: inset(50% 0 0 0); }
-.fs-lamp-dome {
-  position: absolute; z-index: 2; left: 50%; top: 8px; width: 28px; height: 24px; margin-left: -14px; border-radius: 14px 14px 3px 3px;
-  background: radial-gradient(circle at 50% 70%, #fff 0 14%, color-mix(in srgb, var(--fs-v) 40%, #fff) 28%, var(--fs-v) 62%, color-mix(in srgb, var(--fs-v) 75%, #000));
-  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--fs-v) 70%, transparent);
-}
-.fs-lamp-base {
-  position: absolute; z-index: 2; left: 50%; top: 32px; width: 38px; height: 7px; margin-left: -19px; border-radius: 2px;
-  background: color-mix(in srgb, var(--fs-text) 30%, #000);
-}
+/* The warning beacon leads the verdict, like the light on a patrol car, drawn
+   as a house picture: a dome in the level's colour lit on its upper left half,
+   a bright core, a halo that lights the verdict around it and a beam lying out
+   on each side. The beams sweep while something smoulders or burns, faster
+   when the roof is on fire: one side draws into the dome while the other
+   reaches out, which is how a turning beam looks from the front. All clear
+   keeps them still. The glow breathes calmly on top, about every two seconds
+   while something smoulders, faster when the roof is on fire, slower when all
+   is clear. Without motion every beacon stays lit and still. */
+.fs-v-lamp { flex: none; width: 88px; height: 54px; }
+.fs-v-lamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fs-lamp-lit { fill: var(--fs-v); }
+.fs-lamp-shade { fill: color-mix(in oklab, var(--fs-v) 76%, black); }
+.fs-lamp-core { fill: color-mix(in srgb, var(--fs-v) 35%, #fff); }
+.fs-lamp-spark { fill: #fff; }
+.fs-lamp-glow { fill: var(--fs-v); opacity: .22; }
+.fs-lamp-ray { fill: var(--fs-v); opacity: .45; }
+.fs-lamp-halo { transform-box: fill-box; transform-origin: center; }
+.fs-lamp-beam { transform-box: view-box; transform-origin: 72px 40px; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.fs-v-caution, .fs-v-nogo) .fs-lamp-beam::before { animation: fs-beacon var(--fs-motion-lamp-dur) linear infinite; }
-  .fs-v-nogo .fs-lamp-beam::before { animation-duration: calc(var(--fs-motion-lamp-dur) * .6); }
-  html[data-tt-motion="off"] .fs-lamp-beam::before { animation: none; }
-  .fs-verdict .fs-lamp-halo { animation: fs-glow var(--fs-motion-glow-dur) ease-in-out infinite; }
+  :is(.fs-v-caution, .fs-v-nogo) .fs-lamp-beam { rotate: 1deg; animation: fs-beacon var(--fs-motion-lamp-dur) ease-in-out infinite; }
+  .fs-v-nogo .fs-lamp-beam { animation-duration: calc(var(--fs-motion-lamp-dur) * .6); }
+  :is(.fs-v-caution, .fs-v-nogo) .fs-lamp-right { animation-delay: calc(var(--fs-motion-lamp-dur) * -.5); }
+  .fs-v-nogo .fs-lamp-right { animation-delay: calc(var(--fs-motion-lamp-dur) * -.3); }
+  html[data-tt-motion="off"] .fs-lamp-beam { animation: none; rotate: none; }
+  .fs-verdict .fs-lamp-halo { rotate: 1deg; animation: fs-glow var(--fs-motion-glow-dur) ease-in-out infinite; }
   .fs-v-nogo .fs-lamp-halo { animation-duration: calc(var(--fs-motion-glow-dur) * .6); }
   .fs-v-go .fs-lamp-halo { animation-duration: calc(var(--fs-motion-glow-dur) * 1.5); }
-  html[data-tt-motion="off"] .fs-lamp-halo { animation: none; }
+  html[data-tt-motion="off"] .fs-lamp-halo { animation: none; rotate: none; }
 }
 .fs-v-word { font-size: 30px; font-weight: 800; letter-spacing: 1px; line-height: 1.1; color: var(--fs-v); }
 html.tt-popups-on .fs-v-go { --fs-v: var(--tt-ok-ink, #6fdc8c); }
@@ -339,6 +327,8 @@ html.tt-popups-on .fs-v-caution { --fs-v: var(--tt-warn-ink, #ff832b); }
 html.tt-popups-on .fs-v-nogo { --fs-v: var(--tt-err-ink, #ff8389); }
 html.tt-popups-on .fs-verdict { flex-wrap: wrap; gap: 10px 16px; padding: 0 0 4px; border-radius: 0; background: none; box-shadow: none; }
 html.tt-popups-on .fs-v-word { font-size: 2.5rem; letter-spacing: .02em; line-height: 1; }
+/* Beside the larger word the beacon grows with it, so its sweep reads. */
+html.tt-popups-on .fs-v-lamp { width: 112px; height: 68px; }
 
 /* Every finding is a card in GlimStone's style, in Unraid's look as in
    TowerTorch's, whose tokens only recolour them. The cards stand by level,

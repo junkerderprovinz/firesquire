@@ -455,9 +455,28 @@
     return out;
   }
 
+  // The beacon is a house picture: a dome in the level's colour on a stone
+  // base, a bright core, a halo behind it and a beam lying out on each side.
+  // Seen from the front, a beam sweeping round reads as one side drawing into
+  // the dome while the other reaches out.
   function lampHTML(){
-    return '<span class="fs-v-lamp" aria-hidden="true"><span class="fs-lamp-halo"></span><span class="fs-lamp-beam fs-lamp-back"></span>' +
-      '<span class="fs-lamp-dome"></span><span class="fs-lamp-base"></span><span class="fs-lamp-beam fs-lamp-front"></span></span>';
+    return '<span class="fs-v-lamp" aria-hidden="true"><svg viewBox="0 0 144 88" class="glim-art glim-art-scene" focusable="false">' +
+      '<g data-part="halo"><g class="fs-lamp-halo"><circle cx="72" cy="40" r="34" class="fs-lamp-glow"/></g></g>' +
+      '<g data-part="beams" class="glim-art-l1">' +
+        '<g class="fs-lamp-beam fs-lamp-left"><path d="M72 35L6 20Q2 40 6 60L72 45Z" class="fs-lamp-ray"/></g>' +
+        '<g class="fs-lamp-beam fs-lamp-right"><path d="M72 35L138 20Q142 40 138 60L72 45Z" class="fs-lamp-ray"/></g></g>' +
+      '<g data-part="base" class="glim-art-l2">' +
+        '<rect x="40" y="62" width="64" height="16" rx="6" class="glim-art-fill-stone-shade"/>' +
+        '<path d="M100.93 62.77A6 6 0 0 0 98 62H46A6 6 0 0 0 40 68V72A6 6 0 0 0 43.07 77.23Z" class="glim-art-fill-stone"/>' +
+        '<circle cx="52" cy="71" r="3" class="glim-art-fill-detail"/><circle cx="92" cy="71" r="3" class="glim-art-fill-detail"/></g>' +
+      '<g data-part="dome" class="glim-art-l3">' +
+        '<path d="M50 60V40Q50 16 72 16Q94 16 94 40V60Z" class="fs-lamp-shade"/>' +
+        '<path d="M50 60V40Q50 16 72 16Q82.76 16 88.26 21.74Z" class="fs-lamp-lit"/>' +
+        '<rect x="46" y="56" width="52" height="9" rx="4.5" class="glim-art-fill-stone-shade"/>' +
+        '<path d="M95.45 56.44A4.5 4.5 0 0 0 93.5 56H50.5A4.5 4.5 0 0 0 46 60.5A4.5 4.5 0 0 0 48.55 64.56Z" class="glim-art-fill-stone"/></g>' +
+      '<g data-part="core" class="glim-art-l4"><g class="glim-art-pop">' +
+        '<rect x="64" y="26" width="16" height="28" rx="8" class="fs-lamp-core"/><circle cx="69" cy="32" r="2.5" class="fs-lamp-spark"/></g></g>' +
+      '</svg></span>';
   }
 
   function verdictHTML(data){

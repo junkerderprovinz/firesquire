@@ -1,7 +1,7 @@
-// The report opens with a warning beacon in the level's colour: a lit dome with a bright core and a
-// halo, and a beam that sweeps all the way round it, passing in front of and behind the dome, for
-// Es glimmt and Feuer am Dach on the motion engine's dial, with a glow that breathes on top, lit but
-// still without motion. The window has no head bar and closes from its foot, and its cards keep
+// The report opens with a warning beacon in the level's colour, drawn as a house picture: a dome lit
+// on its upper left half with a bright core, on a stone base, a halo behind it and a beam on each
+// side that sweeps out and back for Es glimmt and Feuer am Dach on the motion engine's dial, with a
+// glow that breathes on top, lit but still without motion. The window has no head bar and closes from its foot, and its cards keep
 // solid surfaces. The verdict names the level alone. Buttons have rounded corners and are never
 // pills, in either look. Texts run as one paragraph each, without breaks set by hand.
 const fs = require('fs');
@@ -18,32 +18,36 @@ console.log('\nThe warning beacon');
 ok('the verdict starts with the beacon', /'">' \+ lampHTML\(\)/.test(grabFn(js, 'verdictHTML')));
 const beacon = grabFn(js, 'lampHTML');
 ok('it is decoration for a screen reader', /class="fs-v-lamp" aria-hidden="true"/.test(beacon));
-ok('it has a halo, a dome on a base and a beam behind and in front of the dome',
-  ['fs-lamp-halo', 'fs-lamp-dome', 'fs-lamp-base', 'fs-lamp-beam fs-lamp-back', 'fs-lamp-beam fs-lamp-front'].every((c) => beacon.includes(c))
-  && beacon.indexOf('fs-lamp-back') < beacon.indexOf('fs-lamp-dome') && beacon.indexOf('fs-lamp-dome') < beacon.indexOf('fs-lamp-front'));
+ok('it is a house picture that comes together as the page opens', /<svg viewBox="0 0 144 88" class="glim-art glim-art-scene"/.test(beacon));
+const parts = [...beacon.matchAll(/<g data-part="([\w-]+)"( class="([^"]*)")?>/g)];
+ok('its halo lies behind the beams, the base, the dome and the core, in that order', parts.map((m) => m[1]).join(',') === 'halo,beams,base,dome,core', parts.map((m) => m[1]).join(','));
+ok('each part carries only its layer', parts.every((m) => !m[3] || /^glim-art-l[1-7]$/.test(m[3])) && parts.slice(1).every((m, i) => +m[3].slice(-1) === i + 1));
+const partOf = (name) => (beacon.split('data-part="' + name + '"')[1] || '').split('data-part=')[0];
+ok('the dome stands in the level\'s colour, lit on its upper left half', /fs-lamp-shade/.test(partOf('dome')) && /fs-lamp-lit/.test(partOf('dome')));
+ok('it stands on a stone base', /glim-art-fill-stone-shade/.test(partOf('base')) && /glim-art-fill-stone"/.test(partOf('base')));
+ok('its bright core pops once the beacon has landed', /class="glim-art-pop"/.test(partOf('core')) && /fs-lamp-core/.test(partOf('core')));
+ok('a beam reaches out on each side of the dome', /fs-lamp-beam fs-lamp-left/.test(partOf('beams')) && /fs-lamp-beam fs-lamp-right/.test(partOf('beams')));
 ok('it is drawn in the page, no picture from outside', !/<img|url\(/.test(beacon) && !css.some((r) => /fs-lamp/.test(r.selector) && /url\(/.test(r.body)));
-const dome = rule('.fs-lamp-dome');
-ok('the dome has a bright core in the level\'s colour', !!dome && /#fff/.test(dome.body) && /var\(--fs-v\)/.test(dome.body));
-const halo = rule('.fs-lamp-halo');
-const haloBox = css.find((r) => r.selector.split(',').map((x) => x.trim()).includes('.fs-lamp-halo') && /width:/.test(r.body));
-ok('the halo lights the surroundings', !!halo && /radial-gradient\([^;]*var\(--fs-v\)/.test(halo.body) && !!haloBox && +(/width:\s*(\d+)px/.exec(haloBox.body) || [])[1] >= 2 * +(/width:\s*(\d+)px/.exec(dome.body) || [])[1]);
-const beam = rule('.fs-lamp-beam');
-ok('the beam lies flat around the dome', !!beam && /rotateX\(\d+deg\)/.test(beam.body));
-const sweep = rule('.fs-lamp-beam::before');
-ok('its light is a beam in the level\'s colour', !!sweep && /conic-gradient\([^;]*var\(--fs-v\)/.test(sweep.body));
-ok('the front part only shows before the dome', /clip-path:\s*inset\(50% 0 0 0\)/.test((rule('.fs-lamp-front') || {}).body || ''));
+const fill = (sel) => (rule(sel) || {}).body || '';
+ok('the lit side is the level\'s colour and the shade the same colour toward black', /fill:\s*var\(--fs-v\)/.test(fill('.fs-lamp-lit')) && /fill:\s*color-mix\(in oklab, var\(--fs-v\) \d+%, black\)/.test(fill('.fs-lamp-shade')));
+ok('the core is the level\'s colour toward white', /var\(--fs-v\)/.test(fill('.fs-lamp-core')) && /#fff/.test(fill('.fs-lamp-core')));
+const halo = /<circle cx="72" cy="40" r="(\d+)" class="fs-lamp-glow"/.exec(beacon);
+ok('the halo lights the surroundings, wider than the dome', !!halo && +halo[1] * 2 > 44 && /fill:\s*var\(--fs-v\)/.test(fill('.fs-lamp-glow')));
+ok('the beams shine in the level\'s colour', /fill:\s*var\(--fs-v\)/.test(fill('.fs-lamp-ray')));
+ok('flat light, no gradient and no blurred glow', !css.some((r) => /fs-lamp/.test(r.selector) && /gradient\(|box-shadow|blur\(/.test(r.body)));
 ok('it shows in both looks', !css.some((r) => /fs-(v-)?lamp/.test(r.selector) && /display:\s*none/.test(r.body)));
-const turns = css.filter((r) => /fs-lamp-beam::before/.test(r.selector) && /animation:\s*fs-beacon /.test(r.body));
-ok('the beam sweeps round for Es glimmt and Feuer am Dach', turns.length > 0 && turns.every(NO_PREF) && turns.some((r) => r.selector.includes('.fs-v-caution'))
+const turns = css.filter((r) => /\.fs-lamp-beam$/.test(r.selector) && /animation:\s*fs-beacon /.test(r.body));
+ok('the beams sweep round for Es glimmt and Feuer am Dach', turns.length > 0 && turns.every(NO_PREF) && turns.some((r) => r.selector.includes('.fs-v-caution'))
   && turns.some((r) => r.selector.includes('.fs-v-nogo')) && turns.every((r) => /infinite/.test(r.body)), turns.map((r) => r.selector).join(' | '));
-ok('and stands still for Alles klar', !turns.some((r) => /fs-v-go\b/.test(r.selector)));
-ok('it turns on the engine\'s dial, faster when the roof burns', turns.every((r) => /var\(--fs-motion-lamp-dur\)/.test(r.body))
-  && css.some((r) => /\.fs-v-nogo .fs-lamp-beam::before/.test(r.selector) && /animation-duration:\s*calc\(var\(--fs-motion-lamp-dur\) \* \.6\)/.test(r.body) && NO_PREF(r)));
-ok('a full turn, all the way round', /rotate\(-360deg\)/.test(keyframes(sheets)['fs-beacon'] || ''));
-ok('it stops at off and stays lit', css.some((r) => r.selector.includes('[data-tt-motion="off"]') && r.selector.includes('.fs-lamp-beam::before') && /animation:\s*none/.test(r.body)));
+ok('and stand still for Alles klar', !turns.some((r) => /fs-v-go\b/.test(r.selector)));
+ok('they sweep on the engine\'s dial, faster when the roof burns', turns.every((r) => /var\(--fs-motion-lamp-dur\)/.test(r.body))
+  && css.some((r) => /\.fs-v-nogo .fs-lamp-beam$/.test(r.selector) && /animation-duration:\s*calc\(var\(--fs-motion-lamp-dur\) \* \.6\)/.test(r.body) && NO_PREF(r)));
+ok('one side reaches out while the other draws in', css.some((r) => /\.fs-lamp-right$/.test(r.selector) && /animation-delay:\s*calc\(var\(--fs-motion-lamp-dur\) \* -\.5\)/.test(r.body) && NO_PREF(r)));
+ok('a beam draws into the dome and out again, from and to its full length', /scaleX\(/.test(keyframes(sheets)['fs-beacon'] || '') && /0%\s*,\s*100%\s*\{\s*transform:\s*none/.test(keyframes(sheets)['fs-beacon'] || ''));
+ok('a beam leans a degree while it moves, so Firefox does not snap it', turns.every((r) => /rotate:\s*1deg/.test(r.body)));
+ok('it stops at off and stays lit', css.some((r) => r.selector.includes('[data-tt-motion="off"]') && r.selector.includes('.fs-lamp-beam') && /animation:\s*none/.test(r.body)));
 ok('every level sets the dial', (sheets.match(/--fs-motion-lamp-dur:/g) || []).length === 4);
-ok('the turn comes to rest at none', /transform:\s*none/.test((keyframes(sheets)['fs-beacon'] || '').split('to')[1] || ''));
-ok('the turning cone is gone', !/fs-lamp-sweep/.test(sheets + js));
+ok('the beacon draws no cone and no round gradient dome', !/fs-lamp-sweep|fs-lamp-dome|fs-lamp-back|fs-lamp-front|conic-gradient/.test(sheets + js));
 
 const glows = css.filter((r) => /\.fs-lamp-halo/.test(r.selector) && /animation:\s*fs-glow /.test(r.body));
 ok('its glow breathes in and out on the engine\'s dial', glows.length > 0 && glows.every(NO_PREF) && glows.every((r) => /var\(--fs-motion-glow-dur\)/.test(r.body) && /infinite/.test(r.body)));

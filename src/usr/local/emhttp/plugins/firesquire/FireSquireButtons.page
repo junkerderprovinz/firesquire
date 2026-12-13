@@ -9,6 +9,7 @@ Link="fs-loader-hook"
 include '/usr/local/emhttp/plugins/firesquire/include/fs_i18n.php';
 $fsWeb = '/usr/local/emhttp/plugins/firesquire';
 ?>
+<link type="text/css" rel="stylesheet" href="/plugins/firesquire/styles/glim-art.css?v=<?=@filemtime("$fsWeb/styles/glim-art.css")?>">
 <link type="text/css" rel="stylesheet" href="/plugins/firesquire/firesquire.css?v=<?=@filemtime("$fsWeb/firesquire.css")?>">
 <script src="/plugins/firesquire/firesquire-glyphs.js?v=<?=@filemtime("$fsWeb/firesquire-glyphs.js")?>"></script>
 <script src="/plugins/firesquire/firesquire.js?v=<?=@filemtime("$fsWeb/firesquire.js")?>"></script>
