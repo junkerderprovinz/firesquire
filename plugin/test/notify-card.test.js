@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { DIR, read, ok, done } = require('./lib');
+const { glimstoneFile } = require('./glimstone-source');
 
 const en = JSON.parse(read('lang/en.json'));
 const timeField = require(path.join(DIR, 'scripts', 'time-field.js'));
@@ -101,8 +102,12 @@ const get = { helper: true, hub: false, schedule: { every: 'daily', hour: 3 }, c
   console.log("\nGlimStone's catalog");
   const nc = require(path.join(DIR, 'scripts', 'notify-card.js'));
   const { version } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'glimstone.json'), 'utf8')).targets.find((t) => t.name === 'plugin');
-  const res = await fetch(`https://raw.githubusercontent.com/junkerderprovinz/glimstone/v${version}/packages/core/src/notifyProviders.ts`);
-  const src = res.ok ? await res.text() : '';
+  let src = '', why = '';
+  try {
+    src = (await glimstoneFile(version, 'packages/core/src/notifyProviders.ts')).body.toString();
+  } catch (e) {
+    why = e.message;
+  }
   // One entry to a line in GlimStone's source, the Shoutrrr words in a list of their own.
   const words = (list) => [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   const shoutrrr = /const SHOUTRRR = \[([^\]]*)\]/.exec(src);
@@ -115,7 +120,7 @@ const get = { helper: true, hub: false, schedule: { every: 'daily', hour: 3 }, c
     if (/word: true/.test(line)) e.word = true;
     return e;
   });
-  ok(`the card's catalog is NOTIFY_PROVIDERS of GlimStone ${version}, marks aside`, theirs.length >= 10 && require('util').isDeepStrictEqual(nc.CATALOG.entries, theirs), res.status);
+  ok(`the card's catalog is NOTIFY_PROVIDERS of GlimStone ${version}, marks aside`, theirs.length >= 10 && require('util').isDeepStrictEqual(nc.CATALOG.entries, theirs), why);
   const before = {
     unraid: ['Unraid', 'service'], discord: ['Discord', 'service'], slack: ['Slack', 'service'], ntfy: ['ntfy', 'service'],
     gotify: ['Gotify', 'service'], matrix: ['Matrix', 'service'], apprise: ['Apprise', 'service'], healthchecks: ['Healthchecks.io', 'service'],

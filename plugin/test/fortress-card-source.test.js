@@ -1,24 +1,14 @@
 // The fortress card is GlimStone's own, unchanged: every plugin of the house shows the same card, so
 // glimstone.json keeps it as a copy target, and each copy matches its file at GlimStone's tag
-// v<version> byte for byte, or on rel/<version> until that release is tagged.
+// release <version> byte for byte.
 const fs = require('fs');
 const path = require('path');
 const { ok, done } = require('./lib');
+const { glimstoneFile } = require('./glimstone-source');
 
 const ROOT = path.join(__dirname, '..', '..');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'glimstone.json'), 'utf8'))
   .targets.find((t) => t.mode === 'copy' && t.name === 'fortress card') || { files: [] };
-
-async function glimstoneFile(version, file) {
-  for (const ref of [`v${version}`, `rel/${version}`]) {
-    const url = `https://raw.githubusercontent.com/junkerderprovinz/glimstone/${ref}/${file}`;
-    const res = await fetch(url);
-    if (res.status === 404) continue;
-    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
-    return { ref, body: Buffer.from(await res.arrayBuffer()) };
-  }
-  throw new Error(`GlimStone has ${file} neither at v${version} nor on rel/${version}`);
-}
 
 (async () => {
   console.log('\nThe fortress card is GlimStone\'s own, unchanged');
