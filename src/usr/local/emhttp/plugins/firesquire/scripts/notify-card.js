@@ -49,7 +49,7 @@
     '<g data-part="plinth"><rect x="63.6" y="139.92" width="83.2" height="6" rx="3" class="glim-art-fill-stone-shade"/></g>' +
     '<g data-part="bell" class="glim-art-l1"><circle cx="100" cy="18" r="7" class="glim-art-fill-detail"/><clipPath id="glim-nc-empty-c1"><path d="M100 20Q66 20 64 62L60 98Q56 108 46 110H154Q144 108 140 98L136 62Q134 20 100 20Z"/></clipPath><path d="M100 20Q66 20 64 62L60 98Q56 108 46 110H154Q144 108 140 98L136 62Q134 20 100 20Z" class="glim-art-fill-stone-shade"/><path d="M46 20H154L46 110Z" clip-path="url(#glim-nc-empty-c1)" class="glim-art-fill-stone"/><rect x="40" y="106" width="120" height="13" rx="6.5" class="glim-art-fill-stone-shade"/><path d="M155.87 106.45A6.5 6.5 0 0 0 153.5 106H46.5A6.5 6.5 0 0 0 40 112.5V112.5A6.5 6.5 0 0 0 44.13 118.55Z" class="glim-art-fill-stone"/></g>' +
     '<g data-part="clapper" class="glim-art-l2"><g class="glim-art-pop glim-art-idle glim-art-idle-x"><circle cx="100" cy="128" r="10" class="glim-art-fill-accent-shade"/><path d="M92.93 135.07A10 10 0 0 1 107.07 120.93Z" class="glim-art-fill-accent"/></g></g>' +
-    '<g data-part="mote" class="glim-art-l3"><g class="glim-art-pop"><g class="glim-art-orbit"><g class="glim-art-orbit-keep"><circle cx="152" cy="30" r="5.5" class="glim-art-fill-accent"/><path d="M155.89 26.11A5.5 5.5 0 0 1 148.11 33.89Z" class="glim-art-fill-accent-shade"/></g></g></g></g>' +
+    '<g data-part="mote" class="glim-art-l3"><g class="glim-art-pop glim-art-idle"><circle cx="152" cy="30" r="5.5" class="glim-art-fill-accent"/><path d="M155.89 26.11A5.5 5.5 0 0 1 148.11 33.89Z" class="glim-art-fill-accent-shade"/></g></g>' +
     '</svg>';
 
   /* GlimStone's NOTIFY_PROVIDERS (@glimstone/core/notifyProviders) without

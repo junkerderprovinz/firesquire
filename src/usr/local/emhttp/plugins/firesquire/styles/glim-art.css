@@ -3,8 +3,7 @@
  * picture palette, each lit on its upper left half, and its parts come in on
  * the motion engine as TowerTorch stamps it: from their own depth, the nearer
  * the later, then a round part pops, a wheel turns home or a line draws
- * itself, and small yellow marks drift on once they have landed, a round
- * spark on a circle and any other mark on an ellipse.
+ * itself, and small yellow marks drift on once they have landed.
  *
  * Without TowerTorch the palette follows Unraid's theme. */
 
@@ -78,11 +77,13 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) .glim-art {
   --art-stone: color-mix(in oklab, var(--tt-surface-3, #e0e0e0), var(--tt-text, #161616) 22%);
 }
 .glim-art {
+  --art-on-ok: var(--art-cut);
   --art-accent-shade: color-mix(in oklab, var(--art-accent) 76%, black);
   --art-stone-shade: color-mix(in oklab, var(--art-stone) 55%, var(--art-deep));
   --art-ok-shade: color-mix(in oklab, var(--art-ok) 78%, black);
 }
 html:is(.Theme--white, .Theme--azure) .glim-art {
+  --art-on-ok: #fff;
   --art-stone-shade: color-mix(in oklab, var(--art-stone) 84%, var(--art-cut));
 }
 .glim-art-fill-accent { fill: var(--art-accent); }
@@ -103,12 +104,13 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
 .glim-art-stroke-ok { stroke: var(--art-ok); }
 .glim-art-fill-ok-shade { fill: var(--art-ok-shade); }
 .glim-art-stroke-ok-shade { stroke: var(--art-ok-shade); }
+.glim-art-stroke-on-ok { stroke: var(--art-on-ok); }
 
 /* A picture at rest is whole, its line drawn, which is what off and reduced
    motion show. A part moves about the picture, a pop or a turn about its own
    middle. The layer classes give the order the parts arrive in. */
 .glim-art [data-part] { transform-box: view-box; }
-.glim-art :is(.glim-art-pop, .glim-art-turn, .glim-art-orbit, .glim-art-orbit-keep) {
+.glim-art :is(.glim-art-pop, .glim-art-turn) {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -125,7 +127,10 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
 .glim-art-l6 { --layer: 6; }
 .glim-art-l7 { --layer: 7; }
 
-/* An empty card's picture stands where its glyph would, 6rem wide. */
+/* An empty card: its picture where a glyph would stand, 6rem wide, over one
+   title in the muted text colour. */
+.glim-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 12px; text-align: center; }
+.glim-empty .glim-empty-title { margin: 0; font-size: 13px; line-height: 20px; color: var(--tt-text-dim, var(--alt-text-color, #8d8d8d)); text-align: center; }
 .glim-empty-art { display: inline-flex; }
 .glim-empty-art > svg { display: block; width: 6rem; height: auto; overflow: visible; }
 
@@ -160,14 +165,6 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
 }
 @keyframes glim-art-idle-y {
   50% { translate: 0 calc(var(--art-idle-y, -10px) * var(--motion-art-idle, 0)); }
-}
-@keyframes glim-art-orbit {
-  from { transform: rotate(-360deg); }
-  to { transform: none; }
-}
-@keyframes glim-art-orbit-keep {
-  from { transform: rotate(360deg); }
-  to { transform: none; }
 }
 @keyframes glim-art-idle-x {
   from { transform: none; animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
@@ -208,21 +205,6 @@ html:is(.Theme--white, .Theme--azure) .glim-art {
       calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
       var(--art-idle-from),
       var(--art-idle-from);
-  }
-  /* A round spark circles a point just below it at an even speed, so it never
-     slows to a crawl, and the group inside turns back as far, so its light
-     stays where it was drawn and the pair keeps the degree of lean. */
-  html:not([data-tt-motion="off"]) .glim-art .glim-art-orbit {
-    --art-orbit-round: calc(var(--motion-art-dur) * (4.5 + var(--layer, 0) * .75));
-    --art-orbit-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
-    transform-origin: 50% calc(50% + var(--art-orbit-r, 12px) * var(--motion-art-idle, 0));
-    animation: glim-art-orbit var(--art-orbit-round) linear infinite;
-    animation-delay: var(--art-orbit-from);
-  }
-  html:not([data-tt-motion="off"]) .glim-art .glim-art-orbit-keep {
-    rotate: 1deg;
-    animation: glim-art-orbit-keep var(--art-orbit-round) linear infinite;
-    animation-delay: var(--art-orbit-from);
   }
   .glim-art .glim-art-turn {
     animation: glim-art-turn var(--motion-art-dur) var(--tt-motion-spring, cubic-bezier(.34, 1.4, .64, 1)) backwards;
