@@ -187,6 +187,14 @@ The plugin files live under [`src/`](src/) mirroring the on-disk layout
 (`/usr/local/emhttp/plugins/firesquire/`). The release `.txz` is built by CI on
 a tagged push (`v*`), built on Linux so executable bits are preserved.
 
+```
+plugin/
+  unraid/firesquire.plg   installer: fetch the .txz from the GitHub release, install it
+  firesquire.plg          3.9.9 bridge at the old address: installs the same release, then swaps in unraid/firesquire.plg
+  pkg_build.sh            package src/ into the .txz
+  test/                   node tests, one file per topic
+```
+
 Assets (icon, banner) are generated with
 [`.github/assets/render-assets.mjs`](.github/assets/render-assets.mjs).
 

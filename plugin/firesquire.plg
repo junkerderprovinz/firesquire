@@ -1,0 +1,153 @@
+<?xml version='1.0' standalone='yes'?>
+<!DOCTYPE PLUGIN [
+<!ENTITY name      "firesquire">
+<!ENTITY pkg       "firesquire">
+<!ENTITY author    "Junker der Provinz">
+<!ENTITY version   "3.9.9">
+<!ENTITY pkgver    "1.6.2">
+<!ENTITY launch    "Main">
+<!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin">
+<!ENTITY pluginURL "&gitURL;/firesquire.plg">
+<!ENTITY pkgURL    "https://github.com/junkerderprovinz/firesquire/releases/download/v&pkgver;/&pkg;-&pkgver;.txz">
+<!ENTITY emhttp    "/usr/local/emhttp/plugins/&pkg;">
+<!ENTITY plgPath   "/boot/config/plugins/&pkg;">
+<!ENTITY sha256 "f2d2070c9fb55b3275e5913d00a984906357744a92f838939fc407ae195ac788">
+<!ENTITY helperVer "v1.4.1">
+<!ENTITY helperURL "https://github.com/junkerderprovinz/parleyport/releases/download/&helperVer;">
+<!ENTITY fortressSHA "5a73857b5fe40060367493772b37a4c8eb6fdf8839ec3d0596d8ad82ea805883">
+<!ENTITY notifySHA "cda8bd3a8a79974b105aff32d8b5b5663a71fef93afc439cab2873682ceb9f70">
+]>
+
+<PLUGIN name="&name;"
+        author="&author;"
+        version="&version;"
+        launch="&launch;"
+        pluginURL="&pluginURL;"
+        min="6.10.0"
+        support="https://forums.unraid.net/topic/199508-support-junkerderprovinz-firesquire/">
+
+<!-- Plugins-tab logo via the ICON element + local path (name-independent, the
+     FanCtrlPlus convention). -->
+<ICON>
+/usr/local/emhttp/plugins/&pkg;/images/&pkg;.png
+</ICON>
+
+  <CHANGES>
+## 3.9.9
+FireSquire moves to new version numbers. This update installs FireSquire 1.6.3, and a minute later your plugin list shows 1.6.3. Later updates arrive as usual, and your settings stay as they are.
+  </CHANGES>
+
+  <!-- This bridge stays at the address older installs check. It installs the
+       package of release v&pkgver; and then hands over to unraid/&pkg;.plg. -->
+  <FILE Name="&plgPath;/&pkg;-&pkgver;.txz">
+    <URL>&pkgURL;</URL>
+    <SHA256>&sha256;</SHA256>
+  </FILE>
+
+  <!-- Install -->
+  <FILE Run="/bin/bash">
+    <INLINE>
+      echo "Installing FireSquire &pkgver; ..."
+      # installpkg overwrites same-path files but does not delete files that were
+      # removed between versions (the .txz name carries the version, so each is a
+      # "new" package). Wipe any previous FireSquire package + the plugin dir
+      # first, so stale files (e.g. an old .page) never linger.
+      for p in /var/log/packages/&pkg;*; do
+        if [ -e "$p" ]; then removepkg "$(basename "$p")" 2>/dev/null; fi
+      done
+      rm -rf "&emhttp;"
+      installpkg "&plgPath;/&pkg;-&pkgver;.txz"
+      # Unraid keeps every downloaded package on the flash, and only this one is needed.
+      find "&plgPath;" -maxdepth 1 -name '&pkg;-*.txz' ! -name '&pkg;-&pkgver;.txz' -delete 2>/dev/null
+      # Enforce the exec bit on the engine (NTFS/CI builds can drop it)
+      chmod +x "&emhttp;/&pkg;-check.sh" 2>/dev/null
+      # ParleyPort's helpers for the fortress and the notifications, kept on
+      # the flash for offline boots. Without one, its part stays out, so a
+      # failed download never stops the install.
+      helper() {
+        file="&plgPath;/$1-&helperVer;"
+        find "&plgPath;" -maxdepth 1 -name "$1-v*" ! -name "$1-&helperVer;" -delete 2>/dev/null
+        if [ ! -s "$file" ]; then
+          if curl -fsSL --max-time 60 -o "$file.part" "&helperURL;/$1-linux-amd64" 2>/dev/null; then mv "$file.part" "$file"; fi
+        fi
+        if echo "$2  $file" | sha256sum -c --status 2>/dev/null; then
+          install -m 0755 "$file" "&emhttp;/$1"
+        else
+          rm -f "$file" "$file.part"
+          echo "The $1 helper could not be loaded, so FireSquire goes without it for now."
+        fi
+      }
+      helper fortress "&fortressSHA;"
+      helper notify "&notifySHA;"
+      # A membership from before TollRoll's hub learns to hand it the messages.
+      php -r "require '&emhttp;/include/fs_fortress.php'; fs_fortress_uses_ensure('&plgPath;/fortress');" 2>/dev/null
+      # The fortress is asked for a new phrase every 15 minutes, clear of the
+      # check's half past, and a schedule set on the settings page lives on
+      # the flash next to it.
+      cron="7,22,37,52 * * * * /bin/bash &emhttp;/&pkg;-follow.sh"
+      if [ "$(cat "&plgPath;/fortress.cron" 2>/dev/null)" != "$cron" ]; then echo "$cron" > "&plgPath;/fortress.cron"; fi
+      # TollRoll counts a plugin whose status is older than an hour as gone, so
+      # the status of the last check is written again every hour.
+      cron="47 * * * * /usr/bin/php &emhttp;/&pkg;-history.php --refresh >/dev/null 2>/dev/null"
+      if [ "$(cat "&plgPath;/status.cron" 2>/dev/null)" != "$cron" ]; then echo "$cron" > "&plgPath;/status.cron"; fi
+      /usr/local/sbin/update_cron 2>/dev/null
+      echo ""
+      cat "&emhttp;/banner.txt" 2>/dev/null
+      echo ""
+      echo "FireSquire is ready!"
+    </INLINE>
+  </FILE>
+
+  <!-- The plugin manager copies this bridge to the flash drive after the FILE
+       steps, so the real .plg can only replace it from a job that outlives them. -->
+  <FILE Name="/tmp/&pkg;-bridge.sh" Mode="0755">
+    <INLINE>
+#!/bin/bash
+plg=/boot/config/plugins/&pkg;.plg
+for i in $(seq 1 240); do
+  sleep 15
+  pgrep -f '/[p]lugin (install|update)' >/dev/null &amp;&amp; continue
+  grep -qE 'ENTITY version +"3\.9\.9"' "$plg" || exit 0
+  tmp=$(mktemp)
+  if curl -fsL --max-time 30 -o "$tmp" 'https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid/firesquire.plg' &amp;&amp; grep -q '/unraid"' "$tmp"; then
+    cp "$tmp" "$plg"
+    rm -f "$tmp"
+    logger -t &pkg; "moved to https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid/firesquire.plg"
+    exit 0
+  fi
+  rm -f "$tmp"
+done
+    </INLINE>
+  </FILE>
+
+  <FILE Run="/bin/bash">
+    <INLINE>
+      setsid nohup /tmp/&pkg;-bridge.sh >/dev/null 2>&amp;1 &amp;
+    </INLINE>
+  </FILE>
+
+  <!-- Remove. This has to be a <FILE ... Method="remove"> block: Unraid's plugin
+       manager only runs <FILE> elements, so a bare <REMOVE> tag is silently ignored
+       and the cleanup never runs. It has to end with exit 0, or Unraid leaves the
+       .plg on the flash and it reinstalls on boot. No daemon runs; removing the
+       folder on the flash drops the channels and the schedules, and update_cron
+       takes them out of cron. -->
+  <FILE Run="/bin/bash" Method="remove">
+    <INLINE>
+      # goodbye banner first, while the files still exist
+      cat "&emhttp;/banner.txt" 2>/dev/null
+      echo ""
+      echo "Bye!"
+      echo ""
+      pkg=$(ls /var/log/packages/ 2>/dev/null | grep -E "^&pkg;(-[^-]+-[^-]+-[^-]+)?$" | head -n1)
+      if [ -n "$pkg" ]; then removepkg "$pkg" 2>/dev/null; fi
+      removepkg "&pkg;" 2>/dev/null
+      rm -rf "&emhttp;"
+      rm -rf "&plgPath;" /var/local/firesquire
+      rm -f /var/local/fortress/firesquire.json /var/local/fortress/firesquire.*.json
+      /usr/local/sbin/update_cron 2>/dev/null
+      exit 0
+    </INLINE>
+  </FILE>
+
+</PLUGIN>

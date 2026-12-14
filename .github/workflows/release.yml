@@ -8,6 +8,10 @@ name: Release
 # version whose release asset is not live yet; a failure before the flip leaves
 # main on the previous version (zero user impact, re-run the tag to heal).
 #
+# plugin/firesquire.plg is the bridge for installs from before the 1.x line,
+# which compare versions as text and never take 1.x over 3.x. It keeps its own
+# version and gets the same package flip in <!ENTITY pkgver>.
+#
 # To release, add a "## X.Y.Z" block to plugin/unraid/firesquire.plg <CHANGES>
 # and `git tag vX.Y.Z` on main. The hash is not set by hand; CI flips it after
 # the asset is live. The block's bold category labels become the release's
@@ -122,7 +126,7 @@ jobs:
           done
           echo "::error::release asset not reachable: $url"; exit 1
 
-      - name: Flip version + SHA256 in firesquire.plg on main (final step)
+      - name: Flip version + SHA256 in both .plg files on main (final step)
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           ver="${{ steps.v.outputs.version }}"
@@ -134,13 +138,19 @@ jobs:
             || { echo "::error::version not written into firesquire.plg"; exit 1; }
           grep -qE "<!ENTITY sha256[[:space:]]+\"${sha}\">" plugin/unraid/firesquire.plg \
             || { echo "::error::SHA256 not written into firesquire.plg"; exit 1; }
+          sed -i -E "s#(<!ENTITY pkgver[[:space:]]+\")[^\"]*(\">)#\1${ver}\2#" plugin/firesquire.plg
+          sed -i -E "s#(<!ENTITY sha256[[:space:]]+\")[0-9a-fA-F]{64}(\">)#\1${sha}\2#" plugin/firesquire.plg
+          grep -qE "<!ENTITY pkgver[[:space:]]+\"${ver}\">" plugin/firesquire.plg \
+            || { echo "::error::package version not written into the bridge"; exit 1; }
+          grep -qE "<!ENTITY sha256[[:space:]]+\"${sha}\">" plugin/firesquire.plg \
+            || { echo "::error::SHA256 not written into the bridge"; exit 1; }
           # The pin is the owner's commit, so no bot shows up among the contributors.
           git config user.name "junkerderprovinz"
           git config user.email "jdp@braethoria.com"
-          if git diff --quiet -- plugin/unraid/firesquire.plg; then
+          if git diff --quiet -- plugin/unraid/firesquire.plg plugin/firesquire.plg; then
             echo "firesquire.plg already current, nothing to commit"
           else
-            git add plugin/unraid/firesquire.plg
+            git add plugin/unraid/firesquire.plg plugin/firesquire.plg
             git commit -m "ci: pin release version v${ver} [skip ci]"
             git pull --rebase origin main
             git push origin HEAD:main
