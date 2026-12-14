@@ -61,7 +61,7 @@ function load(L, opts) {
   const win = { csrf_token: 'tok', open: (u) => log.opened.push(u), location: { set href(v) { log.went.push(v); } } };
   class FormData { constructor() { this.f = []; } append(k, v) { this.f.push(k + '=' + v); } toString() { return this.f.join('&'); } }
   const consts = ['REPO', 'RELEASES_API', 'GLS_VER', 'GLS_REPO', 'PARLEYPORT_REPO', 'UPDATE_URL'].map((n) => (new RegExp('  var ' + n + ' = [^;]+;').exec(info) || [''])[0]).join('\n');
-  const fns = ['card', 'blank', 'release', 'version', 'timeAgo', 'newer', 'versionCard', 'updateState', 'askUpdates', 'componentsCard', 'licence', 'componentRow', 'notesSource', 'openNotes', 'notesInline', 'notesDom'].map((n) => grabFn(info, n)).join('\n');
+  const fns = ['card', 'blank', 'release', 'version', 'web', 'timeAgo', 'newer', 'versionCard', 'updateState', 'askUpdates', 'componentsCard', 'licence', 'componentRow', 'notesSource', 'openNotes', 'notesInline', 'notesDom'].map((n) => grabFn(info, n)).join('\n');
   const api = new Function('UI', 'el', 't', 'root', 'ver', 'window', 'fetch', 'FormData', 'seq', 'document', consts + '\n' + fns + '\nreturn { versionCard: versionCard, componentsCard: componentsCard, version: version, newer: newer, notesDom: notesDom, notesSource: notesSource };')(
     UI, (t, c, x) => new N(t, c, x), (k) => L[k], root, o.ver, win, fetch, FormData, 0, { createTextNode: (x) => new N('#text', '', x) });
   return Object.assign(api, { log, answers: o.answers, into: () => new N('div') });
@@ -88,9 +88,9 @@ console.log('\nEvery version reads as text and opens its newest release');
   const pins = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'glimstone.json'), 'utf8')).targets.map((t) => t.version);
   ok('GlimStone is 5.1.2, and both pins name it', /var GLS_VER = "5\.1\.2";/.test(info) && pins.join() === '5.1.2,5.1.2', pins.join());
   const { version, newer } = load(en);
-  const v = version('v3.0.3', 'R');
+  const v = version('v3.0.3', 'https://r.example');
   ok('a release is a link that shows the number alone', v.tagName === 'A' && v.textContent === '3.0.3');
-  ok('it opens the newest release in a new tab', v.href === 'R/releases/latest' && v.target === '_blank' && v.rel === 'noopener noreferrer');
+  ok('it opens the newest release in a new tab', v.href === 'https://r.example/releases/latest' && v.target === '_blank' && v.rel === 'noopener noreferrer');
   ok('it is no button', !v.cls.has('fs-btn') && v.cls.has('fs-ver'));
   const dev = version('dev', 'R');
   ok('a build without a release says so, without a link', dev.tagName === 'SPAN' && dev.textContent === 'dev, not a released build');
@@ -266,6 +266,10 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('age seals the calls, since FireSquire keeps no logins of its own', en.comp_age === 'Seals calls for the device they are meant for, with post-quantum keys.' && en.comp_yggdrasil === 'Used when devices connect directly through your own relay.');
     const other = '[{"name":"other","version":"v1.0.0","repoUrl":"https://example.org","license":"MIT","licenseUrl":"https://example.org/L"}]';
     ok('a program the plugin has no words for stays out', rowsOf(load(en, { components: other })).map(name).join() === 'ParleyPort,GlimStone');
+    const odd = '[{"name":"age","version":"v1.4.0","repoUrl":"javascript:alert(1)","license":"BSD-3-Clause","licenseUrl":"javascript:alert(2)"}]';
+    const oddAge = rowsOf(load(en, { components: odd }))[0];
+    ok('an address that is not a web page leaves the number and licence as plain text', oddAge.find('fs-ver').tagName === 'SPAN' && !oddAge.find('fs-ver').href
+      && oddAge.find('fs-ver').textContent === '1.4.0' && oddAge.find('fs-ver-lic').tagName === 'SPAN' && !oddAge.find('fs-ver-lic').href);
     ok('without the helper\'s list, neither row', rowsOf(load(en)).map(name).join() === 'ParleyPort,GlimStone');
     ok('the page asks the fortress helper for the list, only when it is there', /if \(\$fsFortress\) \{\s*exec\(escapeshellarg\("\$fsWeb\/fortress"\) \. ' components -json/.test(page) && /data-fs-components="/.test(page));
   }

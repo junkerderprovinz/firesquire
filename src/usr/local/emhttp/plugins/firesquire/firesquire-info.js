@@ -112,9 +112,14 @@
   function version(ver, repo) {
     var v = release(ver);
     if (!v) return el("span", "fs-ver fs-num", UI.t("ver_unreleased", [String(ver || "").replace(/^v/, "") || "?"]));
+    if (!web(repo)) return el("span", "fs-ver fs-num", v);
     var a = blank(el("a", "fs-ver fs-num", v));
     a.href = repo + "/releases/latest";
     return a;
+  }
+  // The fortress helper's list is data, so only a web address becomes a link.
+  function web(href) {
+    return /^https?:\/\//i.test(href || "");
   }
   // "3 minutes ago" or "yesterday" in the page's language, the way GlimStone's timeAgo says it.
   function timeAgo(at, now) {
@@ -317,6 +322,7 @@
     c.appendChild(list);
   }
   function licence(name, href) {
+    if (!web(href)) return el("span", "fs-ver-lic", name);
     var a = blank(el("a", "fs-ver-lic", name));
     a.href = href;
     return a;
