@@ -14,7 +14,7 @@ const update = read('include/FireSquireUpdate.php');
 const en = JSON.parse(read('lang/en.json'));
 const de = JSON.parse(read('lang/de.json'));
 // The helpers' version as the page reads it from the installed plugin file.
-const helperVer = /<!ENTITY helperVer "([^"]+)">/.exec(fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8'))[1];
+const helperVer = /<!ENTITY helperVer "([^"]+)">/.exec(fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8'))[1];
 // What `fortress components -json` of those helpers prints.
 const helperComponents = fs.readFileSync(path.join(__dirname, 'fixtures', 'fortress-components.json'), 'utf8').trim();
 

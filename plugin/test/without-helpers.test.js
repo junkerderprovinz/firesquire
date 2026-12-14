@@ -14,7 +14,7 @@ const { DIR, read, ok, done } = require('./lib');
 const en = JSON.parse(read('lang/en.json'));
 
 console.log('\nThe install');
-const plg = fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8');
+const plg = fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8');
 const urls = [...plg.matchAll(/<URL>([^<]*)<\/URL>/g)].map((m) => m[1].trim());
 ok('downloads only its own package', urls.length === 1 && urls[0] === '&pkgURL;', urls.join(' '));
 const ent = (n) => (new RegExp('<!ENTITY ' + n + '\\s+"([^"]*)">').exec(plg) || [])[1] || '';

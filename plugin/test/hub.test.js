@@ -54,7 +54,7 @@ fs.utimesSync(fj, new Date(2000, 0, 1), new Date(2000, 0, 1));
 php(`require '${FLIB}'; fs_fortress_uses_ensure('${T}/fortress');`);
 ok('the file is left alone once it does', fs.statSync(fj).mtime.getFullYear() === 2000);
 ok('a new member joins with both', /const FS_FORTRESS_USES = 'backup\.last,notify\.deliver';/.test(read('include/fs_fortress.php')));
-ok('the install adds it to a membership from before', /fs_fortress_uses_ensure\(/.test(fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8')));
+ok('the install adds it to a membership from before', /fs_fortress_uses_ensure\(/.test(fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8')));
 
 console.log('\nSending');
 fs.mkdirSync(path.join(tmp, 'state'));

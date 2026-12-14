@@ -98,7 +98,7 @@ for (const f of fs.readdirSync(langDir)) {
   }
 }
 ok('no string breaks a line by hand', broken.length === 0, broken.join(', '));
-const changes = (/<CHANGES>([\s\S]*?)<\/CHANGES>/.exec(fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8')) || [])[1] || '';
+const changes = (/<CHANGES>([\s\S]*?)<\/CHANGES>/.exec(fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8')) || [])[1] || '';
 const wrapped = changes.split('\n').filter((l) => /^\s{2,}\S/.test(l) && !/^\s*(- |#|---)/.test(l) && !/^\s*[✨🎨⚡🐛🌐]/u.test(l));
 ok('every release note is one line', wrapped.length === 0, wrapped.slice(0, 3).join(' / '));
 

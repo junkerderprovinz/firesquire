@@ -14,7 +14,7 @@ const bin = path.join(root, 'bin');
 fs.mkdirSync(bin);
 const PATH = posix(bin) + ':' + (process.platform === 'win32' ? '/usr/bin:/bin' : process.env.PATH);
 
-const plg = fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8');
+const plg = fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8');
 const entities = Object.fromEntries([...plg.matchAll(/<!ENTITY\s+(\w+)\s+"([^"]*)">/g)].map((m) => [m[1], m[2]]));
 const install = plg.match(/<!-- Install -->\s*<FILE Run="\/bin\/bash">\s*<INLINE>([\s\S]*?)<\/INLINE>/)[1];
 const flash = path.join(root, 'flash');

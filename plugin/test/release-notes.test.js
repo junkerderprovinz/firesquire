@@ -7,7 +7,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { ok, done } = require('./lib');
 
-const PLG = path.join(__dirname, '..', 'firesquire.plg');
+const PLG = path.join(__dirname, '..', 'unraid', 'firesquire.plg');
 const plg = fs.readFileSync(PLG, 'utf8');
 const changes = (/<CHANGES>([\s\S]*?)<\/CHANGES>/.exec(plg) || [])[1] || '';
 const versions = [...changes.matchAll(/^## (\d+\.\d+\.\d+)$/gm)].map((m) => m[1]);

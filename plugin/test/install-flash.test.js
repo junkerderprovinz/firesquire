@@ -7,7 +7,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { ok, done } = require('./lib');
 
-const plg = fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8');
+const plg = fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8');
 const entities = Object.fromEntries([...plg.matchAll(/<!ENTITY\s+(\w+)\s+"([^"]*)">/g)].map((m) => [m[1], m[2]]));
 const install = plg.match(/<!-- Install -->\s*<FILE Run="\/bin\/bash">\s*<INLINE>([\s\S]*?)<\/INLINE>/)[1];
 

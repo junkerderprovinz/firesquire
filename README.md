@@ -176,7 +176,7 @@ The WebGUI layer is a small PHP page (`FireSquireReport.php`) that runs the engi
 **By URL (today):** Unraid → **Plugins** → **Install Plugin**, paste:
 
 ```
-https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/firesquire.plg
+https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid/firesquire.plg
 ```
 
 <br>

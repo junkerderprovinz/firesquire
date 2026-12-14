@@ -43,7 +43,7 @@ const VIEW = { width: 1280, height: 800 };
 const DEMO_NAME = "Tower";
 const DEMO_DESCRIPTION = "Media server";
 const VERSION = process.env.FS_VERSION ||
-  /<!ENTITY\s+version\s+"([^"]+)"/.exec(readFileSync(join(repo, "plugin", "firesquire.plg"), "utf8"))[1];
+  /<!ENTITY\s+version\s+"([^"]+)"/.exec(readFileSync(join(repo, "plugin", "unraid", "firesquire.plg"), "utf8"))[1];
 const ENGLISH_UI = readFileSync(join(web, "lang", "en.json"), "utf8");
 
 const SETTINGS = /\/plugins\/towertorch\/server\/ttapi\.php\?path=config(&|$)/;

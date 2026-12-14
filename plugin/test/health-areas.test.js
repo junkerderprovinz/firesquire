@@ -106,7 +106,7 @@ const again = JSON.parse(fs.readFileSync(plain, 'utf8'));
 ok('the status is written again from the last check', fs.statSync(plain).mtime.getFullYear() > 2000 && again.state === st.state);
 ok('and still says when that check ran', again.sampledAt === st.sampledAt, again.sampledAt);
 ok('it keeps the history on the flash as it is', fs.statSync(hist).mtime.getFullYear() === 2000);
-ok('the plugin asks for it every hour', /^\s*cron="47 \* \* \* \* \/usr\/bin\/php &emhttp;\/&pkg;-history\.php --refresh /m.test(fs.readFileSync(path.join(__dirname, '..', 'firesquire.plg'), 'utf8')));
+ok('the plugin asks for it every hour', /^\s*cron="47 \* \* \* \* \/usr\/bin\/php &emhttp;\/&pkg;-history\.php --refresh /m.test(fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg'), 'utf8')));
 const backOut = cli({ verdict: 'GO', checks: [{ tier: 'critical', id: 'flash', status: 'pass', key: 'flash_ok', args: [] },
   { tier: 'warning', id: 'smart', status: 'pass', key: 'smart_ok', args: ['3'] }, { tier: 'health', id: 'cert', status: 'pass', key: 'cert_ok', args: ['a.pem', '2034-01-01'] }] }, 'de');
 const backs = backOut.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
