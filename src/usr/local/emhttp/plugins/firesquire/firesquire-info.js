@@ -63,7 +63,7 @@
     { id: "xrp", symbol: "XRP", name: "XRP", tile: ["#23292f", "#ffffff"], rest: "var(--fs-coin-xrp)", networks: [{ id: "xrpl", name: "XRP Ledger", address: XRP, note: "crypto_notag" }] }
   ];
 
-  var GLS_VER = "5.0.6";
+  var GLS_VER = "5.1.2";
   var GLS_REPO = "https://github.com/junkerderprovinz/glimstone";
   var RELEASES_API = "https://api.github.com/repos/junkerderprovinz/firesquire/releases";
   var PARLEYPORT_REPO = "https://github.com/junkerderprovinz/parleyport";
@@ -297,7 +297,8 @@
     });
   }
   /* GlimStone's Components card: every other version FireSquire brings along,
-     what each is in its (i), the programs by name and GlimStone's row last.
+     what each is in its (i), the programs by name, then ParleyPort and
+     GlimStone at the foot, the two every app of the family shares.
      ParleyPort's helpers come with the plugin's own release, so there is no
      switch to update them. Yggdrasil and age are what the fortress helper
      carries; a program it lists that FireSquire has no words for stays out. */
@@ -305,25 +306,31 @@
     var c = card(t("comp_title"), into, t("comp_hint")), list = el("ul", "fs-ver-rows");
     var helpers = root.getAttribute("data-fs-helpers"), rows = [];
     var hints = { Yggdrasil: "comp_yggdrasil", age: "comp_age" };
-    if (helpers) rows.push({ name: "ParleyPort", li: componentRow("ParleyPort", t("comp_helpers"), version(helpers, PARLEYPORT_REPO)) });
     JSON.parse(root.getAttribute("data-fs-components") || "[]").forEach(function (p) {
       if (!hints[p.name]) return;
-      var lic = blank(el("a", "fs-ver-lic", p.license));
-      lic.href = p.licenseUrl;
-      rows.push({ name: p.name, li: componentRow(p.name, t(hints[p.name]), version(p.version, p.repoUrl), lic) });
+      rows.push({ name: p.name, li: componentRow(p.name, t(hints[p.name]), version(p.version, p.repoUrl), licence(p.license, p.licenseUrl)) });
     });
     rows.sort(function (a, b) { return a.name.localeCompare(b.name, "en", { sensitivity: "base" }); });
     rows.forEach(function (r) { list.appendChild(r.li); });
-    list.appendChild(componentRow("GlimStone", t("comp_design"), version(GLS_VER, GLS_REPO)));
+    if (helpers) list.appendChild(componentRow("ParleyPort", t("comp_helpers"), version(helpers, PARLEYPORT_REPO)));
+    list.appendChild(componentRow("GlimStone", t("comp_design"), version(GLS_VER, GLS_REPO), licence("AGPL-3.0", GLS_REPO + "/blob/main/LICENSE")));
     c.appendChild(list);
   }
-  function componentRow(name, hint, number, licence) {
-    var li = el("li", "fs-ver-row"), nm = el("span", "fs-ver-name");
+  function licence(name, href) {
+    var a = blank(el("a", "fs-ver-lic", name));
+    a.href = href;
+    return a;
+  }
+  // The licence stands before the number, so the two keep one line when a
+  // narrow card moves them under the name.
+  function componentRow(name, hint, number, lic) {
+    var li = el("li", "fs-ver-row"), nm = el("span", "fs-ver-name"), end = el("span", "fs-ver-end");
     nm.appendChild(el("span", "fs-ver-part", name));
     nm.appendChild(UI.info(hint));
-    if (licence) nm.appendChild(licence);
     li.appendChild(nm);
-    li.appendChild(number);
+    if (lic) end.appendChild(lic);
+    end.appendChild(number);
+    li.appendChild(end);
     return li;
   }
   // A button in the shape of the README's buttons. One with a window to open

@@ -157,7 +157,7 @@
   "ver_unreleased": "{0}, non è una versione pubblicata",
   "comp_title": "Componenti",
   "comp_hint": "Tutto ciò di cui è fatto FireSquire o che porta con sé, con la sua versione.",
-  "comp_design": "Sistema di design",
+  "comp_design": "Sistema di design.",
   "comp_helpers": "Gli assistenti per la fortezza e le notifiche che FireSquire porta con sé.",
   "comp_yggdrasil": "Usato quando i dispositivi si collegano direttamente tramite il tuo relay.",
   "comp_age": "Sigilla le chiamate per il dispositivo a cui sono destinate, con chiavi post-quantistiche.",

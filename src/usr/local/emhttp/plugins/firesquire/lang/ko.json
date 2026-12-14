@@ -129,7 +129,7 @@
   "ver_unreleased": "{0}, 공개되지 않은 빌드",
   "comp_title": "구성 요소",
   "comp_hint": "FireSquire을(를) 이루거나 함께 제공되는 모든 것과 그 버전.",
-  "comp_design": "디자인 시스템",
+  "comp_design": "디자인 시스템.",
   "comp_helpers": "FireSquire가 함께 가져오는 요새 및 알림 도우미입니다.",
   "comp_yggdrasil": "기기들이 내 릴레이를 통해 직접 연결될 때 사용됩니다.",
   "comp_age": "호출을 받을 기기용으로 양자 내성 키로 봉인합니다.",

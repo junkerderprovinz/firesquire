@@ -129,7 +129,7 @@
   "ver_unreleased": "{0}, không phải bản phát hành",
   "comp_title": "Thành phần",
   "comp_hint": "Mọi thứ tạo nên FireSquire hoặc đi kèm, cùng phiên bản của chúng.",
-  "comp_design": "Hệ thống thiết kế",
+  "comp_design": "Hệ thống thiết kế.",
   "comp_helpers": "Các trình trợ giúp pháo đài và thông báo mà FireSquire mang theo.",
   "comp_yggdrasil": "Dùng khi các thiết bị kết nối trực tiếp qua relay của riêng bạn.",
   "comp_age": "Niêm phong các lệnh gọi cho đúng thiết bị nhận, bằng khóa hậu lượng tử.",

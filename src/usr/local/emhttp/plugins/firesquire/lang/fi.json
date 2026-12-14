@@ -160,7 +160,7 @@
   "ver_unreleased": "{0}, ei julkaistu versio",
   "comp_title": "Komponentit",
   "comp_hint": "Kaikki, mistä FireSquire koostuu tai mitä se tuo mukanaan, versioineen.",
-  "comp_design": "Suunnittelujärjestelmä",
+  "comp_design": "Suunnittelujärjestelmä.",
   "comp_helpers": "Linnoituksen ja ilmoitusten apuohjelmat, jotka FireSquire tuo mukanaan.",
   "comp_yggdrasil": "Käytetään, kun laitteet yhdistyvät suoraan oman välityspalvelimesi kautta.",
   "comp_age": "Sinetöi kutsut sille laitteelle, jolle ne on tarkoitettu, kvanttiturvallisilla avaimilla.",

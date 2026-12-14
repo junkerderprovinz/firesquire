@@ -62,7 +62,7 @@
     ver_unreleased: '{0}, not a released build',
     comp_title: 'Components',
     comp_hint: 'Everything FireSquire is made of or brings along, with its version.',
-    comp_design: 'Design system',
+    comp_design: 'Design system.',
     comp_helpers: 'The fortress and notification helpers that FireSquire brings along.',
     comp_yggdrasil: 'Used when devices connect directly through your own relay.',
     comp_age: 'Seals calls for the device they are meant for, with post-quantum keys.',

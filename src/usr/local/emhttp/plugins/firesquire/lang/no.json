@@ -157,7 +157,7 @@
   "ver_unreleased": "{0}, ikke en utgitt versjon",
   "comp_title": "Komponenter",
   "comp_hint": "Alt FireSquire består av eller har med seg, med versjon.",
-  "comp_design": "Designsystem",
+  "comp_design": "Designsystem.",
   "comp_helpers": "Hjelperne for festningen og varslene som FireSquire har med seg.",
   "comp_yggdrasil": "Brukes når enheter kobles direkte gjennom ditt eget relay.",
   "comp_age": "Forsegler kall til enheten de er ment for, med post-kvante-nøkler.",

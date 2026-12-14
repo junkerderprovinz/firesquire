@@ -90,12 +90,12 @@ html.tt-popups-on #fs-info .fs-h .fs-info { margin-inline-start: 6px; color: inh
 /* the dot before "What's new", grey while nothing is unseen */
 #fs-info .fs-ver-dot { display: inline-block; flex: none; vertical-align: middle; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--fs-dim); }
 #fs-info .fs-ver-rows { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
-/* on a narrow card a row breaks before its number, which keeps to the end */
+/* on a narrow card a row breaks before its licence and number, which keep to the end */
 #fs-info .fs-ver-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
-#fs-info .fs-ver-row > .fs-ver { margin-inline-start: auto; }
+#fs-info .fs-ver-end { display: inline-flex; align-items: center; gap: 12px; margin-inline-start: auto; }
 #fs-info .fs-ver-name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-/* a licence beside its program's name, quieter than the name */
-#fs-info a.fs-ver-lic { color: var(--fs-dim); font-size: 12px; text-decoration: none; }
+/* a licence before its number, a step smaller and quieter */
+#fs-info a.fs-ver-lic { flex: none; padding-block: 2px; margin-block: -2px; color: var(--fs-dim); font-size: 12px; text-decoration: none; }
 @media (hover: hover) {
   #fs-info a.fs-ver-lic:hover { color: var(--fs-link); }
 }
@@ -172,8 +172,10 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) #fs-info .fs-rbtn-unit:not(:h
 
 .fs-crypto { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; border-radius: var(--fs-r-card); background: var(--fs-card); }
 /* The code's white plate takes the card radius; the quiet zone keeps the
-   rounded corners white by the standard. */
-.fs-qr { flex: none; width: 192px; height: 192px; padding: 12px; border-radius: var(--fs-r-card); background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+   rounded corners white by the standard. On a short screen the code gives
+   way first, so the window fits without scrolling, down to a size a phone
+   camera still reads. 592px is what the rest of the window takes around it. */
+.fs-qr { flex: none; width: clamp(128px, 85vh - 592px, 240px); max-width: 100%; height: auto; aspect-ratio: 1; padding: 12px; border-radius: var(--fs-r-card); background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
 .fs-qr svg { display: block; width: 100%; height: 100%; }
 .fs-win .fs-addr {
   width: 100%; margin: 0; text-align: center; overflow-wrap: anywhere; word-break: break-all;

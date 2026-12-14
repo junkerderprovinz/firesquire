@@ -175,7 +175,7 @@
   "ver_unreleased": "{0}, nevydaná verze",
   "comp_title": "Komponenty",
   "comp_hint": "Vše, z čeho se FireSquire skládá nebo co přináší, s verzí.",
-  "comp_design": "Designový systém",
+  "comp_design": "Designový systém.",
   "comp_helpers": "Pomocníci pro pevnost a oznámení, které FireSquire přináší s sebou.",
   "comp_yggdrasil": "Používá se, když se zařízení propojují přímo přes tvůj vlastní relay.",
   "comp_age": "Zapečeťuje volání pro zařízení, pro které jsou určena, pomocí postkvantových klíčů.",

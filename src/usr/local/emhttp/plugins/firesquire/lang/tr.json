@@ -139,7 +139,7 @@
   "ver_unreleased": "{0}, yayımlanmamış sürüm",
   "comp_title": "Bileşenler",
   "comp_hint": "FireSquire uygulamasının oluştuğu ya da beraberinde getirdiği her şey, sürümüyle.",
-  "comp_design": "Tasarım sistemi",
+  "comp_design": "Tasarım sistemi.",
   "comp_helpers": "FireSquire'ın beraberinde getirdiği kale ve bildirim yardımcıları.",
   "comp_yggdrasil": "Cihazlar kendi aktarıcın üzerinden doğrudan bağlandığında kullanılır.",
   "comp_age": "Çağrıları, gönderildikleri cihaz için kuantum sonrası anahtarlarla mühürler.",

@@ -129,7 +129,7 @@
   "ver_unreleased": "{0}、公開されていないビルド",
   "comp_title": "コンポーネント",
   "comp_hint": "FireSquire を構成するもの、または同梱されているもののすべてとそのバージョン。",
-  "comp_design": "デザインシステム",
+  "comp_design": "デザインシステム。",
   "comp_helpers": "FireSquire に付属する、要塞と通知のヘルパーです。",
   "comp_yggdrasil": "自分のリレーを通じてデバイス同士が直接つながるときに使います。",
   "comp_age": "呼び出しを宛先のデバイス向けに、耐量子鍵で封印します。",

@@ -163,7 +163,7 @@
   "ver_unreleased": "{0}, geen uitgebrachte versie",
   "comp_title": "Onderdelen",
   "comp_hint": "Alles waaruit FireSquire bestaat of wat het meebrengt, met de versie.",
-  "comp_design": "Ontwerpsysteem",
+  "comp_design": "Ontwerpsysteem.",
   "comp_helpers": "De helpers voor de vesting en de meldingen die FireSquire meebrengt.",
   "comp_yggdrasil": "Wordt gebruikt als apparaten rechtstreeks verbinden via je eigen relay.",
   "comp_age": "Verzegelt aanroepen voor het apparaat waarvoor ze bedoeld zijn, met post-kwantumsleutels.",
