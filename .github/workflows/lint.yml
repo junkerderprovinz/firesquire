@@ -19,14 +19,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: ShellCheck the engine
+        # shellcheck and PHP ship with the runner image, so an apt mirror that
+        # fails cannot break the lint.
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y shellcheck
+          shellcheck --version | head -n 2
           # fail the build on errors only; style warnings (e.g. SC2155) don't block
           shellcheck -S error src/usr/local/emhttp/plugins/firesquire/firesquire-check.sh src/usr/local/emhttp/plugins/firesquire/firesquire-health.sh src/usr/local/emhttp/plugins/firesquire/firesquire-more.sh src/usr/local/emhttp/plugins/firesquire/firesquire-watch.sh src/usr/local/emhttp/plugins/firesquire/firesquire-config.sh src/usr/local/emhttp/plugins/firesquire/firesquire-stop.sh src/usr/local/emhttp/plugins/firesquire/firesquire-hub.sh src/usr/local/emhttp/plugins/firesquire/firesquire-follow.sh
 
       - name: PHP lint
         run: |
-          sudo apt-get install -y php-cli
+          php --version | head -n 1
           find src -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: Plugin checks
