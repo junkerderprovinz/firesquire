@@ -117,9 +117,10 @@
     a.href = repo + "/releases/latest";
     return a;
   }
-  // The fortress helper's list is data, so only a web address becomes a link.
+  // The fortress helper's list is data, so only a web address made of the
+  // characters a URL may hold becomes a link.
   function web(href) {
-    return /^https?:\/\//i.test(href || "");
+    return /^https?:\/\/[\w\-.~:\/?#[\]@!$&'()*+,;=%]+$/i.test(href || "");
   }
   // "3 minutes ago" or "yesterday" in the page's language, the way GlimStone's timeAgo says it.
   function timeAgo(at, now) {

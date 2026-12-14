@@ -270,6 +270,9 @@ console.log('\nEvery version reads as text and opens its newest release');
     const oddAge = rowsOf(load(en, { components: odd }))[0];
     ok('an address that is not a web page leaves the number and licence as plain text', oddAge.find('fs-ver').tagName === 'SPAN' && !oddAge.find('fs-ver').href
       && oddAge.find('fs-ver').textContent === '1.4.0' && oddAge.find('fs-ver-lic').tagName === 'SPAN' && !oddAge.find('fs-ver-lic').href);
+    const broken = '[{"name":"age","version":"v1.4.0","repoUrl":"https://github.com/FiloSottile/age\\"><b>","license":"BSD-3-Clause","licenseUrl":"https://github.com/FiloSottile/age/blob/main/LICENSE x"}]';
+    const brokenAge = rowsOf(load(en, { components: broken }))[0];
+    ok('a web address with characters no URL holds stays plain text too', brokenAge.find('fs-ver').tagName === 'SPAN' && brokenAge.find('fs-ver-lic').tagName === 'SPAN');
     ok('without the helper\'s list, neither row', rowsOf(load(en)).map(name).join() === 'ParleyPort,GlimStone');
     ok('the page asks the fortress helper for the list, only when it is there', /if \(\$fsFortress\) \{\s*exec\(escapeshellarg\("\$fsWeb\/fortress"\) \. ' components -json/.test(page) && /data-fs-components="/.test(page));
   }
