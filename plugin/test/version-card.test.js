@@ -86,7 +86,7 @@ console.log('\nThe Info tab runs Version, Components, Help, About');
 console.log('\nEvery version reads as text and opens its newest release');
 {
   const pins = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'glimstone.json'), 'utf8')).targets.map((t) => t.version);
-  ok('GlimStone is 5.1.2, and both pins name it', /var GLS_VER = "5\.1\.2";/.test(info) && pins.join() === '5.1.2,5.1.2', pins.join());
+  ok('GlimStone is 5.2.0, and both pins name it', /var GLS_VER = "5\.2\.0";/.test(info) && pins.join() === '5.2.0,5.2.0', pins.join());
   const { version, newer } = load(en);
   const v = version('v3.0.3', 'https://r.example');
   ok('a release is a link that shows the number alone', v.tagName === 'A' && v.textContent === '3.0.3');
@@ -234,7 +234,7 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('ParleyPort\'s helpers first, GlimStone last', rows.map((r) => r.find('fs-ver-part').textContent).join() === 'ParleyPort,GlimStone');
     const num = (r) => r.find('fs-ver');
     ok('the helpers show the version the plugin brings, 1.4.1, opening ParleyPort\'s newest release', num(rows[0]).textContent === '1.4.1' && num(rows[0]).href === 'https://github.com/junkerderprovinz/parleyport/releases/latest');
-    ok('GlimStone shows 5.1.2 and opens its newest release', num(rows[1]).textContent === '5.1.2' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
+    ok('GlimStone shows 5.2.0 and opens its newest release', num(rows[1]).textContent === '5.2.0' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
     const gls = rows[1].find('fs-ver-lic');
     ok('GlimStone names its licence before its number, opening the text', gls.textContent === 'AGPL-3.0' && gls.href === 'https://github.com/junkerderprovinz/glimstone/blob/main/LICENSE'
       && rows[1].find('fs-ver-end').kids.map((n) => n.cls.has('fs-ver-lic') ? 'licence' : 'number').join() === 'licence,number');

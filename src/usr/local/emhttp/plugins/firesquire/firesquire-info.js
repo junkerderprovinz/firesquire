@@ -63,7 +63,7 @@
     { id: "xrp", symbol: "XRP", name: "XRP", tile: ["#23292f", "#ffffff"], rest: "var(--fs-coin-xrp)", networks: [{ id: "xrpl", name: "XRP Ledger", address: XRP, note: "crypto_notag" }] }
   ];
 
-  var GLS_VER = "5.1.2";
+  var GLS_VER = "5.2.0";
   var GLS_REPO = "https://github.com/junkerderprovinz/glimstone";
   var RELEASES_API = "https://api.github.com/repos/junkerderprovinz/firesquire/releases";
   var PARLEYPORT_REPO = "https://github.com/junkerderprovinz/parleyport";
@@ -880,21 +880,21 @@
             plate.appendChild(qrSvg(lib, shownFor));
           }, function () { plate.hidden = true; });
           // Shown for a single network too, since it names the address's chain.
+          // A chain belongs to its coin, so the chosen one wears the coin's colour.
           nets.textContent = "";
           coin.networks.forEach(function (n, i) {
             var chip = button("fs-net", n.name);
             chip.setAttribute("role", "option");
             chip.setAttribute("aria-selected", n === net ? "true" : "false");
-            hue(chip, i);
+            chip.style.setProperty("--fs-tile", coin.tile[0]);
+            chip.style.setProperty("--fs-tile-ink", coin.tile[1]);
             chip.addEventListener("click", function () { net = n; show(); nets.children[i].focus(); });
             nets.appendChild(chip);
           });
           note.textContent = net.note ? t(net.note) : "";
           note.hidden = !net.note;
           tiles.forEach(function (b, i) {
-            var on = COINS[i] === coin;
-            b.setAttribute("aria-selected", on ? "true" : "false");
-            hue(b, on ? i : null);
+            b.setAttribute("aria-selected", COINS[i] === coin ? "true" : "false");
           });
         }
         show();

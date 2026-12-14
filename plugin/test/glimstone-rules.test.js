@@ -53,7 +53,8 @@ ok('a disabled button stays as it is', tinted.length > 0 && tinted.every((r) => 
   const edge = css.find((r) => gated(r) && /:is\(\.fs-net, \.fs-coin\)$/.test(r.selector));
   ok("the networks and the coins wear a button's edge", !!edge && /box-shadow:\s*var\(--tt-elev-control/.test(edge.body), edge && edge.body);
   const picked = css.find((r) => gated(r) && /:is\(\.fs-net, \.fs-coin\)\[aria-selected="true"\]/.test(r.selector));
-  ok("the chosen one the accent's sheen and halo", !!picked && /background-image:\s*var\(--tt-light-sheen/.test(picked.body) && /var\(--tt-elev-accent[^;]*var\(--tt-light-halo/.test(picked.body), picked && picked.body);
+  ok("the chosen one the accent's sheen and lift", !!picked && /background-image:\s*var\(--tt-light-sheen/.test(picked.body) && /box-shadow:\s*var\(--tt-elev-accent/.test(picked.body), picked && picked.body);
+  ok('without the halo, which would ring the coin\'s colour in a second one, and with the OLED edge', !!picked && !/--tt-light-halo/.test(picked.body) && /inset 0 0 0 1px var\(--fs-tile-edge, transparent\)/.test(picked.body), picked && picked.body);
   const tile = css.find((r) => r.selector === '.fs-win .fs-coin' && !r.at.length);
   ok("a coin rests in a button's fill", !!tile && /background:\s*var\(--fs-chip\)/.test(tile.body), tile && tile.body);
 }

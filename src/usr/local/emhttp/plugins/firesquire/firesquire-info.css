@@ -188,7 +188,7 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) #fs-info .fs-rbtn-unit:not(:h
   font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-transform: none; cursor: pointer;
 }
 .fs-win .fs-net:hover { background: var(--fs-chip); color: inherit; }
-.fs-win .fs-net[aria-selected="true"] { background: var(--fs-hue, var(--fs-head)); color: var(--fs-hue-ink, var(--fs-head-ink)); }
+.fs-win .fs-net[aria-selected="true"] { background: var(--fs-tile); color: var(--fs-tile-ink); }
 .fs-win .fs-note { margin: 0; color: var(--fs-warn); font-size: 12px; text-align: center; }
 .fs-win .fs-copy { margin: 0; }
 .fs-copy-src { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
@@ -196,7 +196,8 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) #fs-info .fs-rbtn-unit:not(:h
 /* The coins as square tiles, the mark half the tile, in a button's fill so
    they read as something to press. At rest each mark wears its coin's colour;
    under the pointer the tile lights up in that colour and the mark turns its
-   ink, and the picked one keeps the page's colour. */
+   ink. The picked one keeps it in every colour mode, as its chosen network
+   does, so one colour names the pair and the tile still names the coin. */
 .fs-coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .fs-win .fs-coin {
   aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -208,7 +209,7 @@ html.tt-popups-on:is(.Theme--white, .Theme--azure) #fs-info .fs-rbtn-unit:not(:h
 .fs-coin-mark svg { display: block; width: auto; height: 100%; }
 .fs-coin-tick { max-height: 1.4em; overflow: hidden; }
 .fs-win .fs-coin:is(:hover, :focus-visible):not([aria-selected="true"]) { background: var(--fs-tile); color: var(--fs-tile-ink); --fs-mark-ink: var(--fs-tile-ink); }
-.fs-win .fs-coin[aria-selected="true"] { background: var(--fs-hue, var(--fs-head)); color: var(--fs-hue-ink, var(--fs-head-ink)); }
+.fs-win .fs-coin[aria-selected="true"] { background: var(--fs-tile); color: var(--fs-tile-ink); --fs-mark-ink: var(--fs-tile-ink); }
 .fs-win .fs-coin:is(:hover, :focus-visible, [aria-selected="true"]) .fs-coin-mark { color: inherit; }
 /* The tiles follow TowerTorch's label mode: the ticker alone, the mark alone,
    or the mark with the ticker opening under the pointer; a picked coin keeps
@@ -249,11 +250,15 @@ html.tt-popups-on .fs-tab .fs-tabico { color: var(--fs-hue, var(--tt-accent, #FC
 html.tt-popups-on #fs-info .fs-tab:not([aria-selected="true"]):hover { background: var(--tt-hover, var(--fs-tab)); box-shadow: none; }
 html.tt-popups-on .fs-win .fs-seg-opt:not([aria-checked="true"]):hover { background: var(--tt-hover, var(--fs-chip)); }
 /* The networks and the coins wear a button's edge, and the chosen one the
-   sheen and halo of an accent button, so on a card of the same lightness they
-   still stand out. A network steps up to the raised hover, a coin keeps its
-   brand's colour. */
+   sheen and lift of an accent button, so on a card of the same lightness they
+   still stand out. The accent's halo would ring the coin's colour in a second
+   one. A network steps up to the raised hover, a coin keeps its brand's
+   colour. */
 html.tt-popups-on .fs-win :is(.fs-net, .fs-coin) { box-shadow: var(--tt-elev-control, none); }
-html.tt-popups-on .fs-win :is(.fs-net, .fs-coin)[aria-selected="true"] { background-image: var(--tt-light-sheen, none); box-shadow: var(--tt-elev-accent, 0 0 0 0 transparent), var(--tt-light-halo, 0 0 0 0 transparent); }
+html.tt-popups-on .fs-win :is(.fs-net, .fs-coin)[aria-selected="true"] { background-image: var(--tt-light-sheen, none); box-shadow: var(--tt-elev-accent, 0 0 0 0 transparent), inset 0 0 0 1px var(--fs-tile-edge, transparent); }
+/* OLED rings a near-black colour, below an OKLCH lightness of 0.3, so XRP's
+   chosen tile does not sink into the black. */
+html.tt-popups-on[data-oled]:is(.Theme--black, .Theme--gray) .fs-win :is(.fs-net, .fs-coin) { --fs-tile-edge: oklch(from var(--fs-tile) 1 0 0 / clamp(0, calc((0.3 - l) * 100), 0.2)); }
 html.tt-popups-on .fs-win .fs-net:not([aria-selected="true"]):hover { background: var(--tt-hover-raised, var(--tt-hover, var(--fs-chip))); }
 html.tt-popups-on .fs-tab[aria-selected="true"] .fs-tabico { color: inherit; }
 html.tt-popups-on .fs-win input.fs-amount {
