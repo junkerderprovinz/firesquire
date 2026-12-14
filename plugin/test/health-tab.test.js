@@ -103,6 +103,9 @@ function tab(answers) {
   const fine = p.root.find('fs-card-config')[0];
   ok('a check with nothing to change in the settings shows the panel with its seal over that line', fine.find('glim-empty').length === 1 &&
     fine.find('glim-empty-title')[0].textContent === en.cfg_ok && fine.find('fs-finding').length === 0);
+  const glass = /<g data-part="hourglass"[^]*?(?=<g data-part=|<\/svg>)/.exec(never.find('glim-empty-art')[0].html)[0];
+  ok('the hourglass stands between two posts and two caps, its sand still running from the top', (glass.match(/<rect [^>]*rx=/g) || []).length === 4 &&
+    (glass.match(/glim-art-fill-accent"/g) || []).length >= 3, glass);
   for (const [name, box] of [['the health light', never], ['the settings panel', fine.find('glim-empty')[0]]]) {
     const html = box.find('glim-empty-art')[0].html;
     const parts = [...html.matchAll(/<g data-part="([\w-]+)"/g)].map((m) => m[1]);
