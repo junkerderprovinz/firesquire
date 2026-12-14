@@ -12,7 +12,7 @@ class El {
   appendChild(c) { this.children.push(c); c.parentNode = this; return c; }
   set textContent(v) { this.own = String(v); this.children = []; }
   get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); }
-  set innerHTML(v) { this.own = ''; this.children = []; }
+  set innerHTML(v) { this.own = ''; this.children = []; this.html = String(v); }
   addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); }
   fire(t) { (this.listeners[t] || []).forEach((fn) => fn({ target: this })); }
   setAttribute(k, v) { this.attrs[k] = String(v); }
@@ -89,6 +89,25 @@ function tab(answers) {
   p = tab([null]);
   await p.answer();
   ok('an answer that is no state says the check could not run', p.root.textContent.includes(en.h_failed));
+  ok('and shows no picture, since its line is the only explanation', p.root.find('glim-empty').length === 0);
+
+  console.log('\nThe empty cards');
+  p = tab([{ last: null, history: state.history }]);
+  await p.answer();
+  const never = p.root.find('glim-empty')[0];
+  ok('before the first check the health light stands over the line that none has run', never && never.find('glim-empty-art').length === 1 &&
+    never.find('glim-empty-title')[0].textContent === en.h_never && p.root.textContent.split(en.h_never).length === 2, p.root.textContent);
+  const clean = { ...state, last: { ...state.last, config: [{ tier: 'config', status: 'pass', key: 'cfg_ok', args: [] }] } };
+  p = tab([clean]);
+  await p.answer();
+  const fine = p.root.find('fs-card-config')[0];
+  ok('a check with nothing to change in the settings shows the panel with its seal over that line', fine.find('glim-empty').length === 1 &&
+    fine.find('glim-empty-title')[0].textContent === en.cfg_ok && fine.find('fs-finding').length === 0);
+  for (const [name, box] of [['the health light', never], ['the settings panel', fine.find('glim-empty')[0]]]) {
+    const html = box.find('glim-empty-art')[0].html;
+    const parts = [...html.matchAll(/<g data-part="([\w-]+)"/g)].map((m) => m[1]);
+    ok(`${name} stands on nothing, in flat fills`, parts.length > 1 && !parts.includes('plinth') && !/stroke/.test(html), parts.join(','));
+  }
 
   console.log('\nThe page');
   const page = read('FireSquireTools.page');
