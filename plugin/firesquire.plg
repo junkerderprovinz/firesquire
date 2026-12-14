@@ -4,7 +4,7 @@
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
 <!ENTITY version   "3.9.9">
-<!ENTITY pkgver    "1.6.2">
+<!ENTITY pkgver    "1.6.3">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -34,7 +34,7 @@
 
   <CHANGES>
 ## 3.9.9
-FireSquire moves to new version numbers. This update installs FireSquire 1.6.3, and a minute later your plugin list shows 1.6.3. Later updates arrive as usual, and your settings stay as they are.
+FireSquire moves to new version numbers. This update installs the current FireSquire, and a minute later your plugin list shows its new number. Later updates arrive as usual, and your settings stay as they are.
   </CHANGES>
 
   <!-- This bridge stays at the address older installs check. It installs the

@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.2">
+<!ENTITY version   "1.6.3">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,13 @@
 </ICON>
 
   <CHANGES>
+## 1.6.3
+⚡ **Improved**
+- **Updates reach installs from before the renumbering.** Unraid compares version numbers as text, so an install still on 3.x never saw 1.x as an update. The plugin file has moved to a new address, and the old address brings such an install over to this release at its next update check.
+
+🐛 **Fixed**
+- **Links in Info only lead to web pages.** The Components card links a program's version and licence only when its address is a web address. Anything else shows as plain text.
+
 ## 1.6.2
 🎨 **Design**
 - **A new warning beacon.** The light above the verdict is drawn in GlimStone's house style: a dome in the verdict's colour on a stone base, with a beam on each side. At Smouldering and The roof is on fire the beams sweep like a turning light, faster when the roof burns. At All clear only the glow behind it breathes.
