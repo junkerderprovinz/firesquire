@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.3">
+<!ENTITY version   "1.6.4">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,13 @@
 </ICON>
 
   <CHANGES>
+## 1.6.4
+🎨 **Design**
+- **Built on GlimStone 5.2.0.** In the crypto window the coin you pick keeps its own colour, and the network under it takes the same colour, so you can see at a glance which pair you chose.
+
+🐛 **Fixed**
+- **Stricter links in Info.** A version or licence becomes a link only when its address contains nothing but the characters a web address can hold. Anything else shows as plain text.
+
 ## 1.6.3
 ⚡ **Improved**
 - **Updates reach installs from before the renumbering.** Unraid compares version numbers as text, so an install still on 3.x never saw 1.x as an update. The plugin file has moved to a new address, and the old address brings such an install over to this release at its next update check.
