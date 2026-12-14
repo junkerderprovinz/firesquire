@@ -1,9 +1,9 @@
-// The report opens with a warning beacon in the level's colour, drawn as a house picture: a dome lit
-// on its upper left half with a bright core, on a stone base, a halo behind it and a beam on each
-// side that sweeps out and back for Es glimmt and Feuer am Dach on the motion engine's dial, with a
-// glow that breathes on top, lit but still without motion. The window has no head bar and closes from its foot, and its cards keep
-// solid surfaces. The verdict names the level alone. Buttons have rounded corners and are never
-// pills, in either look. Texts run as one paragraph each, without breaks set by hand.
+// The report opens with a warning beacon in the level's colour, drawn as a house picture: a lit
+// dome with a bright core on a stone base, a halo behind it and a beam on each side that sweeps
+// out and back for the two warning levels on the motion engine's dial. Without motion it stays lit
+// and still. The window has no head bar and closes from its foot, and its cards keep solid
+// surfaces. The verdict names the level alone. Buttons have rounded corners and are never pills,
+// in either look. Texts run as one paragraph each, without breaks set by hand.
 const fs = require('fs');
 const path = require('path');
 const { DIR, read, ok, done, rules, keyframes, grabFn } = require('./lib');

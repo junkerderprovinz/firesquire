@@ -291,15 +291,11 @@ html.tt-popups-on .fs-win .fs-btn:focus-visible { outline: var(--tt-focus-ring-w
 .fs-v-nogo { --fs-v: var(--fs-nogo); }
 .fs-v-unknown { --fs-v: var(--fs-neutral); }
 .fs-verdict { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 10px; background: var(--fs-card); }
-/* The warning beacon leads the verdict, like the light on a patrol car, drawn
-   as a house picture: a dome in the level's colour lit on its upper left half,
-   a bright core, a halo that lights the verdict around it and a beam lying out
-   on each side. The beams sweep while something smoulders or burns, faster
-   when the roof is on fire: one side draws into the dome while the other
-   reaches out, which is how a turning beam looks from the front. All clear
-   keeps them still. The glow breathes calmly on top, about every two seconds
-   while something smoulders, faster when the roof is on fire, slower when all
-   is clear. Without motion every beacon stays lit and still. */
+/* The warning beacon leads the verdict. Its beams sweep while something
+   smoulders and faster when the roof is on fire, and all clear keeps them
+   still. The glow breathes about every two seconds while something smoulders,
+   faster when the roof is on fire, slower when all is clear. Without motion
+   every beacon stays lit and still. */
 .fs-v-lamp { flex: none; width: 88px; height: 54px; }
 .fs-v-lamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .fs-lamp-lit { fill: var(--fs-v); }

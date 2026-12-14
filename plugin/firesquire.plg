@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.1">
+<!ENTITY version   "1.6.2">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main">
 <!ENTITY pluginURL "&gitURL;/plugin/firesquire.plg">
@@ -32,6 +32,12 @@
 </ICON>
 
   <CHANGES>
+## 1.6.2
+🎨 **Design**
+- **A new warning beacon.** The light above the verdict is drawn in GlimStone's house style: a dome in the verdict's colour on a stone base, with a beam on each side. At Smouldering and The roof is on fire the beams sweep like a turning light, faster when the roof burns. At All clear only the glow behind it breathes.
+- **Pictures for empty cards.** With no notification channel yet, the Notifications card shows a bell with a swinging clapper. Before the first check, the Health tab shows its light with all three lamps dark and an hourglass beside it. When none of the settings needs a change, Settings worth a look shows a panel with a green seal.
+- **Motion you can turn down.** The pictures follow TowerTorch's motion setting where it is installed, and they keep still when your system asks for less motion.
+
 ## 1.6.1
 ✨ **Added**
 - **Lightning in the crypto window.** Under Bitcoin you can pick Lightning, which shows the Lightning address junkerderprovinz@cake.cash with a QR code and Copy, as every other network does.
