@@ -118,6 +118,17 @@ phase_need() {
   esac
 }
 
+# shutdown_note says what the last shutdown left behind. A stopped array has
+# nothing a reboot could cut short, so there it is info and leaves the verdict
+# alone.
+shutdown_note() {
+  if [ "$(ini_get mdState "$FS_VAR_INI")" = STOPPED ]; then
+    add info "$1" info "${@:2}"
+  else
+    add warning "$1" warn "${@:2}"
+  fi
+}
+
 # more_last_shutdown names the shutdown time-out to set when Unraid gave up
 # waiting the last time, from what the VMs and containers took then. When
 # both had stopped in time, something else held the array, and the busy
@@ -130,7 +141,7 @@ more_last_shutdown() {
   case "$vm$ct" in
     *\?*) ;;
     *)
-      add warning last_shutdown warn shutdown_held "$timeout|${busy:-/mnt}" "The last shutdown hit its ${timeout} s time-out after the VMs and containers had stopped, because something still held ${busy:-/mnt}. Close what runs there before you reboot."
+      shutdown_note last_shutdown shutdown_held "$timeout|${busy:-/mnt}" "The last shutdown hit its ${timeout} s time-out after the VMs and containers had stopped, because something still held ${busy:-/mnt}. Close what runs there before you reboot."
       return 0 ;;
   esac
   stop="$(ini_get DOCKER_TIMEOUT "$FS_DOCKER_CFG")"; stop="${stop:-10}"
@@ -143,7 +154,7 @@ more_last_shutdown() {
   if [ "$now" -ge "$suggest" ]; then
     add warning last_shutdown pass timeout_raised "$timeout|$now" "The last shutdown hit its ${timeout} s time-out. The time-out is ${now} s now, enough for what the VMs and containers took then."
   else
-    add warning last_shutdown warn timeout_suggest "$timeout|$need|$suggest" "The last shutdown hit its ${timeout} s time-out. The VMs and containers need about ${need} s to stop, so set the shutdown time-out in Disk Settings to $suggest s."
+    shutdown_note last_shutdown timeout_suggest "$timeout|$need|$suggest" "The last shutdown hit its ${timeout} s time-out. The VMs and containers need about ${need} s to stop, so set the shutdown time-out in Disk Settings to $suggest s."
   fi
 }
 
@@ -157,7 +168,7 @@ more_unclean() {
   case "$(ini_get mdResyncAction "$FS_VAR_INI")" in check*) ;; *) return 0 ;; esac
   local rec stop=0 vm=0 now suggest
   if rec="$(shutdown_record)" && [ "$(echo "$rec" | cut -d' ' -f2)" = 1 ]; then
-    add warning unclean warn unclean "" "The last shutdown was not clean. The next array start runs a parity check."
+    shutdown_note unclean unclean "" "The last shutdown was not clean. The next array start runs a parity check."
     return 0
   fi
   if [ "$(ini_get DOCKER_ENABLED "$FS_DOCKER_CFG")" = yes ]; then stop="$(ini_get DOCKER_TIMEOUT "$FS_DOCKER_CFG")"; stop="${stop:-10}"; fi
@@ -165,9 +176,9 @@ more_unclean() {
   suggest="$(half_minutes $((stop + vm)))"
   now="$(ini_get shutdownTimeout "$FS_VAR_INI")"; now="${now:-90}"
   if [ $((stop + vm)) -gt 0 ] && [ "$now" -lt "$suggest" ]; then
-    add warning unclean warn unclean_suggest "$stop|$vm|$suggest" "The last shutdown was not clean, so the next array start runs a parity check. Containers may take ${stop} s and VMs ${vm} s to stop: set the shutdown time-out in Disk Settings to $suggest s."
+    shutdown_note unclean unclean_suggest "$stop|$vm|$suggest" "The last shutdown was not clean, so the next array start runs a parity check. Containers may take ${stop} s and VMs ${vm} s to stop: set the shutdown time-out in Disk Settings to $suggest s."
   else
-    add warning unclean warn unclean "" "The last shutdown was not clean. The next array start runs a parity check."
+    shutdown_note unclean unclean "" "The last shutdown was not clean. The next array start runs a parity check."
   fi
 }
 

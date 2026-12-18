@@ -48,7 +48,7 @@ ok('without Docker and VMs nothing is said', r.length === 0, JSON.stringify(r));
 
 console.log('\nAn unclean last shutdown');
 r = more(`FS_VAR_INI="${FIX}/var-unclean.ini"\nmore_unclean`);
-ok('Unraid\'s flag for an unclean shutdown is CAUTION', one(r, 'unclean', 'warn', []) && r[0].tier === 'warning', JSON.stringify(r));
+ok('Unraid\'s flag for an unclean shutdown is said as info, since it only stands on a stopped array', one(r, 'unclean', 'info', []) && r[0].tier === 'info', JSON.stringify(r));
 r = more(`FS_VAR_INI="${FIX}/var-running.ini"\nmore_unclean`);
 ok('a clean state says nothing', r.length === 0, JSON.stringify(r));
 

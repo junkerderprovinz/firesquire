@@ -49,9 +49,16 @@ ok('without the log nothing is said', r.length === 0, JSON.stringify(r));
 console.log('\nThe unclean flag of the array');
 r = more(`FS_VAR_INI="${FIX}/var-unclean.ini"\nFS_PREV_SYSLOG="${FIX}/missing.txt"\nmore_unclean`);
 ok('without the log the time-out comes from Docker\'s and the VMs\' own time-outs',
-  one(r, 'unclean_suggest', 'warn', ['10', '60', '120']) && r[0].tier === 'warning', JSON.stringify(r));
+  one(r, 'unclean_suggest', 'info', ['10', '60', '120']), JSON.stringify(r));
 r = more(`FS_VAR_INI="${FIX}/var-unclean.ini"\nFS_PREV_SYSLOG="${FIX}/syslog-previous-vms.txt"\nmore_unclean`);
-ok('with the log that finding speaks, and the flag keeps its plain line', one(r, 'unclean', 'warn', []), JSON.stringify(r));
+ok('with the log that finding speaks, and the flag keeps its plain line', one(r, 'unclean', 'info', []), JSON.stringify(r));
+
+console.log('\nA stopped array');
+const asInfo = (r) => r.length === 1 && r[0].tier === 'info' && r[0].status === 'info';
+r = last('syslog-previous-vms.txt', 'var-unclean.ini');
+ok('the time-out to set is said as info and leaves the verdict alone', asInfo(r) && r[0].key === 'timeout_suggest', JSON.stringify(r));
+r = last('syslog-previous-held.txt', 'var-unclean.ini');
+ok('the busy mounts of the last shutdown are said as info', asInfo(r) && r[0].key === 'shutdown_held', JSON.stringify(r));
 
 console.log('\nThe engine and the texts');
 const engine = read('firesquire-check.sh');
