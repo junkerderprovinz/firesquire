@@ -10,7 +10,7 @@
 <!ENTITY pkgURL    "https://github.com/junkerderprovinz/firesquire/releases/download/v&version;/&pkg;-&version;.txz">
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/&pkg;">
 <!ENTITY plgPath   "/boot/config/plugins/&pkg;">
-<!ENTITY sha256 "feffa71a6c2257ce161864f9dda0110753e1cc5d69911f9844f000a810148539">
+<!ENTITY sha256 "83a7acf8c25e5dd68d79ff63cab6c32969454a4685fa5c6f04a55760b0ce9cca">
 <!ENTITY helperVer "v1.4.1">
 <!ENTITY helperURL "https://github.com/junkerderprovinz/parleyport/releases/download/&helperVer;">
 <!ENTITY fortressSHA "5a73857b5fe40060367493772b37a4c8eb6fdf8839ec3d0596d8ad82ea805883">
