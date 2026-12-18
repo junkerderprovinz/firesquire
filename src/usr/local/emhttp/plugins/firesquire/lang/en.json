@@ -51,6 +51,7 @@
   },
   "array_counts": "Array not clean: state={0}, disabled={1} invalid={2} missing={3}",
   "array_not_started": "Array is not started (state={0}).",
+  "array_stopped": "Array is stopped, the safest state to reboot in.",
   "array_parity_degraded": "Parity disk disabled/missing: {0}. The array still boots, but parity protection is reduced.",
   "array_op_running": "Array operation in progress ({0}). Let it finish before rebooting.",
   "array_op_ok": "No parity/sync/rebuild/clear in progress.",

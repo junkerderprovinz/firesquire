@@ -48,6 +48,7 @@
   "array_bad_devices": "Array가 정상적이지 않음, 비정상 데이터 디스크: {0}",
   "array_counts": "Array가 정상적이지 않음: 상태={0}, 비활성화={1} 유효하지 않음={2} 누락={3}",
   "array_not_started": "Array가 시작되지 않았습니다 (상태={0}).",
+  "array_stopped": "Array가 중지되어 있습니다. 재부팅하기에 가장 안전한 상태입니다.",
   "array_parity_degraded": "Parity 디스크가 비활성화/누락됨: {0}. array는 여전히 부팅되지만 parity 보호가 약화됩니다.",
   "array_op_running": "Array 작업이 진행 중입니다 ({0}). 재부팅하기 전에 완료되도록 두세요.",
   "array_op_ok": "진행 중인 parity/sync/rebuild/clear 없음.",

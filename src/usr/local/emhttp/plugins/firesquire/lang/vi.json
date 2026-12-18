@@ -48,6 +48,7 @@
   "array_bad_devices": "Array không sạch, đĩa dữ liệu có vấn đề: {0}",
   "array_counts": "Array không sạch: trạng thái={0}, vô hiệu hóa={1} không hợp lệ={2} thiếu={3}",
   "array_not_started": "Array chưa khởi động (trạng thái={0}).",
+  "array_stopped": "Array đã dừng, trạng thái an toàn nhất để khởi động lại.",
   "array_parity_degraded": "Đĩa parity bị vô hiệu hóa/thiếu: {0}. Array vẫn khởi động được, nhưng bảo vệ parity bị giảm.",
   "array_op_running": "Thao tác array đang chạy ({0}). Hãy để nó hoàn tất trước khi khởi động lại.",
   "array_op_ok": "Không có parity/sync/rebuild/clear đang chạy.",

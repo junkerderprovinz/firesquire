@@ -51,6 +51,7 @@
   },
   "array_counts": "Array ei puhdas: tila={0}, poistettu={1} virheellinen={2} puuttuu={3}",
   "array_not_started": "Array ei ole käynnistetty (tila={0}).",
+  "array_stopped": "Array on pysäytetty, turvallisin tila uudelleenkäynnistykselle.",
   "array_parity_degraded": "Parity-levy poistettu/puuttuu: {0}. Array käynnistyy silti, mutta parity-suojaus on heikentynyt.",
   "array_op_running": "Array-operaatio käynnissä ({0}). Anna sen valmistua ennen uudelleenkäynnistystä.",
   "array_op_ok": "Ei käynnissä olevaa parity-/sync-/rebuild-/clear-operaatiota.",

@@ -272,7 +272,9 @@ if [ -x "$MDCMD" ]; then
   mdState="$(md mdState)"
   nDis="$(md mdNumDisabled)"; nInv="$(md mdNumInvalid)"; nMis="$(md mdNumMissing)"
   nDis=${nDis:-0}; nInv=${nInv:-0}; nMis=${nMis:-0}
-  if [ "$mdState" != "STARTED" ]; then
+  if [ "$mdState" = "STOPPED" ]; then
+    add critical array_state pass array_stopped "" "Array is stopped, the safest state to reboot in."
+  elif [ "$mdState" != "STARTED" ]; then
     add critical array_state fail array_not_started "${mdState:-unknown}" "Array is not started (state=${mdState:-unknown})."
   elif [ "$DISKS_READ" -eq 1 ]; then
     if [ -n "$bad_data" ]; then

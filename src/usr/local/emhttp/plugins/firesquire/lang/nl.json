@@ -51,6 +51,7 @@
   },
   "array_counts": "Array niet schoon: status={0}, uitgeschakeld={1} ongeldig={2} ontbrekend={3}",
   "array_not_started": "Array is niet gestart (status={0}).",
+  "array_stopped": "Array is gestopt, de veiligste toestand om te herstarten.",
   "array_parity_degraded": "Parityschijf uitgeschakeld/ontbreekt: {0}. Het array start nog steeds op, maar de parity-bescherming is verminderd.",
   "array_op_running": "Array-operatie bezig ({0}). Laat deze afronden vóór het herstarten.",
   "array_op_ok": "Geen parity/sync/rebuild/clear bezig.",

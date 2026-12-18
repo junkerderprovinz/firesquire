@@ -51,6 +51,7 @@
   },
   "array_counts": "Array não íntegro: estado={0}, desativado={1} inválido={2} em falta={3}",
   "array_not_started": "O array não está iniciado (estado={0}).",
+  "array_stopped": "O array está parado, o estado mais seguro para reiniciar.",
   "array_parity_degraded": "Disco de paridade desativado/em falta: {0}. O array ainda arranca, mas a proteção por paridade está reduzida.",
   "array_op_running": "Operação de array em curso ({0}). Deixe-a terminar antes de reiniciar.",
   "array_op_ok": "Sem paridade/sincronização/reconstrução/limpeza em curso.",

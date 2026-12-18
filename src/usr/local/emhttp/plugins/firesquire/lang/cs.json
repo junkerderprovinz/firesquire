@@ -52,6 +52,7 @@
   },
   "array_counts": "Pole není čisté: stav={0}, zakázané={1} neplatné={2} chybějící={3}",
   "array_not_started": "Pole není spuštěno (stav={0}).",
+  "array_stopped": "Pole je zastavené, to je pro restart nejbezpečnější stav.",
   "array_parity_degraded": "Paritní disk zakázán/chybí: {0}. Pole stále naběhne, ale ochrana paritou je snížena.",
   "array_op_running": "Probíhá operace s polem ({0}). Před restartem ji nechte dokončit.",
   "array_op_ok": "Neprobíhá žádná parita/synchronizace/obnova/mazání.",

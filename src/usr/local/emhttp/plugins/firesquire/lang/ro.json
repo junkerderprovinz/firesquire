@@ -52,6 +52,7 @@
   },
   "array_counts": "Array-ul nu este curat: stare={0}, dezactivate={1} nevalide={2} lipsă={3}",
   "array_not_started": "Array-ul nu este pornit (stare={0}).",
+  "array_stopped": "Array-ul este oprit, cea mai sigură stare pentru o repornire.",
   "array_parity_degraded": "Disc de paritate dezactivat/lipsă: {0}. Array-ul pornește în continuare, dar protecția prin paritate este redusă.",
   "array_op_running": "Operațiune pe array în curs ({0}). Lăsați-o să se termine înainte de repornire.",
   "array_op_ok": "Nicio operațiune de paritate/sincronizare/reconstrucție/ștergere în curs.",

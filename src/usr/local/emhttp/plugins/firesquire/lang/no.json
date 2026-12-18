@@ -51,6 +51,7 @@
   },
   "array_counts": "Array ikke rent: tilstand={0}, deaktivert={1} ugyldig={2} manglende={3}",
   "array_not_started": "Array er ikke startet (tilstand={0}).",
+  "array_stopped": "Array er stoppet, den tryggeste tilstanden å starte på nytt i.",
   "array_parity_degraded": "Paritetsdisk deaktivert/manglende: {0}. Array-et starter fortsatt, men paritetsbeskyttelsen er redusert.",
   "array_op_running": "Array-operasjon pågår ({0}). La den bli ferdig før omstart.",
   "array_op_ok": "Ingen paritet/synk/gjenoppbygging/nulling pågår.",

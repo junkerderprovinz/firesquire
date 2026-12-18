@@ -51,6 +51,7 @@
   },
   "array_counts": "Array temiz değil: durum={0}, devre dışı={1} geçersiz={2} eksik={3}",
   "array_not_started": "Array başlatılmamış (durum={0}).",
+  "array_stopped": "Array durduruldu, yeniden başlatmak için en güvenli durum.",
   "array_parity_degraded": "Parity diski devre dışı/eksik: {0}. Array yine de açılır, ancak parity koruması azalmıştır.",
   "array_op_running": "Süren array işlemi ({0}). Yeniden başlatmadan önce bitmesini bekleyin.",
   "array_op_ok": "Süren parity/sync/rebuild/clear işlemi yok.",

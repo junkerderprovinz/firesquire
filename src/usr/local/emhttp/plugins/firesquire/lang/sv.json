@@ -51,6 +51,7 @@
   },
   "array_counts": "Array inte ren: tillstånd={0}, inaktiverad={1} ogiltig={2} saknad={3}",
   "array_not_started": "Array är inte startad (tillstånd={0}).",
+  "array_stopped": "Array är stoppad, det säkraste läget att starta om i.",
   "array_parity_degraded": "Paritetsdisk inaktiverad/saknas: {0}. Array startar fortfarande, men paritetsskyddet är reducerat.",
   "array_op_running": "Array-operation pågår ({0}). Låt den slutföras innan du startar om.",
   "array_op_ok": "Ingen paritet/synk/ombyggnad/rensning pågår.",

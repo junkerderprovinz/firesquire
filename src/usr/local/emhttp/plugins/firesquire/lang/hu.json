@@ -51,6 +51,7 @@
   },
   "array_counts": "A tömb nem tiszta: állapot={0}, letiltott={1} érvénytelen={2} hiányzó={3}",
   "array_not_started": "A tömb nincs elindítva (állapot={0}).",
+  "array_stopped": "A tömb le van állítva, ez a legbiztonságosabb állapot az újraindításhoz.",
   "array_parity_degraded": "A paritáslemez letiltva/hiányzik: {0}. A tömb még elindul, de a paritásvédelem csökkent.",
   "array_op_running": "Tömbművelet van folyamatban ({0}). Hagyd befejeződni az újraindítás előtt.",
   "array_op_ok": "Nincs folyamatban paritás/szinkron/újraépítés/törlés.",

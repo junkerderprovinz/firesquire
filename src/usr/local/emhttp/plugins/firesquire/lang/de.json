@@ -51,6 +51,7 @@
   },
   "array_counts": "Array nicht sauber: Zustand={0}, deaktiviert={1} ungültig={2} fehlend={3}",
   "array_not_started": "Array ist nicht gestartet (Zustand={0}).",
+  "array_stopped": "Array ist gestoppt, der sicherste Zustand für einen Neustart.",
   "array_parity_degraded": "Parity-Disk deaktiviert/fehlt: {0}. Das Array bootet weiterhin, aber der Parity-Schutz ist reduziert.",
   "array_op_running": "Array-Operation läuft ({0}). Vor dem Neustart abwarten.",
   "array_op_ok": "Keine Parity/Sync/Rebuild/Clear-Operation aktiv.",

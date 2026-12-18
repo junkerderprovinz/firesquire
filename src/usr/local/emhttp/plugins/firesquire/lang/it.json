@@ -51,6 +51,7 @@
   },
   "array_counts": "Array non pulito: stato={0}, disabilitati={1} non validi={2} mancanti={3}",
   "array_not_started": "L'array non è avviato (stato={0}).",
+  "array_stopped": "L'array è fermo, lo stato più sicuro per riavviare.",
   "array_parity_degraded": "Disco di parità disabilitato/mancante: {0}. L'array si avvia comunque, ma la protezione di parità è ridotta.",
   "array_op_running": "Operazione sull'array in corso ({0}). Lasciala terminare prima di riavviare.",
   "array_op_ok": "Nessuna operazione di parità/sync/ricostruzione/azzeramento in corso.",

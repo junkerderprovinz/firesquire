@@ -53,6 +53,7 @@
   },
   "array_counts": "Array w nieczystym stanie: stan={0}, wyłączone={1} nieprawidłowe={2} brakujące={3}",
   "array_not_started": "Array nie jest uruchomione (stan={0}).",
+  "array_stopped": "Array jest zatrzymane, to najbezpieczniejszy stan do restartu.",
   "array_parity_degraded": "Dysk parzystości wyłączony/brakujący: {0}. Array nadal się uruchomi, ale ochrona parzystości jest ograniczona.",
   "array_op_running": "Trwa operacja na array ({0}). Poczekaj na jej zakończenie przed restartem.",
   "array_op_ok": "Brak trwających operacji parzystości/synchronizacji/odbudowy/czyszczenia.",
