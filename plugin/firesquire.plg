@@ -4,7 +4,7 @@
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
 <!ENTITY version   "3.9.9">
-<!ENTITY pkgver    "1.6.5">
+<!ENTITY pkgver    "1.6.6">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">

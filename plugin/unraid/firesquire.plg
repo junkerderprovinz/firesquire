@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.5">
+<!ENTITY version   "1.6.6">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,11 @@
 </ICON>
 
   <CHANGES>
+## 1.6.6
+🐛 **Fixed**
+- **A stopped array passes the check.** Nothing on it can be cut short, so it is the safest state to reboot in. An array that is still starting or stopping keeps holding the reboot back. Thanks to [@Squidly271](https://github.com/Squidly271) for [#124](https://github.com/junkerderprovinz/firesquire/issues/124).
+- **While the array is stopped, the notes on the last shutdown leave the verdict alone.** They still show as info, since a reboot changes nothing about them.
+
 ## 1.6.5
 ⚡ **Improved**
 - **FireSquire loads only where it draws.** The whole check loads on Main, the Dashboard and FireSquire's settings page. Every other page gets a small hook on Unraid's reboot form, so a reboot from the update banner is still checked first, and the rest of FireSquire loads only then. Thanks to [@Squidly271](https://github.com/Squidly271) for the idea in [#123](https://github.com/junkerderprovinz/firesquire/pull/123).
