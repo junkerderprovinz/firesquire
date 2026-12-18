@@ -1,13 +1,13 @@
 Menu="Buttons"
 Title="FireSquire"
 Icon="firesquire.png"
+Link="fs-loader-hook"
 Cond="in_array(basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), ['Dashboard', 'Main', 'FireSquireTools'])"
 ---
-<style>.FireSquireButtons { display: none; }</style>
 <?php
 /* Buttons pages are evaluated in the head of a WebGUI page, which is the only way to reach the
-   Dashboard without a tile of our own. Cond keeps the script to the pages it draws on, and every
-   other page gets FireSquireGuard.page instead. */
+   Dashboard without a tile of our own. Link renders a bare div instead of a header entry. Cond keeps
+   the script to the pages it draws on, and every other page gets FireSquireGuard.page instead. */
 include '/usr/local/emhttp/plugins/firesquire/include/fs_i18n.php';
 $fsWeb = '/usr/local/emhttp/plugins/firesquire';
 ?>

@@ -22,12 +22,13 @@ const own = ['/Dashboard', '/Main', '/Settings/FireSquireTools', '/Main?tab=2'];
 const others = ['/Docker', '/Apps', '/Settings/DiskSettings', '/Plugins', '/Main/Device'];
 ok('on the Dashboard, Main and FireSquire\'s own page', own.every((p) => loadsOn(buttons, p) === 'yes'), own.map((p) => p + ' ' + loadsOn(buttons, p)).join(', '));
 ok('and nowhere else', others.every((p) => loadsOn(buttons, p) === 'no'), others.map((p) => p + ' ' + loadsOn(buttons, p)).join(', '));
-ok('its entry never shows in the header', /\.FireSquireButtons\s*\{\s*display:\s*none;?\s*\}/.test(buttons) && !/^Link=/m.test(header(buttons)));
+// With a Link, Unraid renders a bare div instead of a header entry, which no theme can bring back.
+ok('it adds no entry to the header', /^Link="fs-loader-hook"$/m.test(header(buttons)));
 
 console.log('\nThe reboot hook');
 ok('every other page gets it', others.every((p) => loadsOn(guardPage, p) === 'yes'));
 ok('the pages with the whole script do not', own.every((p) => loadsOn(guardPage, p) === 'no'));
-ok('its entry never shows either', /\.FireSquireGuard\s*\{\s*display:\s*none;?\s*\}/.test(guardPage));
+ok('neither does the hook', /^Link="fs-guard-hook"$/m.test(header(guardPage)));
 ok('the page hands the hook its language and version', /firesquire-guard\.js\?v=/.test(guardPage) && /data-lang=/.test(guardPage));
 
 // A page as the hook sees it: Unraid's forms, a head that loads what is appended to it, and lang

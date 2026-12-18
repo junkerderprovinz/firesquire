@@ -1,9 +1,9 @@
 Menu="Buttons"
 Title="FireSquire"
 Icon="firesquire.png"
+Link="fs-guard-hook"
 Cond="!in_array(basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), ['Dashboard', 'Main', 'FireSquireTools'])"
 ---
-<style>.FireSquireGuard { display: none; }</style>
 <?php
 /* Unraid keeps a reboot form on every page, and the update banner sends it. This hook holds it and
    loads the check only when a reboot or shutdown goes out. */
