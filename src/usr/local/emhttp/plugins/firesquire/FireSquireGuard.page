@@ -1,0 +1,13 @@
+Menu="Buttons"
+Title="FireSquire"
+Icon="firesquire.png"
+Cond="!in_array(basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), ['Dashboard', 'Main', 'FireSquireTools'])"
+---
+<style>.FireSquireGuard { display: none; }</style>
+<?php
+/* Unraid keeps a reboot form on every page, and the update banner sends it. This hook holds it and
+   loads the check only when a reboot or shutdown goes out. */
+$fsLang = strtolower(substr((string) ($_SESSION['locale'] ?? ''), 0, 2)) ?: 'en';
+$fsVer  = @filemtime('/usr/local/emhttp/plugins/firesquire/firesquire.js');
+?>
+<script src="/plugins/firesquire/firesquire-guard.js?v=<?=$fsVer?>" data-lang="<?=htmlspecialchars($fsLang)?>"></script>

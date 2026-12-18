@@ -1,7 +1,8 @@
-/* WebGUI helper, loaded on every page by FireSquireButtons.page. Adds the entry
- * points on Main and the Dashboard, runs the check in its own window with a live
- * progress bar, and lends the settings page its windows and buttons through
- * window.fireSquireUI.
+/* WebGUI helper, loaded by FireSquireButtons.page on Main, the Dashboard and the
+ * settings page, and by firesquire-guard.js anywhere else once a reboot goes out.
+ * Adds the entry points on Main and the Dashboard, runs the check in its own
+ * window with a live progress bar, and lends the settings page its windows and
+ * buttons through window.fireSquireUI.
  *
  * Without TowerTorch everything follows Unraid's own look. With it, which puts
  * tt-popups-on on <html> on every page, firesquire.css gives the window, the
