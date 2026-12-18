@@ -1,11 +1,13 @@
 Menu="Buttons"
 Title="FireSquire"
 Icon="firesquire.png"
-Link="fs-loader-hook"
+Cond="basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) == 'Dashboard' || basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) == 'Main'"
 ---
+<!-- This hides the button from appearing in the header menu.  The class is the filename of the .page file -->
+<style>.FireSquireButtons { display:none;}</style>
+
 <?php
-/* Buttons pages are evaluated in the head of every WebGUI page, which is the only way to reach
-   the Dashboard without a tile of our own. Link="fs-loader-hook" renders a bare div, no icon. */
+/* Buttons pages are evaluated in the head of every WebGUI page.  The Cond= only adds the code to Dashboard and Main */
 include '/usr/local/emhttp/plugins/firesquire/include/fs_i18n.php';
 $fsWeb = '/usr/local/emhttp/plugins/firesquire';
 ?>
