@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.4">
+<!ENTITY version   "1.6.5">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,10 @@
 </ICON>
 
   <CHANGES>
+## 1.6.5
+⚡ **Improved**
+- **FireSquire loads only where it draws.** The whole check loads on Main, the Dashboard and FireSquire's settings page. Every other page gets a small hook on Unraid's reboot form, so a reboot from the update banner is still checked first, and the rest of FireSquire loads only then. Thanks to [@Squidly271](https://github.com/Squidly271) for the idea in [#123](https://github.com/junkerderprovinz/firesquire/pull/123).
+
 ## 1.6.4
 🎨 **Design**
 - **Built on GlimStone 5.2.0.** In the crypto window the coin you pick keeps its own colour, and the network under it takes the same colour, so you can see at a glance which pair you chose.
