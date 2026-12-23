@@ -11,10 +11,10 @@
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/&pkg;">
 <!ENTITY plgPath   "/boot/config/plugins/&pkg;">
 <!ENTITY sha256 "83a7acf8c25e5dd68d79ff63cab6c32969454a4685fa5c6f04a55760b0ce9cca">
-<!ENTITY helperVer "v1.4.1">
+<!ENTITY helperVer "1.6.0">
 <!ENTITY helperURL "https://github.com/junkerderprovinz/parleyport/releases/download/&helperVer;">
-<!ENTITY fortressSHA "5a73857b5fe40060367493772b37a4c8eb6fdf8839ec3d0596d8ad82ea805883">
-<!ENTITY notifySHA "cda8bd3a8a79974b105aff32d8b5b5663a71fef93afc439cab2873682ceb9f70">
+<!ENTITY fortressSHA "a6c745e5babe8795b66452626bacd4498e23782ff4a503946250f5f326f7581f">
+<!ENTITY notifySHA "e09d0bf3ba1ee45bdcef59c509d8ecda844153920e204fbf8e69f45f5c413cd3">
 ]>
 
 <PLUGIN name="&name;"
@@ -279,7 +279,8 @@
       # failed download never stops the install.
       helper() {
         file="&plgPath;/$1-&helperVer;"
-        find "&plgPath;" -maxdepth 1 -name "$1-v*" ! -name "$1-&helperVer;" -delete 2>/dev/null
+        # Helpers of earlier releases go, fortress-removed.json beside them stays.
+        find "&plgPath;" -maxdepth 1 -name "$1-[v0-9]*" ! -name "$1-&helperVer;" -delete 2>/dev/null
         if [ ! -s "$file" ]; then
           if curl -fsSL --max-time 60 -o "$file.part" "&helperURL;/$1-linux-amd64" 2>/dev/null; then mv "$file.part" "$file"; fi
         fi

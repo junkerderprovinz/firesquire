@@ -65,7 +65,7 @@
     comp_hint: 'Everything FireSquire is made of or brings along, with its version.',
     comp_design: 'Design system.',
     comp_helpers: 'The fortress and notification helpers that FireSquire brings along.',
-    comp_yggdrasil: 'Used when devices connect directly through your own relay.',
+    comp_yggdrasil: 'Connects devices directly where the network allows, through the project relay or your own.',
     comp_age: 'Seals calls for the device they are meant for, with post-quantum keys.',
     give_close: 'Close',
     p_array: 'Checking array & disks…',

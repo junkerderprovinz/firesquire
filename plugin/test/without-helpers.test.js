@@ -18,8 +18,20 @@ const plg = fs.readFileSync(path.join(__dirname, '..', 'unraid', 'firesquire.plg
 const urls = [...plg.matchAll(/<URL>([^<]*)<\/URL>/g)].map((m) => m[1].trim());
 ok('downloads only its own package', urls.length === 1 && urls[0] === '&pkgURL;', urls.join(' '));
 const ent = (n) => (new RegExp('<!ENTITY ' + n + '\\s+"([^"]*)">').exec(plg) || [])[1] || '';
-ok('takes the helpers from one ParleyPort release', /^v\d+\.\d+\.\d+$/.test(ent('helperVer'))
+// ParleyPort tags each release with the bare number, the tag Obsidian reads.
+ok('takes the helpers from one ParleyPort release', /^\d+\.\d+\.\d+$/.test(ent('helperVer'))
   && ent('helperURL') === 'https://github.com/junkerderprovinz/parleyport/releases/download/&helperVer;', ent('helperVer'));
+{
+  const flash = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-flash-'));
+  const keep = ['fortress-' + ent('helperVer'), 'notify-' + ent('helperVer'), 'fortress-removed.json', 'fortress.cron', 'notify.json'];
+  [...keep, 'fortress-v1.4.1', 'notify-v1.4.1', 'fortress-1.5.0'].forEach((f) => fs.writeFileSync(path.join(flash, f), ''));
+  const sweep = (/^\s*(find "&plgPath;" -maxdepth 1 -name "\$1-.*)$/m.exec(plg) || [])[1] || 'false';
+  const line = sweep.replace(/&plgPath;/g, flash.replace(/\\/g, '/')).replace(/&helperVer;/g, ent('helperVer'));
+  execFileSync('bash', ['-c', 'for h in fortress notify; do set -- "$h"; ' + line + '; done']);
+  const left = fs.readdirSync(flash).sort();
+  ok('and clears the helpers of earlier releases from the flash, keeping the fortress files beside them', left.join() === keep.slice().sort().join(), left.join());
+  fs.rmSync(flash, { recursive: true, force: true });
+}
 ok('each pinned to its checksum', /^[0-9a-f]{64}$/.test(ent('fortressSHA')) && /^[0-9a-f]{64}$/.test(ent('notifySHA')));
 ok('and a helper that fails to load leaves the install going', /helper fortress "&fortressSHA;"/.test(plg) && /helper notify "&notifySHA;"/.test(plg)
   && /sha256sum -c --status/.test(plg) && !/exit 1/.test(plg.split('<!-- Install -->')[1].split('</FILE>')[0]));

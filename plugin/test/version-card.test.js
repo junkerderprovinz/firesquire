@@ -233,7 +233,7 @@ console.log('\nEvery version reads as text and opens its newest release');
     const rows = c.all().filter((n) => n.cls.has('fs-ver-row'));
     ok('ParleyPort\'s helpers first, GlimStone last', rows.map((r) => r.find('fs-ver-part').textContent).join() === 'ParleyPort,GlimStone');
     const num = (r) => r.find('fs-ver');
-    ok('the helpers show the version the plugin brings, 1.4.1, opening ParleyPort\'s newest release', num(rows[0]).textContent === '1.4.1' && num(rows[0]).href === 'https://github.com/junkerderprovinz/parleyport/releases/latest');
+    ok('the helpers show the version the plugin brings, 1.6.0, opening ParleyPort\'s newest release', num(rows[0]).textContent === '1.6.0' && num(rows[0]).href === 'https://github.com/junkerderprovinz/parleyport/releases/latest');
     ok('GlimStone shows 5.2.2 and opens its newest release', num(rows[1]).textContent === '5.2.2' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
     const gls = rows[1].find('fs-ver-lic');
     ok('GlimStone names its licence before its number, opening the text', gls.textContent === 'AGPL-3.0' && gls.href === 'https://github.com/junkerderprovinz/glimstone/blob/main/LICENSE'
@@ -263,7 +263,7 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('what each is stands in its (i), from FireSquire\'s own strings', age.find('fs-info').getAttribute('data-tip') === en.comp_age && ygg.find('fs-info').getAttribute('data-tip') === en.comp_yggdrasil);
     const deRows = rowsOf(load(de, { components: helperComponents }));
     ok('in German too', deRows[0].find('fs-info').getAttribute('data-tip') === de.comp_age && deRows[1].find('fs-info').getAttribute('data-tip') === de.comp_yggdrasil && de.comp_age !== en.comp_age);
-    ok('age seals the calls, since FireSquire keeps no logins of its own', en.comp_age === 'Seals calls for the device they are meant for, with post-quantum keys.' && en.comp_yggdrasil === 'Used when devices connect directly through your own relay.');
+    ok('age seals the calls, since FireSquire keeps no logins of its own, and Yggdrasil links on any relay', en.comp_age === 'Seals calls for the device they are meant for, with post-quantum keys.' && en.comp_yggdrasil === 'Connects devices directly where the network allows, through the project relay or your own.');
     const other = '[{"name":"other","version":"v1.0.0","repoUrl":"https://example.org","license":"MIT","licenseUrl":"https://example.org/L"}]';
     ok('a program the plugin has no words for stays out', rowsOf(load(en, { components: other })).map(name).join() === 'ParleyPort,GlimStone');
     const odd = '[{"name":"age","version":"v1.4.0","repoUrl":"javascript:alert(1)","license":"BSD-3-Clause","licenseUrl":"javascript:alert(2)"}]';

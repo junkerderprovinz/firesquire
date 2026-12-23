@@ -178,7 +178,7 @@
   "comp_hint": "Vše, z čeho se FireSquire skládá nebo co přináší, s verzí.",
   "comp_design": "Designový systém.",
   "comp_helpers": "Pomocníci pro pevnost a oznámení, které FireSquire přináší s sebou.",
-  "comp_yggdrasil": "Používá se, když se zařízení propojují přímo přes tvůj vlastní relay.",
+  "comp_yggdrasil": "Propojuje zařízení přímo, kde to síť dovolí, přes relay projektu nebo tvůj vlastní.",
   "comp_age": "Zapečeťuje volání pro zařízení, pro které jsou určena, pomocí postkvantových klíčů.",
   "help_title": "Nápověda",
   "help_body": "Problémy, přání nebo nápady? Klidně založte issue na GitHubu, nebo se zastavte pozdravit na Discordu.",
