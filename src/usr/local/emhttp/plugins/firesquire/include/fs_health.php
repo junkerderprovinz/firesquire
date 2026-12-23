@@ -14,7 +14,7 @@ const FS_AREA_OF = array(
   'smart' => 'disks', 'smart_attr' => 'disks', 'smart_trend' => 'disks', 'crc' => 'disks', 'iodisk' => 'disks', 'scrutiny' => 'disks',
   'array_state' => 'array', 'array_parity' => 'array', 'array_op' => 'array', 'zfs' => 'array', 'btrfs' => 'array',
   'space_cache' => 'array', 'unclean' => 'array', 'last_shutdown' => 'array',
-  'risky_mount' => 'docker', 'stuck_loop' => 'docker', 'binds' => 'docker', 'space_docker' => 'docker', 'timeouts' => 'docker',
+  'risky_mount' => 'docker', 'stuck_loop' => 'docker', 'binds' => 'docker', 'nets' => 'docker', 'space_docker' => 'docker', 'timeouts' => 'docker',
   'vm_state' => 'vms',
   'flash' => 'flash', 'flash_probe' => 'flash', 'flash_backup' => 'flash', 'flash_errors' => 'flash', 'flash_space' => 'flash',
   'net' => 'network', 'cert' => 'network',
@@ -41,11 +41,13 @@ function fs_worse($a, $b) {
 }
 
 /* The areas with their light and findings, worst first, and the advice on
- * the settings apart from them. A finding twice in the report shows once. */
+ * the settings and the outage map apart from them. A finding twice in the
+ * report shows once. */
 function fs_health_areas($report) {
   $areas = array();
   foreach (FS_AREAS as $a) $areas[$a] = array('light' => 'grey', 'findings' => array());
   $config = array();
+  $impact = array();
   $seen = array();
   foreach ((array) ($report['checks'] ?? array()) as $c) {
     $key = (string) ($c['key'] ?? '');
@@ -54,6 +56,7 @@ function fs_health_areas($report) {
     if (isset($seen[$sig])) continue;
     $seen[$sig] = true;
     if (($c['tier'] ?? '') === 'config') { $config[] = $c; continue; }
+    if (($c['tier'] ?? '') === 'impact') { $impact[] = $c; continue; }
     $area = FS_AREA_OF[$id] ?? null;
     if ($area === null || in_array($key, FS_PASSING, true)) continue;
     if (isset(FS_HEALTH_STATUS[$key])) $c['status'] = FS_HEALTH_STATUS[$key];
@@ -65,7 +68,7 @@ function fs_health_areas($report) {
     usort($a['findings'], function ($x, $y) use ($order) { return ($order[$x['status'] ?? 'info'] ?? 3) - ($order[$y['status'] ?? 'info'] ?? 3); });
   }
   unset($a);
-  return array('areas' => $areas, 'config' => $config);
+  return array('areas' => $areas, 'config' => $config, 'impact' => $impact);
 }
 
 function fs_lights($areas) {

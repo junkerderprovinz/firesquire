@@ -358,6 +358,19 @@ html.tt-popups-on #fs-info .fs-area .fs-findings { padding-inline-start: 32px; }
   #fs-info .fs-days { order: 4; width: 100%; }
   #fs-info .fs-day { flex: 1 1 0; width: auto; }
 }
+/* The outage map reads like the areas: the storage, then what stops with it,
+   and the names as chips under it. */
+#fs-info .fs-imp-count { flex: 0 1 auto; color: var(--fs-dim); }
+#fs-info .fs-imp-count.fs-imp-hit { color: inherit; font-weight: 600; }
+#fs-info .fs-imp-body { padding: 0 0 12px; }
+#fs-info .fs-imp-why { margin: 0 0 8px; color: var(--fs-dim); }
+#fs-info .fs-imp-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+#fs-info .fs-imp-name { padding: 2px 10px; border-radius: var(--fs-r-ctl); background: var(--fs-chip); }
+#fs-info .fs-imp-empty { color: var(--fs-dim); }
+html.tt-popups-on #fs-info .fs-imp .fs-imp-body { padding-inline: 8px; }
+html.tt-popups-on #fs-info .fs-imp > div.fs-area-sum:hover { background: none; }
+#fs-info .fs-imp > div.fs-area-sum { cursor: default; }
+
 /* The cards stand in their own box, so they keep the pane's space between them. */
 #fs-info #fs-health { display: flex; flex-direction: column; gap: 40px; }
 

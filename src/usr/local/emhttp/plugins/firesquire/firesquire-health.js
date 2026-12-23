@@ -2,7 +2,7 @@
  * scheduled ones and the one before a reboot alike, leaves its lights behind,
  * and FireSquireHealth.php hands them over with the last 30 days. The advice
  * on the settings stands in a card of its own, without a light, so it never
- * drowns them. The windows and buttons come from firesquire.js. */
+ * drowns them, and so does the map of what stops when storage goes away. The windows and buttons come from firesquire.js. */
 (function () {
   var root = document.getElementById("fs-health");
   var UI = window.fireSquireUI;
@@ -64,6 +64,45 @@
     return strip;
   }
 
+  /* The outage map: a row per pool, and per array disk without parity, with
+   what stops when it goes away. A row with something on it folds out to the
+   names and to why all of Docker or all VMs go along. */
+  function impact(rows) {
+    var c = card(t("imp_title"), "fs-card-impact");
+    c.appendChild(el("p", "fs-prose", t("imp_lead")));
+    if (!rows) {
+      c.appendChild(el("p", "fs-prose fs-imp-empty", t("imp_empty")));
+      return c;
+    }
+    var list = el("ul", "fs-areas fs-imps");
+    rows.forEach(function (f) {
+      var a = f.args || [], li = el("li", "fs-area fs-imp"), parity = f.key === "impact_parity";
+      var nc = Number(a[4]) || 0, nv = Number(a[5]) || 0, sum = el(parity || !(nc + nv) ? "div" : "summary", "fs-area-sum");
+      var words = [];
+      if (nc) words.push(t("imp_ct", [nc]));
+      if (nv) words.push(t("imp_vm", [nv]));
+      sum.appendChild(el("span", "fs-area-name", parity ? t("imp_array") : t(a[1] === "disk" ? "imp_disk" : "imp_pool", [a[0]])));
+      sum.appendChild(el("span", "fs-imp-count" + (nc + nv ? " fs-imp-hit" : ""), parity ? t("imp_parity", [a[0]]) : words.length ? words.join(" · ") : t("imp_none")));
+      if (sum.tagName !== "SUMMARY") { li.appendChild(sum); list.appendChild(li); return; }
+      var more = el("details", "fs-area-more"), body = el("div", "fs-imp-body");
+      more.appendChild(sum);
+      if (a[6] === "1") body.appendChild(el("p", "fs-imp-why", t("imp_docker")));
+      if (a[7] === "1") body.appendChild(el("p", "fs-imp-why", t("imp_libvirt")));
+      [[a[2], "imp_ct", nc], [a[3], "imp_vm", nv]].forEach(function (g) {
+        if (!g[2]) return;
+        var names = el("ul", "fs-imp-names");
+        names.setAttribute("aria-label", t(g[1], [g[2]]));
+        g[0].split(", ").forEach(function (n) { names.appendChild(el("li", "fs-imp-name", n)); });
+        body.appendChild(names);
+      });
+      more.appendChild(body);
+      li.appendChild(more);
+      list.appendChild(li);
+    });
+    c.appendChild(list);
+    return c;
+  }
+
   var run = null;
   function draw(state) {
     root.textContent = "";
@@ -96,6 +135,7 @@
       list.appendChild(li);
     });
     c.appendChild(list);
+    if (!last.impact || last.impact.length) root.appendChild(impact(last.impact));
 
     var cfg = card(t("h_config"), "fs-card-config");
     cfg.appendChild(el("p", "fs-prose", t("h_config_lead")));

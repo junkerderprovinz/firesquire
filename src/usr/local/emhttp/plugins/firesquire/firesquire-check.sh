@@ -47,6 +47,7 @@ TXT_WARN=""
 TXT_INFO=""
 TXT_HEALTH=""
 TXT_CONFIG=""
+TXT_IMPACT=""
 
 json_escape() {
   local s="$1"
@@ -60,11 +61,12 @@ json_escape() {
 
 # add <tier> <id> <status> <key> <args(pipe-delimited)> <english-message> [link]
 # The tiers health and config say how the server stands and what its settings
-# could do better, and never move the reboot verdict.
+# could do better, impact what stops when storage goes away, and none of them
+# moves the reboot verdict.
 add() {
   local tier="$1" id="$2" status="$3" key="$4" args="$5" msg="$6" link="${7:-}"
   case "$tier:$status" in
-    health:*|config:*) ;;
+    health:*|config:*|impact:*) ;;
     *:fail) [ "$WORST" -lt 2 ] && WORST=2 ;;
     *:warn) [ "$WORST" -lt 1 ] && WORST=1 ;;
   esac
@@ -99,6 +101,7 @@ add() {
     info)     TXT_INFO="$TXT_INFO$line" ;;
     health)   TXT_HEALTH="$TXT_HEALTH$line" ;;
     config)   TXT_CONFIG="$TXT_CONFIG$line" ;;
+    impact)   TXT_IMPACT="$TXT_IMPACT$line" ;;
   esac
 }
 
@@ -108,6 +111,7 @@ plural() { if [ "$1" = 1 ]; then printf '%s' "$2"; else printf '%s' "$3"; fi; }
 
 . "$HERE/firesquire-health.sh"
 . "$HERE/firesquire-more.sh"
+. "$HERE/firesquire-impact.sh"
 . "$HERE/firesquire-watch.sh"
 . "$HERE/firesquire-config.sh"
 . "$HERE/firesquire-stop.sh"
@@ -215,6 +219,7 @@ finish() {
   if [ -n "$TXT_INFO" ]; then echo "  -- Info --";                                       printf '%s\n' "$TXT_INFO"; fi
   if [ -n "$TXT_HEALTH" ]; then echo "  -- Health --";                                   printf '%s\n' "$TXT_HEALTH"; fi
   if [ -n "$TXT_CONFIG" ]; then echo "  -- Configuration --";                            printf '%s\n' "$TXT_CONFIG"; fi
+  if [ -n "$TXT_IMPACT" ]; then echo "  -- If storage goes away --";                     printf '%s\n' "$TXT_IMPACT"; fi
   exit "$WORST"
 }
 
@@ -474,6 +479,8 @@ if have docker && docker info >/dev/null 2>&1; then
     add warning binds pass binds_ok "" "All container bind sources under /mnt exist."
   fi
 fi
+fspush 67 p_nets
+impact_networks
 
 # Shutdown time-outs, open files on shares and the UPS.
 fspush 61 p_timeouts
@@ -559,6 +566,8 @@ health_hint
 config_shares
 config_plugins
 config_done
+fspush 96 p_impact
+impact_map
 
 # Info.
 fspush 97 p_info

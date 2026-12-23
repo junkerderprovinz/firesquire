@@ -39,6 +39,7 @@
   "p_vms": "Prüfe VMs…",
   "p_services": "Prüfe Kerndienste…",
   "p_binds": "Prüfe Container-Binds…",
+  "p_nets": "Prüfe Docker-Netze…",
   "p_fortress": "Frage die Festung…",
   "p_pools": "Prüfe ZFS- und btrfs-Pools…",
   "p_smart": "Prüfe SMART-Status…",
@@ -99,6 +100,11 @@
     "other": "Container-Bind-Quellen fehlen (starten nach dem Neustart nicht sauber):{0}"
   },
   "binds_ok": "Alle Container-Bind-Quellen unter /mnt vorhanden.",
+  "nets_missing": {
+    "one": "Ein Container hängt an einem Docker-Netz, das es nicht mehr gibt (startet nach dem Neustart nicht):{0}",
+    "other": "Container hängen an Docker-Netzen, die es nicht mehr gibt (starten nach dem Neustart nicht):{0}"
+  },
+  "nets_ok": "Jedes Docker-Netz, das die Container nutzen, ist da.",
   "fortress_busy": "{0} auf {1} ist noch beschäftigt: {2} ({3}). Lass das vor dem Neustart fertig werden.",
   "fortress_busy_open": "{0} auf {1} ist noch beschäftigt: {2}. Lass das vor dem Neustart fertig werden.",
   "fortress_unanswered": "{0} auf {1} hat nicht geantwortet.",
@@ -385,6 +391,28 @@
     "other": "Diese Plugins sind nicht für Unraid {2} gemacht: {0}. Such nach einer neueren Version oder einem Ersatz."
   },
   "cfg_ok": "In den Einstellungen, die FireSquire ansieht, muss nichts geändert werden.",
+  "p_impact": "Prüfe, was an jedem Pool hängt…",
+  "imp_title": "Wenn Speicher wegfällt",
+  "imp_lead": "Was stehen bleibt, wenn ein Pool oder eine Platte ausfällt, gezählt nach dem, was gerade läuft. Gemeint ist jeweils der ganze Pool, denn ein Spiegel übersteht den Ausfall eines Geräts.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Array-Platte {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} Container",
+    "other": "{0} Container"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VMs"
+  },
+  "imp_docker": "Hier liegt der Speicher von Docker, also bleiben alle Container mit stehen.",
+  "imp_libvirt": "Hier liegt libvirt.img, also bleiben alle VMs mit stehen.",
+  "imp_none": "Nichts, was gerade läuft, bleibt stehen.",
+  "imp_parity": {
+    "one": "Fällt die Array-Platte aus, springt die Parität für sie ein, und nichts bleibt stehen.",
+    "other": "Fällt eine der {0} Array-Platten aus, springt die Parität für sie ein, und nichts bleibt stehen."
+  },
+  "imp_empty": "Noch nicht erfasst. Die nächste Prüfung trägt es ein.",
   "net_ok": "{0} verbindet mit {1} Mb/s.",
   "net_slow": "{0} verbindet nur mit {1} Mb/s, meist ein abgenutztes Kabel oder ein Port, der heruntergeschaltet hat.",
   "net_half": "{0} läuft im Halbduplex, meist ein abgenutztes Kabel oder ein Port, der heruntergeschaltet hat.",

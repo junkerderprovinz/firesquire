@@ -73,7 +73,7 @@ $back = fs_health_back_event($h['areas'], $before, $lang, $server, (string) ($la
 $healthKey = $event !== null ? $event['key'] : (string) ($last['healthKey'] ?? '');
 if ($back !== null && isset($back['key'])) $healthKey = '';
 fs_put("$run/last.json", json_encode(array('generated' => date('Y-m-d H:i:s', $now), 'at' => $now, 'verdict' => (string) ($report['verdict'] ?? ''),
-  'areas' => $h['areas'], 'config' => $h['config'], 'healthKey' => $healthKey), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+  'areas' => $h['areas'], 'config' => $h['config'], 'impact' => $h['impact'], 'healthKey' => $healthKey), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 fs_put_status($out, $h['areas'], $now, $lang, $app, $server);
 
 foreach (array($event, $back) as $e) {

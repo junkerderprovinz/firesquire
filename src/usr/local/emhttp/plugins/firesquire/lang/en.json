@@ -39,6 +39,7 @@
   "p_vms": "Checking VMs…",
   "p_services": "Checking core services…",
   "p_binds": "Checking container binds…",
+  "p_nets": "Checking Docker networks…",
   "p_fortress": "Asking the fortress…",
   "p_pools": "Checking ZFS and btrfs pools…",
   "p_smart": "Checking SMART health…",
@@ -99,6 +100,11 @@
     "other": "Container bind sources missing (won’t start cleanly after reboot):{0}"
   },
   "binds_ok": "All container bind sources under /mnt exist.",
+  "nets_missing": {
+    "one": "A container uses a Docker network that is gone (won’t start after reboot):{0}",
+    "other": "Containers use Docker networks that are gone (won’t start after reboot):{0}"
+  },
+  "nets_ok": "Every Docker network the containers use exists.",
   "fortress_busy": "{0} on {1} is still busy with {2} ({3}). Let it finish before rebooting.",
   "fortress_busy_open": "{0} on {1} is still busy with {2}. Let it finish before rebooting.",
   "fortress_unanswered": "{0} on {1} did not answer.",
@@ -388,6 +394,28 @@
     "other": "These plugins are not made for Unraid {2}: {0}. Look for a newer version or a replacement."
   },
   "cfg_ok": "Nothing in the settings FireSquire looks at needs a change.",
+  "p_impact": "Mapping what runs from each pool…",
+  "imp_title": "If storage goes away",
+  "imp_lead": "What stops when a pool or a disk fails, counted from what runs now. A pool means the whole pool here, since a mirror rides out one failed device.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Array disk {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "other": "{0} containers"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VMs"
+  },
+  "imp_docker": "Docker keeps its storage here, so every container stops with it.",
+  "imp_libvirt": "libvirt.img lives here, so every VM stops with it.",
+  "imp_none": "Nothing that runs now stops.",
+  "imp_parity": {
+    "one": "If the array disk fails, parity stands in for it and nothing stops.",
+    "other": "If one of the {0} array disks fails, parity stands in for it and nothing stops."
+  },
+  "imp_empty": "Not mapped yet. The next check fills it in.",
   "net_ok": "{0} links at {1} Mb/s.",
   "net_slow": "{0} links at {1} Mb/s, usually a worn cable or a port that fell back.",
   "net_half": "{0} runs at half duplex, usually a worn cable or a port that fell back.",

@@ -76,6 +76,8 @@
     p_vms: 'Checking VMs…',
     p_services: 'Checking core services…',
     p_binds: 'Checking container binds…',
+    p_nets: 'Checking Docker networks…',
+    p_impact: 'Mapping what runs from each pool…',
     p_fortress: 'Asking the fortress…',
     p_pools: 'Checking ZFS and btrfs pools…',
     p_timeouts: 'Checking shutdown time-outs…',
@@ -122,6 +124,8 @@
     svc_emhttp_down: 'emhttpd (WebGUI) is not running.',
     binds_missing: { one: 'A container bind source is missing (won’t start cleanly after reboot):{0}', other: 'Container bind sources missing (won’t start cleanly after reboot):{0}' },
     binds_ok: 'All container bind sources under /mnt exist.',
+    nets_missing: { one: 'A container uses a Docker network that is gone (won’t start after reboot):{0}', other: 'Containers use Docker networks that are gone (won’t start after reboot):{0}' },
+    nets_ok: 'Every Docker network the containers use exists.',
     fortress_busy: '{0} on {1} is still busy with {2} ({3}). Let it finish before rebooting.',
     fortress_busy_open: '{0} on {1} is still busy with {2}. Let it finish before rebooting.',
     fortress_unanswered: '{0} on {1} did not answer.',
@@ -177,7 +181,7 @@
 
   // A text that changes with a number holds one form per plural category of
   // the language, and COUNTED names the argument whose number picks the form.
-  var COUNTED = { array_bad_devices: 1, risky_mount_found: 1, binds_missing: 1, timeouts_container: 2, syslog_crashes: 0, io_errors: 0, vms_running: 0, fortress_ok: 0, zfs_ok: 0, btrfs_ok: 0, crc_found: 1, smart_ok: 0, share_open: 3, share_writing: 3, ups_battery: 1, ups_low: 1, flash_backup_ok: 0, flash_backup_old: 0, smart_asleep: 0, smart_disk: 4, smart_disk_short: 2, flash_errors: 0, cert_soon: 2, cfg_plugin_update: 1, cfg_plugin_unfit: 1, vm_paused: 1, stop_open_files: 1, stop_mounts: 1, stop_loops: 1, stop_vm_agent: 1, stop_containers: 0, fortress_ok_stop: 0 };
+  var COUNTED = { array_bad_devices: 1, risky_mount_found: 1, binds_missing: 1, nets_missing: 1, imp_ct: 0, imp_vm: 0, imp_parity: 0, timeouts_container: 2, syslog_crashes: 0, io_errors: 0, vms_running: 0, fortress_ok: 0, zfs_ok: 0, btrfs_ok: 0, crc_found: 1, smart_ok: 0, share_open: 3, share_writing: 3, ups_battery: 1, ups_low: 1, flash_backup_ok: 0, flash_backup_old: 0, smart_asleep: 0, smart_disk: 4, smart_disk_short: 2, flash_errors: 0, cert_soon: 2, cfg_plugin_update: 1, cfg_plugin_unfit: 1, vm_paused: 1, stop_open_files: 1, stop_mounts: 1, stop_loops: 1, stop_vm_agent: 1, stop_containers: 0, fortress_ok_stop: 0 };
   function plural(m, key, args){
     if (m == null || typeof m !== 'object' || Array.isArray(m)) return m;
     var n = Number((args || [])[COUNTED[key]]);
@@ -411,6 +415,7 @@
         return '/Settings/DiskSettings';
       case 'risky_mount_found':
       case 'binds_missing':
+      case 'nets_missing':
       case 'stuck_loop_found':
         return '/Docker';
       case 'array_not_started':
@@ -502,7 +507,7 @@
   // verdict names its own level at the top, so that group needs no heading.
   var LEVELS = [['fail', 'v_NO-GO'], ['warn', 'v_CAUTION'], ['pass', 'v_GO'], ['info', 'tier_info']];
   // How the server stands and the advice on its settings belong to the Health tab.
-  var AFTERCARE = { health: 1, config: 1 };
+  var AFTERCARE = { health: 1, config: 1, impact: 1 };
   function reportHTML(data){
     var checks = (data.checks || []).filter(function(x){ return !AFTERCARE[x.tier]; });
     var h = verdictHTML(data);
