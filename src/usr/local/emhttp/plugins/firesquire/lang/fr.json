@@ -12,7 +12,7 @@
   "tools_li": [
     "Array démarré et propre : toutes les affectations de périphériques OK (aucun disque désactivé/invalide/manquant)",
     "Aucune parité/synchronisation/reconstruction/effacement ni mover en cours",
-    "Aucun conteneur ne monte un répertoire d'exécution de l'hôte, aucune boucle docker.img/libvirt.img bloquée",
+    "Aucun conteneur ne monte un répertoire d'exécution de l'hôte, aucune boucle docker.img/libvirt.img bloquée, aucun conteneur sur un réseau Docker disparu",
     "Flash accessible en écriture, espace libre, plantages récents, VM en cours d'exécution, services, état SMART",
     "Apps de ta forteresse : tâches qu’un redémarrage interromprait, comme une sauvegarde ou une mise à jour en cours",
     "Pools et périphériques ZFS, erreurs de périphérique btrfs et compteurs CRC en hausse, chacun avec le port du disque",
@@ -39,6 +39,7 @@
   "p_vms": "Vérification des VM…",
   "p_services": "Vérification des services essentiels…",
   "p_binds": "Vérification des liaisons des conteneurs…",
+  "p_nets": "Vérification des réseaux Docker…",
   "p_fortress": "Interrogation de la forteresse…",
   "p_pools": "Vérification des pools ZFS et btrfs…",
   "p_smart": "Vérification de l'état SMART…",
@@ -99,6 +100,11 @@
     "other": "Sources de liaison de conteneur manquantes (ne démarreront pas correctement après le redémarrage) :{0}"
   },
   "binds_ok": "Toutes les sources de liaison de conteneur sous /mnt existent.",
+  "nets_missing": {
+    "one": "Un conteneur utilise un réseau Docker qui n’existe plus (ne démarrera pas après le redémarrage) :{0}",
+    "other": "Des conteneurs utilisent des réseaux Docker qui n’existent plus (ne démarreront pas après le redémarrage) :{0}"
+  },
+  "nets_ok": "Chaque réseau Docker utilisé par les conteneurs existe.",
   "fortress_busy": "{0} sur {1} est encore occupé par {2} ({3}). Laisse-le terminer avant de redémarrer.",
   "fortress_busy_open": "{0} sur {1} est encore occupé par {2}. Laisse-le terminer avant de redémarrer.",
   "fortress_unanswered": "{0} sur {1} n’a pas répondu.",
@@ -388,6 +394,28 @@
     "other": "Ces plugins ne sont pas faits pour Unraid {2} : {0}. Cherche une version plus récente ou un remplaçant."
   },
   "cfg_ok": "Rien à changer dans les réglages que FireSquire examine.",
+  "p_impact": "Recensement de ce qui tourne sur chaque pool…",
+  "imp_title": "Si un stockage disparaît",
+  "imp_lead": "Ce qui s’arrête quand un pool ou un disque tombe en panne, d’après ce qui tourne maintenant. Il s’agit ici du pool entier, car un miroir survit à la panne d’un périphérique.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Disque de l’array {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} conteneur",
+    "other": "{0} conteneurs"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM"
+  },
+  "imp_docker": "Docker garde son stockage ici, donc tous les conteneurs s’arrêtent avec lui.",
+  "imp_libvirt": "libvirt.img se trouve ici, donc toutes les VM s’arrêtent avec lui.",
+  "imp_none": "Rien de ce qui tourne maintenant ne s’arrête.",
+  "imp_parity": {
+    "one": "Si le disque de l’array tombe en panne, la parité le remplace et rien ne s’arrête.",
+    "other": "Si l’un des {0} disques de l’array tombe en panne, la parité le remplace et rien ne s’arrête."
+  },
+  "imp_empty": "Pas encore recensé. La prochaine vérification le complète.",
   "net_ok": "{0} est connecté à {1} Mb/s.",
   "net_slow": "{0} n’est connecté qu’à {1} Mb/s, souvent à cause d’un câble usé ou d’un port qui a rétrogradé.",
   "net_half": "{0} tourne en semi-duplex, souvent à cause d’un câble usé ou d’un port qui a rétrogradé.",

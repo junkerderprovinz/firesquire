@@ -12,7 +12,7 @@
   "tools_li": [
     "Array startet og rent: alle enhedstildelinger OK (ingen deaktiveret/ugyldig/manglende disk)",
     "Ingen paritet/sync/genopbygning/rydning eller mover i gang",
-    "Ingen container der mounter en runtime-mappe på værten, ingen hængende docker.img/libvirt.img-loop",
+    "Ingen container der mounter en runtime-mappe på værten, ingen hængende docker.img/libvirt.img-loop, ingen container på et Docker-netværk, der ikke findes længere",
     "Flash skrivbar, ledig plads, nylige crashes, kørende VM'er, tjenester, SMART-helbred",
     "Apps i din fæstning: arbejde, en genstart ville afbryde, fx en kørende backup eller opdatering",
     "ZFS-pools og enheder, btrfs-enhedsfejl og stigende CRC-tællere, hver med diskens port",
@@ -39,6 +39,7 @@
   "p_vms": "Tjekker VM'er…",
   "p_services": "Tjekker kernetjenester…",
   "p_binds": "Tjekker container-binds…",
+  "p_nets": "Tjekker Docker-netværk…",
   "p_fortress": "Spørger fæstningen…",
   "p_pools": "Tjekker ZFS- og btrfs-pools…",
   "p_smart": "Tjekker SMART-helbred…",
@@ -99,6 +100,11 @@
     "other": "Container-bind-kilder mangler (starter ikke rent efter genstart):{0}"
   },
   "binds_ok": "Alle container-bind-kilder under /mnt findes.",
+  "nets_missing": {
+    "one": "En container bruger et Docker-netværk, der ikke findes længere (starter ikke efter genstart):{0}",
+    "other": "Containere bruger Docker-netværk, der ikke findes længere (starter ikke efter genstart):{0}"
+  },
+  "nets_ok": "Alle Docker-netværk, som containerne bruger, findes.",
   "fortress_busy": "{0} på {1} er stadig i gang med {2} ({3}). Lad det blive færdigt, før du genstarter.",
   "fortress_busy_open": "{0} på {1} er stadig i gang med {2}. Lad det blive færdigt, før du genstarter.",
   "fortress_unanswered": "{0} på {1} svarede ikke.",
@@ -385,6 +391,28 @@
     "other": "Disse plugins er ikke lavet til Unraid {2}: {0}. Kig efter en nyere version eller en afløser."
   },
   "cfg_ok": "Intet i de indstillinger, FireSquire kigger på, skal ændres.",
+  "p_impact": "Kortlægger, hvad der kører fra hver pool…",
+  "imp_title": "Hvis lager forsvinder",
+  "imp_lead": "Hvad der stopper, når en pool eller en disk svigter, talt ud fra det, der kører nu. Det gælder hele poolen, for et spejl klarer, at én enhed svigter.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Array-disk {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "other": "{0} containere"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM’er"
+  },
+  "imp_docker": "Docker har sit lager her, så alle containere stopper med det.",
+  "imp_libvirt": "libvirt.img ligger her, så alle VM’er stopper med det.",
+  "imp_none": "Intet af det, der kører nu, stopper.",
+  "imp_parity": {
+    "one": "Svigter array-disken, træder pariteten til, og intet stopper.",
+    "other": "Svigter en af de {0} array-diske, træder pariteten til, og intet stopper."
+  },
+  "imp_empty": "Ikke kortlagt endnu. Næste tjek udfylder det.",
   "net_ok": "{0} kører med {1} Mb/s.",
   "net_slow": "{0} kører med {1} Mb/s, som regel et slidt kabel eller en port, der er faldet tilbage.",
   "net_half": "{0} kører halv duplex, som regel et slidt kabel eller en port, der er faldet tilbage.",

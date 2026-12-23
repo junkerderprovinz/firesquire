@@ -12,7 +12,7 @@
   "tools_li": [
     "Array iniciado e íntegro: todas as atribuições de dispositivos OK (sem disco desativado/inválido/em falta)",
     "Sem paridade/sincronização/reconstrução/limpeza ou mover em curso",
-    "Nenhum contentor a montar um diretório de runtime do host, sem loop docker.img/libvirt.img preso",
+    "Nenhum contentor a montar um diretório de runtime do host, sem loop docker.img/libvirt.img preso, nenhum contentor numa rede do Docker que já não existe",
     "Flash gravável, espaço livre, falhas recentes, VMs em execução, serviços, estado SMART",
     "Apps da tua fortaleza: trabalho que um reinício interromperia, como uma cópia ou uma atualização em curso",
     "Pools e dispositivos ZFS, erros de dispositivo btrfs e contadores CRC a subir, cada um com a porta do disco",
@@ -39,6 +39,7 @@
   "p_vms": "A verificar VMs…",
   "p_services": "A verificar serviços essenciais…",
   "p_binds": "A verificar binds de contentores…",
+  "p_nets": "A verificar redes do Docker…",
   "p_fortress": "Consultando a fortaleza…",
   "p_pools": "A verificar pools ZFS e btrfs…",
   "p_smart": "A verificar estado SMART…",
@@ -99,6 +100,11 @@
     "other": "Faltam origens de bind de contentores (não arrancarão corretamente após o reinício):{0}"
   },
   "binds_ok": "Todas as origens de bind de contentores em /mnt existem.",
+  "nets_missing": {
+    "one": "Um contentor usa uma rede do Docker que já não existe (não arranca após o reinício):{0}",
+    "other": "Há contentores que usam redes do Docker que já não existem (não arrancam após o reinício):{0}"
+  },
+  "nets_ok": "Todas as redes do Docker usadas pelos contentores existem.",
   "fortress_busy": "{0} em {1} ainda está ocupado com {2} ({3}). Deixa terminar antes de reiniciar.",
   "fortress_busy_open": "{0} em {1} ainda está ocupado com {2}. Deixa terminar antes de reiniciar.",
   "fortress_unanswered": "{0} em {1} não respondeu.",
@@ -388,6 +394,28 @@
     "other": "Estes plugins não foram feitos para o Unraid {2}: {0}. Procura uma versão mais recente ou um substituto."
   },
   "cfg_ok": "Nada nas definições que o FireSquire analisa precisa de mudança.",
+  "p_impact": "A ver o que corre em cada pool…",
+  "imp_title": "Se um armazenamento falhar",
+  "imp_lead": "O que para quando um pool ou um disco falha, contado pelo que corre agora. Aqui conta o pool inteiro, porque um espelho aguenta a falha de um dispositivo.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Disco do array {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} contentor",
+    "other": "{0} contentores"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VMs"
+  },
+  "imp_docker": "O Docker guarda aqui o seu armazenamento, por isso todos os contentores param com ele.",
+  "imp_libvirt": "O libvirt.img está aqui, por isso todas as VMs param com ele.",
+  "imp_none": "Nada do que corre agora para.",
+  "imp_parity": {
+    "one": "Se o disco do array falhar, a paridade substitui-o e nada para.",
+    "other": "Se um dos {0} discos do array falhar, a paridade substitui-o e nada para."
+  },
+  "imp_empty": "Ainda sem dados. A próxima verificação preenche-os.",
   "net_ok": "{0} liga a {1} Mb/s.",
   "net_slow": "{0} liga a {1} Mb/s, normalmente por um cabo gasto ou uma porta que baixou de velocidade.",
   "net_half": "{0} funciona em half duplex, normalmente por um cabo gasto ou uma porta que baixou de velocidade.",

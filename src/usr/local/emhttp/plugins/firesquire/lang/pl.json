@@ -12,7 +12,7 @@
   "tools_li": [
     "Array uruchomione i czyste: wszystkie przypisania urządzeń OK (brak wyłączonych/nieprawidłowych/brakujących dysków)",
     "Brak trwających operacji parzystości/synchronizacji/odbudowy/czyszczenia ani działającego movera",
-    "Żaden kontener nie montuje katalogu runtime hosta, brak zawieszonej pętli docker.img/libvirt.img",
+    "Żaden kontener nie montuje katalogu runtime hosta, brak zawieszonej pętli docker.img/libvirt.img, żaden kontener nie korzysta z sieci Dockera, której już nie ma",
     "Zapisywalny flash, wolne miejsce, niedawne awarie, działające maszyny wirtualne, usługi, stan SMART",
     "Aplikacje twojej twierdzy: praca, którą przerwałby restart, na przykład trwająca kopia albo aktualizacja",
     "Pule i urządzenia ZFS, błędy urządzeń btrfs i rosnące liczniki CRC, każde z portem dysku",
@@ -39,6 +39,7 @@
   "p_vms": "Sprawdzanie maszyn wirtualnych…",
   "p_services": "Sprawdzanie kluczowych usług…",
   "p_binds": "Sprawdzanie powiązań kontenerów…",
+  "p_nets": "Sprawdzanie sieci Dockera…",
   "p_fortress": "Pytam twierdzę…",
   "p_pools": "Sprawdzam pule ZFS i btrfs…",
   "p_smart": "Sprawdzanie stanu SMART…",
@@ -111,6 +112,13 @@
     "other": "Brak źródeł powiązań kontenerów (nie uruchomią się poprawnie po restarcie):{0}"
   },
   "binds_ok": "Wszystkie źródła powiązań kontenerów w /mnt istnieją.",
+  "nets_missing": {
+    "one": "Kontener używa sieci Dockera, której już nie ma (nie uruchomi się po restarcie):{0}",
+    "few": "Kontenery używają sieci Dockera, których już nie ma (nie uruchomią się po restarcie):{0}",
+    "many": "Kontenery używają sieci Dockera, których już nie ma (nie uruchomią się po restarcie):{0}",
+    "other": "Kontenery używają sieci Dockera, których już nie ma (nie uruchomią się po restarcie):{0}"
+  },
+  "nets_ok": "Każda sieć Dockera, której używają kontenery, istnieje.",
   "fortress_busy": "{0} na {1} wciąż pracuje: {2} ({3}). Pozwól mu skończyć przed restartem.",
   "fortress_busy_open": "{0} na {1} wciąż pracuje: {2}. Pozwól mu skończyć przed restartem.",
   "fortress_unanswered": "{0} na {1} nie odpowiedział.",
@@ -440,6 +448,34 @@
     "other": "Te pluginy nie są przeznaczone dla Unraid {2}: {0}. Poszukaj nowszej wersji albo zamiennika."
   },
   "cfg_ok": "Nic w ustawieniach, które sprawdza FireSquire, nie wymaga zmiany.",
+  "p_impact": "Ustalanie, co działa z każdej puli…",
+  "imp_title": "Gdy zniknie pamięć masowa",
+  "imp_lead": "Co się zatrzyma, gdy zawiedzie pula lub dysk, liczone według tego, co działa teraz. Chodzi tu o całą pulę, bo lustro przetrwa awarię jednego urządzenia.",
+  "imp_pool": "Pula {0}",
+  "imp_disk": "Dysk macierzy {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} kontener",
+    "few": "{0} kontenery",
+    "many": "{0} kontenerów",
+    "other": "{0} kontenera"
+  },
+  "imp_vm": {
+    "one": "{0} maszyna wirtualna",
+    "few": "{0} maszyny wirtualne",
+    "many": "{0} maszyn wirtualnych",
+    "other": "{0} maszyny wirtualnej"
+  },
+  "imp_docker": "Docker trzyma tu swoje dane, więc wszystkie kontenery zatrzymają się razem z nim.",
+  "imp_libvirt": "Tu leży libvirt.img, więc wszystkie maszyny wirtualne zatrzymają się razem z nim.",
+  "imp_none": "Nic z tego, co teraz działa, się nie zatrzyma.",
+  "imp_parity": {
+    "one": "Gdy dysk macierzy zawiedzie, parzystość go zastąpi i nic się nie zatrzyma.",
+    "few": "Gdy zawiedzie jeden z {0} dysków macierzy, parzystość go zastąpi i nic się nie zatrzyma.",
+    "many": "Gdy zawiedzie jeden z {0} dysków macierzy, parzystość go zastąpi i nic się nie zatrzyma.",
+    "other": "Gdy zawiedzie jeden z {0} dysków macierzy, parzystość go zastąpi i nic się nie zatrzyma."
+  },
+  "imp_empty": "Jeszcze nie ustalono. Następne sprawdzenie to uzupełni.",
   "net_ok": "{0} ma łącze {1} Mb/s.",
   "net_slow": "{0} ma łącze {1} Mb/s, zwykle przez zużyty kabel albo port, który zszedł na niższy tryb.",
   "net_half": "{0} działa w trybie half duplex, zwykle przez zużyty kabel albo port, który zszedł na niższy tryb.",

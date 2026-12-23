@@ -12,7 +12,7 @@
   "tools_li": [
     "Array avviato e pulito: ogni assegnazione dei dispositivi OK (nessun disco disabilitato/non valido/mancante)",
     "Nessuna operazione di parità/sync/ricostruzione/azzeramento o mover in corso",
-    "Nessun container che monta una directory di runtime dell'host, nessun loop docker.img/libvirt.img bloccato",
+    "Nessun container che monta una directory di runtime dell'host, nessun loop docker.img/libvirt.img bloccato, nessun container su una rete Docker che non esiste più",
     "Flash scrivibile, spazio libero, crash recenti, VM in esecuzione, servizi, stato SMART",
     "App della tua fortezza: lavori che un riavvio interromperebbe, come un backup o un aggiornamento in corso",
     "Pool e dispositivi ZFS, errori dei dispositivi btrfs e contatori CRC in aumento, ciascuno con la porta del disco",
@@ -39,6 +39,7 @@
   "p_vms": "Controllo VM…",
   "p_services": "Controllo servizi principali…",
   "p_binds": "Controllo bind dei container…",
+  "p_nets": "Controllo delle reti Docker…",
   "p_fortress": "Interrogo la fortezza…",
   "p_pools": "Controllo dei pool ZFS e btrfs…",
   "p_smart": "Controllo stato SMART…",
@@ -99,6 +100,11 @@
     "other": "Mancano origini dei bind dei container (non si avvieranno correttamente dopo il riavvio):{0}"
   },
   "binds_ok": "Tutte le origini dei bind dei container in /mnt esistono.",
+  "nets_missing": {
+    "one": "Un container usa una rete Docker che non esiste più (non si avvierà dopo il riavvio):{0}",
+    "other": "Alcuni container usano reti Docker che non esistono più (non si avvieranno dopo il riavvio):{0}"
+  },
+  "nets_ok": "Tutte le reti Docker usate dai container esistono.",
   "fortress_busy": "{0} su {1} è ancora occupato con {2} ({3}). Lascialo finire prima di riavviare.",
   "fortress_busy_open": "{0} su {1} è ancora occupato con {2}. Lascialo finire prima di riavviare.",
   "fortress_unanswered": "{0} su {1} non ha risposto.",
@@ -379,6 +385,28 @@
     "other": "Questi plugin non sono fatti per Unraid {2}: {0}. Cerca una versione più recente o un sostituto."
   },
   "cfg_ok": "Nelle impostazioni che FireSquire controlla non c’è niente da cambiare.",
+  "p_impact": "Rilevo cosa gira su ogni pool…",
+  "imp_title": "Se viene a mancare uno storage",
+  "imp_lead": "Cosa si ferma quando si guasta un pool o un disco, contato su ciò che gira adesso. Qui si intende il pool intero, perché un mirror regge il guasto di un dispositivo.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Disco dell’array {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "other": "{0} container"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM"
+  },
+  "imp_docker": "Docker tiene qui il suo storage, quindi tutti i container si fermano con esso.",
+  "imp_libvirt": "libvirt.img si trova qui, quindi tutte le VM si fermano con esso.",
+  "imp_none": "Niente di ciò che gira adesso si ferma.",
+  "imp_parity": {
+    "one": "Se il disco dell’array si guasta, la parità lo sostituisce e niente si ferma.",
+    "other": "Se uno dei {0} dischi dell’array si guasta, la parità lo sostituisce e niente si ferma."
+  },
+  "imp_empty": "Non ancora rilevato. Il prossimo controllo lo completa.",
   "net_ok": "{0} ha un collegamento a {1} Mb/s.",
   "net_slow": "{0} ha un collegamento a soli {1} Mb/s, di solito per un cavo usurato o una porta che è scesa di velocità.",
   "net_half": "{0} va in half duplex, di solito per un cavo usurato o una porta che è scesa di velocità.",

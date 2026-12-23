@@ -12,7 +12,7 @@
   "tools_li": [
     "Array pornit și curat: toate atribuirile de dispozitive OK (niciun disc dezactivat/nevalid/lipsă)",
     "Nicio operațiune de paritate/sincronizare/reconstrucție/ștergere sau mover în curs",
-    "Niciun container care montează un director runtime al gazdei, niciun loop docker.img/libvirt.img blocat",
+    "Niciun container care montează un director runtime al gazdei, niciun loop docker.img/libvirt.img blocat, niciun container într-o rețea Docker care nu mai există",
     "Flash inscriptibil, spațiu liber, blocări recente, VM-uri în rulare, servicii, stare SMART",
     "Aplicațiile din fortăreața ta: lucrări pe care o repornire le-ar întrerupe, de pildă o copie de rezervă sau o actualizare în curs",
     "Pool-uri și dispozitive ZFS, erori de dispozitiv btrfs și contoare CRC în creștere, fiecare cu portul discului",
@@ -39,6 +39,7 @@
   "p_vms": "Se verifică VM-urile…",
   "p_services": "Se verifică serviciile de bază…",
   "p_binds": "Se verifică legăturile (bind) ale containerelor…",
+  "p_nets": "Se verifică rețelele Docker…",
   "p_fortress": "Interoghez fortăreața…",
   "p_pools": "Verific pool-urile ZFS și btrfs…",
   "p_smart": "Se verifică starea SMART…",
@@ -105,6 +106,12 @@
     "other": "Lipsesc surse bind de container (nu vor porni corect după repornire):{0}"
   },
   "binds_ok": "Toate sursele bind de container din /mnt există.",
+  "nets_missing": {
+    "one": "Un container folosește o rețea Docker care nu mai există (nu va porni după repornire):{0}",
+    "few": "Unele containere folosesc rețele Docker care nu mai există (nu vor porni după repornire):{0}",
+    "other": "Unele containere folosesc rețele Docker care nu mai există (nu vor porni după repornire):{0}"
+  },
+  "nets_ok": "Toate rețelele Docker folosite de containere există.",
   "fortress_busy": "{0} pe {1} încă lucrează la {2} ({3}). Lasă-l să termine înainte de repornire.",
   "fortress_busy_open": "{0} pe {1} încă lucrează la {2}. Lasă-l să termine înainte de repornire.",
   "fortress_unanswered": "{0} pe {1} nu a răspuns.",
@@ -414,6 +421,31 @@
     "other": "Aceste pluginuri nu sunt făcute pentru Unraid {2}: {0}. Caută o versiune mai nouă sau un înlocuitor."
   },
   "cfg_ok": "Nimic din setările la care se uită FireSquire nu trebuie schimbat.",
+  "p_impact": "Se cartografiază ce rulează de pe fiecare pool…",
+  "imp_title": "Dacă dispare o stocare",
+  "imp_lead": "Ce se oprește când cade un pool sau un disc, socotit după ce rulează acum. Aici e vorba de tot pool-ul, fiindcă o oglindă supraviețuiește căderii unui dispozitiv.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Disc din array {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "few": "{0} containere",
+    "other": "{0} de containere"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "few": "{0} VM-uri",
+    "other": "{0} de VM-uri"
+  },
+  "imp_docker": "Docker își ține aici stocarea, așa că toate containerele se opresc odată cu el.",
+  "imp_libvirt": "Aici se află libvirt.img, așa că toate VM-urile se opresc odată cu el.",
+  "imp_none": "Nimic din ce rulează acum nu se oprește.",
+  "imp_parity": {
+    "one": "Dacă discul din array cade, paritatea îl înlocuiește și nimic nu se oprește.",
+    "few": "Dacă unul dintre cele {0} discuri din array cade, paritatea îl înlocuiește și nimic nu se oprește.",
+    "other": "Dacă unul dintre cele {0} de discuri din array cade, paritatea îl înlocuiește și nimic nu se oprește."
+  },
+  "imp_empty": "Încă necartografiat. Următoarea verificare îl completează.",
   "net_ok": "{0} are legătură la {1} Mb/s.",
   "net_slow": "{0} are legătură doar la {1} Mb/s, de obicei din cauza unui cablu uzat sau a unui port care a trecut pe un mod mai slab.",
   "net_half": "{0} merge în semi-duplex, de obicei din cauza unui cablu uzat sau a unui port care a trecut pe un mod mai slab.",

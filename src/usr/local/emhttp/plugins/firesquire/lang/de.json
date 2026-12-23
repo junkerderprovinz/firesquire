@@ -12,7 +12,7 @@
   "tools_li": [
     "Array gestartet & sauber: jede Gerätezuweisung OK (keine deaktivierte/ungültige/fehlende Disk)",
     "Keine Parity/Sync/Rebuild/Clear- oder Mover-Operation aktiv",
-    "Kein Container mountet ein Host-Runtime-Verzeichnis, kein hängender docker.img/libvirt.img-Loop",
+    "Kein Container mountet ein Host-Runtime-Verzeichnis, kein hängender docker.img/libvirt.img-Loop, kein Container an einem Docker-Netz, das es nicht mehr gibt",
     "Flash beschreibbar, freier Platz, jüngste Crashes, laufende VMs, Dienste, SMART-Status",
     "Apps deiner Festung: Arbeit, die ein Neustart abbrechen würde, etwa eine laufende Sicherung oder ein Update",
     "ZFS-Pools und Geräte, btrfs-Gerätefehler und steigende CRC-Zähler, jeweils mit dem Anschluss der Platte",

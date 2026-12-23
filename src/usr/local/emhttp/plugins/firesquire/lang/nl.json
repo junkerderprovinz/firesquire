@@ -12,7 +12,7 @@
   "tools_li": [
     "Array gestart & schoon: elke apparaattoewijzing OK (geen uitgeschakelde/ongeldige/ontbrekende schijf)",
     "Geen parity/sync/rebuild/clear of mover bezig",
-    "Geen container die een host-runtimemap mount, geen hangende docker.img/libvirt.img-loop",
+    "Geen container die een host-runtimemap mount, geen hangende docker.img/libvirt.img-loop, geen container op een Docker-netwerk dat niet meer bestaat",
     "Flash beschrijfbaar, vrije ruimte, recente crashes, draaiende VM's, services, SMART-status",
     "Apps in je vesting: werk dat een herstart zou afbreken, zoals een lopende back-up of update",
     "ZFS-pools en apparaten, btrfs-apparaatfouten en stijgende CRC-tellers, telkens met de poort van de schijf",
@@ -39,6 +39,7 @@
   "p_vms": "VM's controleren…",
   "p_services": "Kernservices controleren…",
   "p_binds": "Container-binds controleren…",
+  "p_nets": "Docker-netwerken controleren…",
   "p_fortress": "Vesting bevragen…",
   "p_pools": "ZFS- en btrfs-pools controleren…",
   "p_smart": "SMART-status controleren…",
@@ -99,6 +100,11 @@
     "other": "Container-bindbronnen ontbreken (starten niet schoon na herstart):{0}"
   },
   "binds_ok": "Alle container-bindbronnen onder /mnt bestaan.",
+  "nets_missing": {
+    "one": "Een container gebruikt een Docker-netwerk dat niet meer bestaat (start niet na herstart):{0}",
+    "other": "Containers gebruiken Docker-netwerken die niet meer bestaan (starten niet na herstart):{0}"
+  },
+  "nets_ok": "Elk Docker-netwerk dat de containers gebruiken bestaat.",
   "fortress_busy": "{0} op {1} is nog bezig met {2} ({3}). Laat het afronden voor je herstart.",
   "fortress_busy_open": "{0} op {1} is nog bezig met {2}. Laat het afronden voor je herstart.",
   "fortress_unanswered": "{0} op {1} heeft niet geantwoord.",
@@ -388,6 +394,28 @@
     "other": "Deze plugins zijn niet gemaakt voor Unraid {2}: {0}. Zoek een nieuwere versie of een vervanger."
   },
   "cfg_ok": "Niets in de instellingen waar FireSquire naar kijkt hoeft te veranderen.",
+  "p_impact": "In kaart brengen wat op elke pool draait…",
+  "imp_title": "Als opslag wegvalt",
+  "imp_lead": "Wat stopt als een pool of schijf uitvalt, geteld naar wat nu draait. Hier telt de hele pool, want een mirror overleeft het uitvallen van één apparaat.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Array-schijf {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "other": "{0} containers"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM’s"
+  },
+  "imp_docker": "Docker bewaart hier zijn opslag, dus alle containers stoppen mee.",
+  "imp_libvirt": "libvirt.img staat hier, dus alle VM’s stoppen mee.",
+  "imp_none": "Niets van wat nu draait stopt.",
+  "imp_parity": {
+    "one": "Valt de array-schijf uit, dan springt de pariteit in en stopt er niets.",
+    "other": "Valt een van de {0} array-schijven uit, dan springt de pariteit in en stopt er niets."
+  },
+  "imp_empty": "Nog niet in kaart gebracht. De volgende controle vult het in.",
   "net_ok": "{0} verbindt op {1} Mb/s.",
   "net_slow": "{0} verbindt op {1} Mb/s, meestal door een versleten kabel of een poort die is teruggeschakeld.",
   "net_half": "{0} draait op half duplex, meestal door een versleten kabel of een poort die is teruggeschakeld.",

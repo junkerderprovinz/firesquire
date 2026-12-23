@@ -34,7 +34,7 @@ function fs_texts($lang) {
 /* A text that changes with a number holds one form per plural category, and
  * FS_COUNTED names the argument whose number picks it, as in firesquire.js. */
 const FS_COUNTED = array(
-  'array_bad_devices' => 1, 'risky_mount_found' => 1, 'binds_missing' => 1, 'timeouts_container' => 2,
+  'array_bad_devices' => 1, 'risky_mount_found' => 1, 'binds_missing' => 1, 'nets_missing' => 1, 'imp_ct' => 0, 'imp_vm' => 0, 'imp_parity' => 0, 'timeouts_container' => 2,
   'syslog_crashes' => 0, 'io_errors' => 0, 'vms_running' => 0, 'fortress_ok' => 0, 'zfs_ok' => 0,
   'btrfs_ok' => 0, 'crc_found' => 1, 'smart_ok' => 0, 'share_open' => 3, 'share_writing' => 3,
   'ups_battery' => 1, 'ups_low' => 1, 'flash_backup_ok' => 0, 'flash_backup_old' => 0,

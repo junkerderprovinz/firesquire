@@ -12,7 +12,7 @@
   "tools_li": [
     "Array startet og rent: alle enhetstildelinger OK (ingen deaktivert/ugyldig/manglende disk)",
     "Ingen paritet/synk/gjenoppbygging/nulling eller mover pågår",
-    "Ingen container som monterer en runtime-katalog på verten, ingen hengende docker.img/libvirt.img-loop",
+    "Ingen container som monterer en runtime-katalog på verten, ingen hengende docker.img/libvirt.img-loop, ingen container på et Docker-nettverk som ikke finnes lenger",
     "Flash skrivbar, ledig plass, nylige krasj, kjørende VM-er, tjenester, SMART-status",
     "Apper i festningen din: arbeid en omstart ville avbryte, for eksempel en pågående sikkerhetskopi eller oppdatering",
     "ZFS-pooler og enheter, btrfs-enhetsfeil og stigende CRC-tellere, hver med diskens port",
@@ -39,6 +39,7 @@
   "p_vms": "Sjekker VM-er…",
   "p_services": "Sjekker kjernetjenester…",
   "p_binds": "Sjekker container-bindinger…",
+  "p_nets": "Sjekker Docker-nettverk…",
   "p_fortress": "Spør festningen…",
   "p_pools": "Sjekker ZFS- og btrfs-pooler…",
   "p_smart": "Sjekker SMART-status…",
@@ -99,6 +100,11 @@
     "other": "Container-bindingskilder mangler (starter ikke rent etter omstart):{0}"
   },
   "binds_ok": "Alle container-bindingskilder under /mnt finnes.",
+  "nets_missing": {
+    "one": "En container bruker et Docker-nettverk som ikke finnes lenger (starter ikke etter omstart):{0}",
+    "other": "Containere bruker Docker-nettverk som ikke finnes lenger (starter ikke etter omstart):{0}"
+  },
+  "nets_ok": "Alle Docker-nettverk containerne bruker, finnes.",
   "fortress_busy": "{0} på {1} holder fortsatt på med {2} ({3}). La det bli ferdig før du starter på nytt.",
   "fortress_busy_open": "{0} på {1} holder fortsatt på med {2}. La det bli ferdig før du starter på nytt.",
   "fortress_unanswered": "{0} på {1} svarte ikke.",
@@ -382,6 +388,28 @@
     "other": "Disse programtilleggene er ikke laget for Unraid {2}: {0}. Se etter en nyere versjon eller en erstatning."
   },
   "cfg_ok": "Ingenting i innstillingene FireSquire ser på trenger en endring.",
+  "p_impact": "Kartlegger hva som kjører fra hver pool…",
+  "imp_title": "Hvis lagring faller bort",
+  "imp_lead": "Hva som stopper når en pool eller en disk svikter, telt ut fra det som kjører nå. Det gjelder hele poolen, for et speil tåler at én enhet svikter.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Array-disk {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "other": "{0} containere"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM-er"
+  },
+  "imp_docker": "Docker har lagringen sin her, så alle containere stopper med den.",
+  "imp_libvirt": "libvirt.img ligger her, så alle VM-er stopper med den.",
+  "imp_none": "Ingenting av det som kjører nå, stopper.",
+  "imp_parity": {
+    "one": "Svikter array-disken, tar pariteten over, og ingenting stopper.",
+    "other": "Svikter en av de {0} array-diskene, tar pariteten over, og ingenting stopper."
+  },
+  "imp_empty": "Ikke kartlagt ennå. Neste sjekk fyller det inn.",
   "net_ok": "{0} har link på {1} Mb/s.",
   "net_slow": "{0} har link på {1} Mb/s, som regel en slitt kabel eller en port som har falt tilbake.",
   "net_half": "{0} går i halv dupleks, som regel en slitt kabel eller en port som har falt tilbake.",

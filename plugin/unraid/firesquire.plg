@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.7">
+<!ENTITY version   "1.6.8">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,14 @@
 </ICON>
 
   <CHANGES>
+## 1.6.8
+✨ **Added**
+- **A container on a Docker network that is gone is a finding.** Docker refuses to start such a container, so it would stay down after the reboot. FireSquire names it with its network under Docker, next to the missing bind sources.
+- **The Health tab shows what stops when storage goes away.** A new card lists, for each pool and for each array disk without parity, the running containers and VMs that would stop with it. A pool that holds Docker's storage or libvirt.img takes all of them along, and the card says so. Thanks to [@Revan335](https://github.com/Revan335) for pointing at [ImpactGuard](https://github.com/alexphillips-dev/ImpactGuard) in [tollroll#119](https://github.com/junkerderprovinz/tollroll/issues/119), where both ideas come from.
+
+🌐 **Translations**
+- **The new texts are in all 26 languages.**
+
 ## 1.6.7
 🎨 **Design**
 - **Built on GlimStone 5.3.4.** The Components card leaves the licences out, and the (i) follows your look, filled or as a ring and in the shape you picked. On a light theme, glyphs keep their accent colour and the marks on the help and donation buttons stand out from their buttons. The About card has new words from your knight.

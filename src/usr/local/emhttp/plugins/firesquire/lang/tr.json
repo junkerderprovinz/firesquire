@@ -12,7 +12,7 @@
   "tools_li": [
     "Array başlatılmış ve temiz: tüm cihaz atamaları sorunsuz (devre dışı/geçersiz/eksik disk yok)",
     "Süren parity/sync/rebuild/clear veya mover işlemi yok",
-    "Ana sistem çalışma dizinini bağlayan konteyner yok, takılı docker.img/libvirt.img loop'u yok",
+    "Ana sistem çalışma dizinini bağlayan konteyner yok, takılı docker.img/libvirt.img loop'u yok, artık var olmayan bir Docker ağında konteyner yok",
     "Flash yazılabilir, boş alan, son çökmeler, çalışan VM'ler, servisler, SMART sağlığı",
     "Kalendeki uygulamalar: yeniden başlatmanın yarıda keseceği işler, örneğin süren bir yedekleme ya da güncelleme",
     "ZFS havuzları ve aygıtları, btrfs aygıt hataları ve artan CRC sayaçları, her biri diskin portuyla",
@@ -39,6 +39,7 @@
   "p_vms": "VM'ler kontrol ediliyor…",
   "p_services": "Temel servisler kontrol ediliyor…",
   "p_binds": "Konteyner bind'leri kontrol ediliyor…",
+  "p_nets": "Docker ağları kontrol ediliyor…",
   "p_fortress": "Kaleye soruluyor…",
   "p_pools": "ZFS ve btrfs havuzları denetleniyor…",
   "p_smart": "SMART sağlığı kontrol ediliyor…",
@@ -90,6 +91,11 @@
     "other": "Konteyner bind kaynakları eksik (yeniden başlatmadan sonra temiz başlamaz):{0}"
   },
   "binds_ok": "/mnt altındaki tüm konteyner bind kaynakları mevcut.",
+  "nets_missing": {
+    "one": "Bir konteyner artık var olmayan bir Docker ağını kullanıyor (yeniden başlatmadan sonra başlamaz):{0}",
+    "other": "Konteynerler artık var olmayan Docker ağlarını kullanıyor (yeniden başlatmadan sonra başlamaz):{0}"
+  },
+  "nets_ok": "Konteynerlerin kullandığı her Docker ağı mevcut.",
   "fortress_busy": "{1} üzerindeki {0} hâlâ {2} ile meşgul ({3}). Yeniden başlatmadan önce bitmesini bekle.",
   "fortress_busy_open": "{1} üzerindeki {0} hâlâ {2} ile meşgul. Yeniden başlatmadan önce bitmesini bekle.",
   "fortress_unanswered": "{1} üzerindeki {0} yanıt vermedi.",
@@ -346,6 +352,28 @@
     "other": "Bu eklentiler Unraid {2} için yapılmamış: {0}. Daha yeni bir sürüm ya da bir alternatif ara."
   },
   "cfg_ok": "FireSquire'ın baktığı ayarlarda değişmesi gereken bir şey yok.",
+  "p_impact": "Her havuzda neyin çalıştığı çıkarılıyor…",
+  "imp_title": "Bir depolama ortadan kalkarsa",
+  "imp_lead": "Bir havuz ya da disk arızalanınca neyin duracağı, şu an çalışanlara göre sayıldı. Burada havuzun tamamı kastediliyor, çünkü bir ayna bir aygıtın arızasını atlatır.",
+  "imp_pool": "Havuz {0}",
+  "imp_disk": "Array diski {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} konteyner",
+    "other": "{0} konteyner"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM"
+  },
+  "imp_docker": "Docker depolamasını burada tutuyor, bu yüzden tüm konteynerler onunla birlikte durur.",
+  "imp_libvirt": "libvirt.img burada, bu yüzden tüm VM’ler onunla birlikte durur.",
+  "imp_none": "Şu an çalışanlardan hiçbiri durmaz.",
+  "imp_parity": {
+    "one": "Array diski arızalanırsa parite onun yerine geçer ve hiçbir şey durmaz.",
+    "other": "{0} array diskinden biri arızalanırsa parite onun yerine geçer ve hiçbir şey durmaz."
+  },
+  "imp_empty": "Henüz çıkarılmadı. Bir sonraki kontrol dolduracak.",
   "net_ok": "{0} bağlantısı {1} Mb/s hızında.",
   "net_slow": "{0} bağlantısı {1} Mb/s hızında, genelde yıpranmış bir kablo ya da daha düşük hıza düşmüş bir port yüzünden.",
   "net_half": "{0} half duplex çalışıyor, genelde yıpranmış bir kablo ya da daha düşük hıza düşmüş bir port yüzünden.",

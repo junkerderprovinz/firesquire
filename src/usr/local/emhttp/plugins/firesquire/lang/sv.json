@@ -12,7 +12,7 @@
   "tools_li": [
     "Array startad och ren: alla enhetstilldelningar OK (ingen inaktiverad/ogiltig/saknad disk)",
     "Ingen paritet/synk/ombyggnad/rensning eller mover pågår",
-    "Ingen container som monterar en runtime-katalog på värden, ingen hängande docker.img/libvirt.img-loop",
+    "Ingen container som monterar en runtime-katalog på värden, ingen hängande docker.img/libvirt.img-loop, ingen container på ett Docker-nätverk som inte längre finns",
     "Flash skrivbar, ledigt utrymme, nyliga krascher, körande VM:ar, tjänster, SMART-status",
     "Appar i din fästning: arbete som en omstart skulle avbryta, till exempel en pågående säkerhetskopia eller uppdatering",
     "ZFS-pooler och enheter, btrfs-enhetsfel och ökande CRC-räknare, var och en med diskens port",
@@ -39,6 +39,7 @@
   "p_vms": "Kontrollerar VM:ar…",
   "p_services": "Kontrollerar kärntjänster…",
   "p_binds": "Kontrollerar container-bindningar…",
+  "p_nets": "Kontrollerar Docker-nätverk…",
   "p_fortress": "Frågar fästningen…",
   "p_pools": "Kontrollerar ZFS- och btrfs-pooler…",
   "p_smart": "Kontrollerar SMART-status…",
@@ -99,6 +100,11 @@
     "other": "Container-bindningskällor saknas (startar inte rent efter omstart):{0}"
   },
   "binds_ok": "Alla container-bindningskällor under /mnt finns.",
+  "nets_missing": {
+    "one": "En container använder ett Docker-nätverk som inte längre finns (startar inte efter omstart):{0}",
+    "other": "Containrar använder Docker-nätverk som inte längre finns (startar inte efter omstart):{0}"
+  },
+  "nets_ok": "Alla Docker-nätverk som containrarna använder finns.",
   "fortress_busy": "{0} på {1} håller fortfarande på med {2} ({3}). Låt det bli klart innan du startar om.",
   "fortress_busy_open": "{0} på {1} håller fortfarande på med {2}. Låt det bli klart innan du startar om.",
   "fortress_unanswered": "{0} på {1} svarade inte.",
@@ -382,6 +388,28 @@
     "other": "De här pluginen är inte gjorda för Unraid {2}: {0}. Leta efter en nyare version eller en ersättare."
   },
   "cfg_ok": "Inget i inställningarna som FireSquire tittar på behöver ändras.",
+  "p_impact": "Kartlägger vad som körs från varje pool…",
+  "imp_title": "Om lagring försvinner",
+  "imp_lead": "Vad som stannar när en pool eller en disk går sönder, räknat utifrån det som körs nu. Det gäller hela poolen, eftersom en spegel klarar att en enhet går sönder.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Array-disk {0}",
+  "imp_array": "Array",
+  "imp_ct": {
+    "one": "{0} container",
+    "other": "{0} containrar"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM:ar"
+  },
+  "imp_docker": "Docker har sin lagring här, så alla containrar stannar med den.",
+  "imp_libvirt": "libvirt.img ligger här, så alla VM:ar stannar med den.",
+  "imp_none": "Inget av det som körs nu stannar.",
+  "imp_parity": {
+    "one": "Går array-disken sönder tar pariteten över och inget stannar.",
+    "other": "Går en av de {0} array-diskarna sönder tar pariteten över och inget stannar."
+  },
+  "imp_empty": "Inte kartlagt än. Nästa kontroll fyller i det.",
   "net_ok": "{0} har länk på {1} Mb/s.",
   "net_slow": "{0} har länk på {1} Mb/s, oftast en sliten kabel eller en port som har fallit tillbaka.",
   "net_half": "{0} går i halv duplex, oftast en sliten kabel eller en port som har fallit tillbaka.",

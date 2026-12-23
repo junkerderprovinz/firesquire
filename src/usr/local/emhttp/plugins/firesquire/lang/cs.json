@@ -12,7 +12,7 @@
   "tools_li": [
     "Pole spuštěno a čisté: všechna přiřazení zařízení v pořádku (žádný zakázaný/neplatný/chybějící disk)",
     "Neprobíhá žádná parita/synchronizace/obnova/mazání ani mover",
-    "Žádný kontejner nepřipojuje běhový adresář hostitele, žádná zaseknutá smyčka docker.img/libvirt.img",
+    "Žádný kontejner nepřipojuje běhový adresář hostitele, žádná zaseknutá smyčka docker.img/libvirt.img, žádný kontejner v síti Dockeru, která už neexistuje",
     "Flash zapisovatelný, volné místo, nedávné pády, běžící VM, služby, stav SMART",
     "Aplikace tvé pevnosti: práce, kterou by restart přerušil, třeba běžící záloha nebo aktualizace",
     "Pooly a zařízení ZFS, chyby zařízení btrfs a rostoucí počty CRC, vždy s portem disku",
@@ -39,6 +39,7 @@
   "p_vms": "Kontrola VM…",
   "p_services": "Kontrola základních služeb…",
   "p_binds": "Kontrola vazeb kontejnerů…",
+  "p_nets": "Kontrola sítí Dockeru…",
   "p_fortress": "Ptám se pevnosti…",
   "p_pools": "Kontroluji pooly ZFS a btrfs…",
   "p_smart": "Kontrola stavu SMART…",
@@ -105,6 +106,12 @@
     "other": "Chybí zdroje vazeb kontejnerů (po restartu nenaběhnou čistě):{0}"
   },
   "binds_ok": "Všechny zdroje vazeb kontejnerů pod /mnt existují.",
+  "nets_missing": {
+    "one": "Kontejner používá síť Dockeru, která už neexistuje (po restartu nenaběhne):{0}",
+    "few": "Kontejnery používají sítě Dockeru, které už neexistují (po restartu nenaběhnou):{0}",
+    "other": "Kontejnery používají sítě Dockeru, které už neexistují (po restartu nenaběhnou):{0}"
+  },
+  "nets_ok": "Všechny sítě Dockeru, které kontejnery používají, existují.",
   "fortress_busy": "{0} na {1} ještě pracuje: {2} ({3}). Nech to před restartem dokončit.",
   "fortress_busy_open": "{0} na {1} ještě pracuje: {2}. Nech to před restartem dokončit.",
   "fortress_unanswered": "{0} na {1} neodpověděl.",
@@ -414,6 +421,31 @@
     "other": "Tyto pluginy nejsou určené pro Unraid {2}: {0}. Poohlédni se po novější verzi nebo náhradě."
   },
   "cfg_ok": "V nastaveních, na která FireSquire hledí, není potřeba nic měnit.",
+  "p_impact": "Zjišťuji, co běží z jednotlivých poolů…",
+  "imp_title": "Když úložiště vypadne",
+  "imp_lead": "Co se zastaví, když selže pool nebo disk, počítáno podle toho, co teď běží. Myslí se tu celý pool, protože zrcadlo přežije výpadek jednoho zařízení.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Disk pole {0}",
+  "imp_array": "Pole",
+  "imp_ct": {
+    "one": "{0} kontejner",
+    "few": "{0} kontejnery",
+    "other": "{0} kontejnerů"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "few": "{0} VM",
+    "other": "{0} VM"
+  },
+  "imp_docker": "Docker tu má své úložiště, takže se s ním zastaví všechny kontejnery.",
+  "imp_libvirt": "Tady leží libvirt.img, takže se s ním zastaví všechny VM.",
+  "imp_none": "Nic z toho, co teď běží, se nezastaví.",
+  "imp_parity": {
+    "one": "Když selže disk pole, parita ho zastoupí a nic se nezastaví.",
+    "few": "Když selže jeden ze {0} disků pole, parita ho zastoupí a nic se nezastaví.",
+    "other": "Když selže jeden z {0} disků pole, parita ho zastoupí a nic se nezastaví."
+  },
+  "imp_empty": "Zatím nezjištěno. Doplní to příští kontrola.",
   "net_ok": "{0} má linku {1} Mb/s.",
   "net_slow": "{0} má linku {1} Mb/s, obvykle kvůli opotřebovanému kabelu nebo portu, který přešel na nižší režim.",
   "net_half": "{0} běží v polovičním duplexu, obvykle kvůli opotřebovanému kabelu nebo portu, který přešel na nižší režim.",

@@ -12,7 +12,7 @@
   "tools_li": [
     "A tömb elindult és tiszta: minden eszközhozzárendelés rendben (nincs letiltott/érvénytelen/hiányzó lemez)",
     "Nincs folyamatban paritás/szinkron/újraépítés/törlés vagy mover",
-    "Egyetlen konténer sem csatol host futásidejű könyvtárat, nincs beragadt docker.img/libvirt.img loop",
+    "Egyetlen konténer sem csatol host futásidejű könyvtárat, nincs beragadt docker.img/libvirt.img loop, nincs konténer olyan Docker-hálózaton, amely már nem létezik",
     "Pendrive írható, szabad hely, közelmúltbeli összeomlások, futó VM-ek, szolgáltatások, SMART-állapot",
     "Az erődöd alkalmazásai: munka, amit egy újraindítás megszakítana, például egy futó mentés vagy frissítés",
     "ZFS-poolok és eszközök, btrfs-eszközhibák és növekvő CRC-számlálók, mindegyik a lemez portjával",
@@ -39,6 +39,7 @@
   "p_vms": "VM-ek ellenőrzése…",
   "p_services": "Alapszolgáltatások ellenőrzése…",
   "p_binds": "Konténer bindok ellenőrzése…",
+  "p_nets": "Docker-hálózatok ellenőrzése…",
   "p_fortress": "Az erőd lekérdezése…",
   "p_pools": "ZFS- és btrfs-poolok ellenőrzése…",
   "p_smart": "SMART-állapot ellenőrzése…",
@@ -90,6 +91,11 @@
     "other": "Hiányoznak konténer bind-források (újraindítás után nem indulnak tisztán):{0}"
   },
   "binds_ok": "Minden konténer bind-forrás létezik a /mnt alatt.",
+  "nets_missing": {
+    "one": "Egy konténer olyan Docker-hálózatot használ, amely már nem létezik (újraindítás után nem indul el):{0}",
+    "other": "Konténerek olyan Docker-hálózatokat használnak, amelyek már nem léteznek (újraindítás után nem indulnak el):{0}"
+  },
+  "nets_ok": "Minden Docker-hálózat létezik, amelyet a konténerek használnak.",
   "fortress_busy": "{0} ({1}) még dolgozik ezen: {2} ({3}). Hagyd befejezni az újraindítás előtt.",
   "fortress_busy_open": "{0} ({1}) még dolgozik ezen: {2}. Hagyd befejezni az újraindítás előtt.",
   "fortress_unanswered": "{0} ({1}) nem válaszolt.",
@@ -346,6 +352,28 @@
     "other": "Ezek a bővítmények nem az Unraid {2} verzióhoz készültek: {0}. Keress újabb verziót vagy egy helyettesítőt."
   },
   "cfg_ok": "A FireSquire által nézett beállítások közül egyiken sem kell változtatni.",
+  "p_impact": "Felmérés, mi fut az egyes poolokról…",
+  "imp_title": "Ha kiesik egy tároló",
+  "imp_lead": "Mi áll le, ha egy pool vagy egy lemez kiesik, a most futók alapján. Itt az egész poolról van szó, mert egy tükör kibírja egy eszköz kiesését.",
+  "imp_pool": "Pool {0}",
+  "imp_disk": "Tömblemez {0}",
+  "imp_array": "Tömb",
+  "imp_ct": {
+    "one": "{0} konténer",
+    "other": "{0} konténer"
+  },
+  "imp_vm": {
+    "one": "{0} VM",
+    "other": "{0} VM"
+  },
+  "imp_docker": "A Docker itt tárolja az adatait, így minden konténer leáll vele.",
+  "imp_libvirt": "A libvirt.img itt van, így minden VM leáll vele.",
+  "imp_none": "Semmi sem áll le abból, ami most fut.",
+  "imp_parity": {
+    "one": "Ha a tömblemez kiesik, a paritás pótolja, és semmi sem áll le.",
+    "other": "Ha a {0} tömblemez egyike kiesik, a paritás pótolja, és semmi sem áll le."
+  },
+  "imp_empty": "Még nincs felmérve. A következő ellenőrzés kitölti.",
   "net_ok": "{0}: {1} Mb/s kapcsolat.",
   "net_slow": "{0}: {1} Mb/s kapcsolat, általában kopott kábel vagy lassabb sebességre visszaesett port miatt.",
   "net_half": "{0} félduplex módban fut, általában kopott kábel vagy lassabb sebességre visszaesett port miatt.",
