@@ -63,7 +63,7 @@
     { id: "xrp", symbol: "XRP", name: "XRP", tile: ["#23292f", "#ffffff"], rest: "var(--fs-coin-xrp)", networks: [{ id: "xrpl", name: "XRP Ledger", address: XRP, note: "crypto_notag" }] }
   ];
 
-  var GLS_VER = "5.2.2";
+  var GLS_VER = "5.3.3";
   var GLS_REPO = "https://github.com/junkerderprovinz/glimstone";
   var RELEASES_API = "https://api.github.com/repos/junkerderprovinz/firesquire/releases";
   var PARLEYPORT_REPO = "https://github.com/junkerderprovinz/parleyport";
@@ -149,7 +149,7 @@
      plugin has no update switch, its check asks Unraid, and its one action
      leads to the Plugins tab, where Unraid installs the update. */
   function versionCard(into) {
-    var c = card(t("ver_title"), into, t("ver_hint")), state = { kind: "checking" };
+    var c = card(t("ver_title"), into), state = { kind: "checking" };
     var head = el("div", "fs-ver-head"), foot = el("div", "fs-ver-foot"), line = el("p", "fs-ver-state"), acts = el("div", "fs-ver-actions");
     head.appendChild(el("span", "fs-ver-app", "FireSquire"));
     head.appendChild(version(ver, REPO));
@@ -309,33 +309,24 @@
      switch to update them. Yggdrasil and age are what the fortress helper
      carries; a program it lists that FireSquire has no words for stays out. */
   function componentsCard(into) {
-    var c = card(t("comp_title"), into, t("comp_hint")), list = el("ul", "fs-ver-rows");
+    var c = card(t("comp_title"), into), list = el("ul", "fs-ver-rows");
     var helpers = root.getAttribute("data-fs-helpers"), rows = [];
     var hints = { Yggdrasil: "comp_yggdrasil", age: "comp_age" };
     JSON.parse(root.getAttribute("data-fs-components") || "[]").forEach(function (p) {
       if (!hints[p.name]) return;
-      rows.push({ name: p.name, li: componentRow(p.name, t(hints[p.name]), version(p.version, p.repoUrl), licence(p.license, p.licenseUrl)) });
+      rows.push({ name: p.name, li: componentRow(p.name, t(hints[p.name]), version(p.version, p.repoUrl)) });
     });
     rows.sort(function (a, b) { return a.name.localeCompare(b.name, "en", { sensitivity: "base" }); });
     rows.forEach(function (r) { list.appendChild(r.li); });
     if (helpers) list.appendChild(componentRow("ParleyPort", t("comp_helpers"), version(helpers, PARLEYPORT_REPO)));
-    list.appendChild(componentRow("GlimStone", t("comp_design"), version(GLS_VER, GLS_REPO), licence("AGPL-3.0", GLS_REPO + "/blob/main/LICENSE")));
+    list.appendChild(componentRow("GlimStone", t("comp_design"), version(GLS_VER, GLS_REPO)));
     c.appendChild(list);
   }
-  function licence(name, href) {
-    if (!web(href)) return el("span", "fs-ver-lic", name);
-    var a = blank(el("a", "fs-ver-lic", name));
-    a.href = href;
-    return a;
-  }
-  // The licence stands before the number, so the two keep one line when a
-  // narrow card moves them under the name.
-  function componentRow(name, hint, number, lic) {
+  function componentRow(name, hint, number) {
     var li = el("li", "fs-ver-row"), nm = el("span", "fs-ver-name"), end = el("span", "fs-ver-end");
     nm.appendChild(el("span", "fs-ver-part", name));
     nm.appendChild(UI.info(hint));
     li.appendChild(nm);
-    if (lic) end.appendChild(lic);
     end.appendChild(number);
     li.appendChild(end);
     return li;

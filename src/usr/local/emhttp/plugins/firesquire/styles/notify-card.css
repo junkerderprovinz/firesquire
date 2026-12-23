@@ -157,14 +157,17 @@ html.tt-popups-on .glim-nc {
 /* Arabic hangs its tails and dots below the line, so the clip reaches past it and gives the room back. */
 .glim-nc-l { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: .15em; margin-block: -.15em; }
 
-/* GlimStone's (i): a bare stroked glyph in the muted ink, whose opacity
-   carries hover and focus. Keyboard focus also draws the ring, the one line
-   GlimStone allows. Its words open in the bubble below. */
+/* GlimStone's (i) in the muted ink, whose opacity carries hover and focus.
+   Its outline is this box, so it follows the theme's shape. Keyboard focus
+   also draws the ring. Its words open in the bubble below. */
 .glim-nc-info {
-  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 15px; height: 15px;
-  border-radius: 9999px; color: var(--nc-dim, var(--tt-text-dim, var(--alt-text-color, #8d8d8d))); opacity: .8; cursor: help;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 15px; height: 15px;
+  overflow: hidden; border-radius: calc(var(--tt-radius-control, 12px) / 2); color: var(--nc-dim, var(--tt-text-dim, var(--alt-text-color, #8d8d8d))); opacity: .8; cursor: help;
 }
-.glim-nc-info svg { width: 15px; height: 15px; display: block; }
+.glim-nc-info svg { width: 15px; height: 15px; flex: none; display: block; }
+.glim-nc-info .glim-glyph-line, html[data-tt-glyphs="line"] .glim-nc-info .glim-glyph-filled { display: none; }
+html[data-tt-glyphs="line"] .glim-nc-info { border: 1.25px solid currentColor; }
+html[data-tt-glyphs="line"] .glim-nc-info .glim-glyph-line { display: inline; }
 .glim-nc-info:is(:hover, :focus) { opacity: 1; }
 .glim-nc-info:focus { outline: none; }
 .glim-nc-info:focus-visible { outline: 2px solid var(--nc-focus, var(--tt-accent-ink, var(--link-text-color, #486dba))); outline-offset: 2px; }

@@ -44,7 +44,6 @@
     tools_note: 'Advisory only, apart from a write test and the CRC counts, SMART values and health lights it keeps on the flash',
     goto: 'Go to the source',
     retry: 'Check again',
-    ver_hint: 'The version of FireSquire, where its updates stand and what this version brought.',
     ver_new: 'What\'s new',
     notes_title: 'New in {0}',
     notes_loading: 'Loading the release notes …',
@@ -62,8 +61,7 @@
     ver_plugins: 'Update in the Plugins tab',
     ver_unreleased: '{0}, not a released build',
     comp_title: 'Components',
-    comp_hint: 'Everything FireSquire is made of or brings along, with its version.',
-    comp_design: 'Design system.',
+    comp_design: 'The design system the screens are built from.',
     comp_helpers: 'The fortress and notification helpers that FireSquire brings along.',
     comp_yggdrasil: 'Connects devices directly where the network allows, through the project relay or your own.',
     comp_age: 'Seals calls for the device they are meant for, with post-quantum keys.',
@@ -308,8 +306,9 @@
   new MutationObserver(function () { labelTips(); holdAll(); }).observe(html, { attributes: true, attributeFilter: ['class', 'data-tt-labels-buttons'] });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', holdAll);
 
-  // The (i) of GlimStone's info bubble: the letter i set in a ring.
-  var INFO_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="0.9" fill="currentColor"/><path d="M8 7v4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  // The (i) of GlimStone's info bubble: the letter cut out of a filled box, or
+  // the letter alone in the line set, where the box draws the ring.
+  var INFO_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path class="glim-glyph-filled" fill="currentColor" fill-rule="evenodd" d="M0 0h16v16H0ZM8 3.5a1 1 0 1 0 0 2a1 1 0 1 0 0-2ZM7.2 7.6a.8.8 0 0 1 1.6 0v3.4a.8.8 0 0 1-1.6 0Z"/><g class="glim-glyph-line"><circle cx="8" cy="4.6" r="0.9" fill="currentColor"/><path d="M8 7v4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g></svg>';
   function info(tip){
     var s = el('span', 'fs-info');
     s.innerHTML = INFO_SVG;

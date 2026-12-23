@@ -61,7 +61,7 @@ function load(L, opts) {
   const win = { csrf_token: 'tok', open: (u) => log.opened.push(u), location: { set href(v) { log.went.push(v); } } };
   class FormData { constructor() { this.f = []; } append(k, v) { this.f.push(k + '=' + v); } toString() { return this.f.join('&'); } }
   const consts = ['REPO', 'RELEASES_API', 'GLS_VER', 'GLS_REPO', 'PARLEYPORT_REPO', 'UPDATE_URL'].map((n) => (new RegExp('  var ' + n + ' = [^;]+;').exec(info) || [''])[0]).join('\n');
-  const fns = ['card', 'blank', 'release', 'version', 'web', 'timeAgo', 'newer', 'versionCard', 'updateState', 'askUpdates', 'componentsCard', 'licence', 'componentRow', 'notesSource', 'openNotes', 'notesInline', 'notesDom'].map((n) => grabFn(info, n)).join('\n');
+  const fns = ['card', 'blank', 'release', 'version', 'web', 'timeAgo', 'newer', 'versionCard', 'updateState', 'askUpdates', 'componentsCard', 'componentRow', 'notesSource', 'openNotes', 'notesInline', 'notesDom'].map((n) => grabFn(info, n)).join('\n');
   const api = new Function('UI', 'el', 't', 'root', 'ver', 'window', 'fetch', 'FormData', 'seq', 'document', consts + '\n' + fns + '\nreturn { versionCard: versionCard, componentsCard: componentsCard, version: version, newer: newer, notesDom: notesDom, notesSource: notesSource };')(
     UI, (t, c, x) => new N(t, c, x), (k) => L[k], root, o.ver, win, fetch, FormData, 0, { createTextNode: (x) => new N('#text', '', x) });
   return Object.assign(api, { log, answers: o.answers, into: () => new N('div') });
@@ -86,7 +86,7 @@ console.log('\nThe Info tab runs Version, Components, Help, About');
 console.log('\nEvery version reads as text and opens its newest release');
 {
   const pins = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'glimstone.json'), 'utf8')).targets.map((t) => t.version);
-  ok('GlimStone is 5.2.2, and both pins name it', /var GLS_VER = "5\.2\.2";/.test(info) && pins.join() === '5.2.2,5.2.2', pins.join());
+  ok('GlimStone is 5.3.3, and both pins name it', /var GLS_VER = "5\.3\.3";/.test(info) && pins.join() === '5.3.3,5.3.3', pins.join());
   const { version, newer } = load(en);
   const v = version('v3.0.3', 'https://r.example');
   ok('a release is a link that shows the number alone', v.tagName === 'A' && v.textContent === '3.0.3');
@@ -104,10 +104,10 @@ console.log('\nEvery version reads as text and opens its newest release');
   const num = css.filter((r) => /a\.fs-ver/.test(r.selector));
   ok('no badge: no fill, rounding or underline', !num.some((r) => /background|border-radius|height|text-decoration: underline/.test(r.body)), num.map((r) => r.selector + ' { ' + r.body + ' }').join(' | '));
   const pads = num.filter((r) => /padding/.test(r.body));
-  ok('a 24px target for a finger on the number and the licence, given back so the line keeps its height', pads.map((r) => r.selector).join() === '#fs-info a.fs-ver,#fs-info a.fs-ver-lic' && pads.every((r) => /padding-block: 2px/.test(r.body) && /margin-block: -2px/.test(r.body) && !/padding-inline|padding:/.test(r.body)), pads.map((r) => r.selector + ' { ' + r.body + ' }').join(' | '));
+  ok('a 24px target for a finger on the number, given back so the line keeps its height', pads.map((r) => r.selector).join() === '#fs-info a.fs-ver' && pads.every((r) => /padding-block: 2px/.test(r.body) && /margin-block: -2px/.test(r.body) && !/padding-inline|padding:/.test(r.body)), pads.map((r) => r.selector + ' { ' + r.body + ' }').join(' | '));
   const at = (sel) => css.find((r) => r.selector === sel && !r.at.length) || { body: '' };
   ok('a long number drops under the app\'s name and stays at the end', /flex-wrap: wrap/.test(at('#fs-info .fs-ver-head').body) && /margin-inline-start: auto/.test(at('#fs-info .fs-ver-head .fs-ver').body) && /min-width: 0/.test(at('#fs-info .fs-ver-head .fs-ver').body) && /overflow-wrap: anywhere/.test(at('#fs-info .fs-ver-head .fs-ver').body));
-  ok('a component row breaks before its licence and number, which keep to the end', /flex-wrap: wrap/.test(at('#fs-info .fs-ver-row').body) && /margin-inline-start: auto/.test(at('#fs-info .fs-ver-end').body));
+  ok('a component row breaks before its number, which keeps to the end', /flex-wrap: wrap/.test(at('#fs-info .fs-ver-row').body) && /margin-inline-start: auto/.test(at('#fs-info .fs-ver-end').body));
   ok('in the text colour at rest', num.some((r) => r.selector === '#fs-info a.fs-ver' && /color: var\(--fs-text\)/.test(r.body) && !r.at.length));
   ok('in the link colour under the pointer', num.some((r) => r.selector === '#fs-info a.fs-ver:hover' && /color: var\(--fs-link\)/.test(r.body) && r.at.some((a) => /hover: hover/.test(a))));
   ok('past TowerTorch\'s sheets too', num.some((r) => r.selector === '#fs-info a.fs-ver' && /color: var\(--fs-text\) !important/.test(r.body) && r.at.some((a) => /@layer/.test(a))));
@@ -120,7 +120,7 @@ console.log('\nEvery version reads as text and opens its newest release');
   {
     const s = load(en, { answers: [{ body: { installed: '1.5.3', latest: '1.5.3', checkedAt: now - 180 } }] });
     const into = s.into(); s.versionCard(into); const c = into.kids[0];
-    ok('the card is called Version, with its (i) naming FireSquire', c.find('fs-h').kids[0].textContent === 'Version' && /^The version of FireSquire, /.test(c.find('fs-info').getAttribute('data-tip')));
+    ok('the card is called Version, with no (i) to repeat its title', c.find('fs-h').kids[0].textContent === 'Version' && !c.find('fs-info'));
     ok('the head holds the name and the number', c.find('fs-ver-app').textContent === 'FireSquire' && c.find('fs-ver-head').kids[1].textContent === '1.5.3');
     ok('while Unraid is asked, the card says so and the check waits', face(c).line === 'Checking …' && face(c).busy);
     await tick(); await tick();
@@ -234,13 +234,13 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('ParleyPort\'s helpers first, GlimStone last', rows.map((r) => r.find('fs-ver-part').textContent).join() === 'ParleyPort,GlimStone');
     const num = (r) => r.find('fs-ver');
     ok('the helpers show the version the plugin brings, 1.6.0, opening ParleyPort\'s newest release', num(rows[0]).textContent === '1.6.0' && num(rows[0]).href === 'https://github.com/junkerderprovinz/parleyport/releases/latest');
-    ok('GlimStone shows 5.2.2 and opens its newest release', num(rows[1]).textContent === '5.2.2' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
-    const gls = rows[1].find('fs-ver-lic');
-    ok('GlimStone names its licence before its number, opening the text', gls.textContent === 'AGPL-3.0' && gls.href === 'https://github.com/junkerderprovinz/glimstone/blob/main/LICENSE'
-      && rows[1].find('fs-ver-end').kids.map((n) => n.cls.has('fs-ver-lic') ? 'licence' : 'number').join() === 'licence,number');
-    ok('ParleyPort names none, since the helpers bring no licence of their own', !rows[0].find('fs-ver-lic'));
-    ok('what each is stands in its (i), never under its name', rows[0].find('fs-info').getAttribute('data-tip') === en.comp_helpers && rows[1].find('fs-info').getAttribute('data-tip') === 'Design system.');
-    ok('the card is Components', c.find('fs-h').kids[0].textContent === 'Components');
+    ok('GlimStone shows 5.3.3 and opens its newest release', num(rows[1]).textContent === '5.3.3' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
+    ok('a row ends in its number alone, with no licence', rows.every((r) => r.find('fs-ver-end').kids.length === 1 && r.find('fs-ver-end').kids[0].cls.has('fs-ver')));
+    ok('what each is stands in its (i), never under its name', rows[0].find('fs-info').getAttribute('data-tip') === en.comp_helpers && rows[1].find('fs-info').getAttribute('data-tip') === 'The design system the screens are built from.');
+    const deInto = new N('div'); load(de).componentsCard(deInto);
+    ok('in German, GlimStone\'s own sentence', deInto.kids[0].all().filter((n) => n.cls.has('fs-ver-row'))[1].find('fs-info').getAttribute('data-tip') === 'Das Design-System, aus dem die Oberfläche gebaut ist.');
+    ok('the card is Components, with no (i) to repeat its title', c.find('fs-h').kids[0].textContent === 'Components' && c.find('fs-h').kids.length === 1);
+    ok('no licence is drawn or styled anywhere on the card', !/licen|LICENSE/i.test(grabFn(info, 'componentsCard') + grabFn(info, 'componentRow')) && !/fs-ver-lic/.test(info + read('firesquire-info.css')));
     const bare = load(en, { helpers: null });
     const into2 = bare.into(); bare.componentsCard(into2);
     ok('without the helpers, only GlimStone', into2.kids[0].all().filter((n) => n.cls.has('fs-ver-row')).length === 1);
@@ -256,10 +256,7 @@ console.log('\nEvery version reads as text and opens its newest release');
     const age = rows[0], ygg = rows[1], num = (r) => r.find('fs-ver');
     ok('age shows the version the helper carries, opening age\'s newest release', num(age).textContent === '1.4.0' && num(age).href === 'https://github.com/FiloSottile/age/releases/latest');
     ok('Yggdrasil shows the release its fork builds on, opening Yggdrasil\'s newest release', num(ygg).textContent === '0.5.15' && num(ygg).href === 'https://github.com/yggdrasil-network/yggdrasil-go/releases/latest');
-    const lic = (r) => r.find('fs-ver-lic');
-    ok('each names its licence with a link to the text', lic(age).textContent === 'BSD-3-Clause' && lic(age).href === 'https://github.com/FiloSottile/age/blob/main/LICENSE'
-      && lic(ygg).textContent === 'LGPL-3.0 with a linking exception' && lic(ygg).href === 'https://github.com/junkerderprovinz/parleyport/blob/main/kit/ygg/LICENSE.yggdrasil-go');
-    ok('the licence opens in a new tab', lic(age).target === '_blank' && lic(age).rel === 'noopener noreferrer');
+    ok('neither names its licence, though the helper lists one', !age.find('fs-ver-lic') && !ygg.find('fs-ver-lic') && age.find('fs-ver-end').kids.length === 1);
     ok('what each is stands in its (i), from FireSquire\'s own strings', age.find('fs-info').getAttribute('data-tip') === en.comp_age && ygg.find('fs-info').getAttribute('data-tip') === en.comp_yggdrasil);
     const deRows = rowsOf(load(de, { components: helperComponents }));
     ok('in German too', deRows[0].find('fs-info').getAttribute('data-tip') === de.comp_age && deRows[1].find('fs-info').getAttribute('data-tip') === de.comp_yggdrasil && de.comp_age !== en.comp_age);
@@ -268,11 +265,11 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('a program the plugin has no words for stays out', rowsOf(load(en, { components: other })).map(name).join() === 'ParleyPort,GlimStone');
     const odd = '[{"name":"age","version":"v1.4.0","repoUrl":"javascript:alert(1)","license":"BSD-3-Clause","licenseUrl":"javascript:alert(2)"}]';
     const oddAge = rowsOf(load(en, { components: odd }))[0];
-    ok('an address that is not a web page leaves the number and licence as plain text', oddAge.find('fs-ver').tagName === 'SPAN' && !oddAge.find('fs-ver').href
-      && oddAge.find('fs-ver').textContent === '1.4.0' && oddAge.find('fs-ver-lic').tagName === 'SPAN' && !oddAge.find('fs-ver-lic').href);
+    ok('an address that is not a web page leaves the number as plain text', oddAge.find('fs-ver').tagName === 'SPAN' && !oddAge.find('fs-ver').href
+      && oddAge.find('fs-ver').textContent === '1.4.0');
     const broken = '[{"name":"age","version":"v1.4.0","repoUrl":"https://github.com/FiloSottile/age\\"><b>","license":"BSD-3-Clause","licenseUrl":"https://github.com/FiloSottile/age/blob/main/LICENSE x"}]';
     const brokenAge = rowsOf(load(en, { components: broken }))[0];
-    ok('a web address with characters no URL holds stays plain text too', brokenAge.find('fs-ver').tagName === 'SPAN' && brokenAge.find('fs-ver-lic').tagName === 'SPAN');
+    ok('a web address with characters no URL holds stays plain text too', brokenAge.find('fs-ver').tagName === 'SPAN');
     ok('without the helper\'s list, neither row', rowsOf(load(en)).map(name).join() === 'ParleyPort,GlimStone');
     ok('the page asks the fortress helper for the list, only when it is there', /if \(\$fsFortress\) \{\s*exec\(escapeshellarg\("\$fsWeb\/fortress"\) \. ' components -json/.test(page) && /data-fs-components="/.test(page));
   }

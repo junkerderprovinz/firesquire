@@ -40,6 +40,11 @@ console.log('\nThe palette');
 const tt = css.find((r) => r.selector === 'html.tt-popups-on .glim-art');
 ok('under TowerTorch the picture takes its accent, stone, ground and text', !!tt && ['--tt-accent', '--tt-surface-3', '--tt-surface-base', '--tt-text-dim', '--tt-text', '--tt-ok'].every((v) => tt.body.includes(v)));
 ok('without it the picture follows Unraid\'s theme', css.some((r) => r.selector === '.glim-art' && /var\(--background-color/.test(r.body)) && css.some((r) => /Theme--white/.test(r.selector)));
+for (const sel of ['html:is(.Theme--white, .Theme--azure) .glim-art', 'html.tt-popups-on:is(.Theme--white, .Theme--azure) .glim-art']) {
+  const r = css.find((x) => x.selector === sel && /--art-stone/.test(x.body));
+  const share = (role, pct) => !!r && new RegExp('--art-' + role + ': color-mix\\([^;]*var\\(--(tt-)?text(-color)?, #[0-9a-f]{6}\\) ' + pct).test(r.body);
+  ok(`on a light card a body takes 28% of the text colour and an opening 12%: ${sel}`, share('stone', '28%') && share('deep', '12%'), r && r.body);
+}
 ok('an empty card\'s picture stands 96px wide', css.some((r) => r.selector === '.glim-empty-art > svg' && /width:\s*96px/.test(r.body)));
 
 done();

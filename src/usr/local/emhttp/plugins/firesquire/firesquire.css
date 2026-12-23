@@ -178,14 +178,18 @@ html.tt-popups-on #ss-dash-icon::before { content: none; }
 html.tt-popups-on #ss-dash-icon .fs-dash-g { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 html.tt-popups-on #ss-dash-icon .fs-dash-g svg { width: 14px; height: 14px; }
 
-/* GlimStone's (i): its words open in TowerTorch's bubble. */
+/* GlimStone's (i): its words open in TowerTorch's bubble. Its outline is this
+   box, so it follows the theme's shape, and it fills or rings with the glyphs. */
 .fs-info { display: none; }
 html.tt-popups-on .fs-info {
-  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 15px; height: 15px;
-  margin-inline-start: 8px; vertical-align: -2px; border-radius: var(--fs-r-pill); color: var(--fs-dim); opacity: .8; cursor: help;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 15px; height: 15px;
+  margin-inline-start: 8px; vertical-align: -2px; overflow: hidden; border-radius: calc(var(--fs-r-ctl) / 2); color: var(--fs-dim); opacity: .8; cursor: help;
 }
 html.tt-popups-on .fs-info:is(:hover, :focus-visible) { opacity: 1; }
-html.tt-popups-on .fs-info svg { display: block; width: 15px; height: 15px; }
+html.tt-popups-on .fs-info svg { display: block; flex: none; width: 15px; height: 15px; }
+html.tt-popups-on .fs-info .glim-glyph-line, html.tt-popups-on[data-tt-glyphs="line"] .fs-info .glim-glyph-filled { display: none; }
+html.tt-popups-on[data-tt-glyphs="line"] .fs-info { border: 1.25px solid currentColor; }
+html.tt-popups-on[data-tt-glyphs="line"] .fs-info .glim-glyph-line { display: inline; }
 
 .fs-num { font-variant-numeric: tabular-nums lining-nums; }
 
@@ -275,6 +279,16 @@ html.tt-popups-on:not([data-tt-labels-buttons="glyph"]):not([data-tt-labels-butt
    the hover gives the button 22% of the tint instead. */
 html.tt-popups-on :is(.fs-win button.fs-win-btn, .fs-win a.fs-f-go, #fs-info .fs-btn) {
   --fs-btn-tint: oklab(from var(--fs-hue, var(--tt-accent, #FCC419)) clamp(var(--tt-ink-min, 0), l, var(--tt-ink-max, 1)) calc(a * min(1, var(--tt-ink-max, 1) / l, (1 - var(--tt-ink-min, 0)) / (1 - l))) calc(b * min(1, var(--tt-ink-max, 1) / l, (1 - var(--tt-ink-min, 0)) / (1 - l))));
+}
+/* GlimStone's --accent-glyph: a glyph is a shape and not text, so on a light
+   page only an accent paler than .86 comes down to that step, and with more
+   contrast it takes the ink's. Text keeps the ink. */
+html.tt-popups-on:is(.Theme--white, .Theme--azure) { --fs-glyph-l: .86; }
+@media (prefers-contrast: more) {
+  html.tt-popups-on:is(.Theme--white, .Theme--azure) { --fs-glyph-l: .4; }
+}
+html.tt-popups-on:is(.Theme--white, .Theme--azure) :is(.fs-win button.fs-win-btn, .fs-win a.fs-f-go, #fs-info .fs-btn) {
+  --fs-btn-tint: oklab(from var(--fs-hue, var(--tt-accent, #FCC419)) min(l, var(--fs-glyph-l)) calc(a * min(1, var(--fs-glyph-l) / l)) calc(b * min(1, var(--fs-glyph-l) / l)));
 }
 html.tt-popups-on .fs-win button.fs-win-btn:not(:disabled):is(:hover, :focus-visible) { background: var(--tt-hover, color-mix(in srgb, var(--fs-chip), var(--fs-btn-tint) 22%)); color: var(--fs-text); }
 html.tt-popups-on .fs-win button.fs-win-btn:not(:disabled):is(:hover, :focus-visible) .fs-btn-g { color: var(--fs-btn-tint); }

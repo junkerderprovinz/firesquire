@@ -33,7 +33,12 @@ const js = read('firesquire.js');
 let parses = true;
 try { new (require('vm').Script)(js); } catch (e) { parses = e.message; }
 ok('the script with the English fallback parses', parses === true, parses);
-const fallback = ['err_hint', 'tools_title', 'tools_note', 'retry', 'ver_hint', 'ver_new', 'notes_title', 'notes_loading', 'notes_none', 'notes_missing', 'notes_failed', 'notes_github', 'ver_check', 'ver_checking', 'ver_unchecked', 'ver_current', 'ver_checked', 'ver_available', 'ver_failed', 'ver_plugins', 'ver_unreleased', 'comp_title', 'comp_hint', 'comp_design', 'comp_helpers', 'comp_yggdrasil', 'comp_age', 'tools_g_fortress', 'p_fortress', 'fortress_busy', 'fortress_busy_open', 'fortress_unanswered', 'fortress_ok', 'fortress_alone', 'fortress_skip', 'tools_g_health', 'p_pools', 'zfs_degraded', 'zfs_dev_errors', 'zfs_dev_state', 'zfs_ok', 'btrfs_dev_errors', 'btrfs_ok', 'crc_found', 'crc_rose', 'scrutiny_link', 'scrutiny_tip'].filter((k) => !js.includes('    ' + k + ': '));
+const fallback = ['err_hint', 'tools_title', 'tools_note', 'retry', 'ver_new', 'notes_title', 'notes_loading', 'notes_none', 'notes_missing', 'notes_failed', 'notes_github', 'ver_check', 'ver_checking', 'ver_unchecked', 'ver_current', 'ver_checked', 'ver_available', 'ver_failed', 'ver_plugins', 'ver_unreleased', 'comp_title', 'comp_design', 'comp_helpers', 'comp_yggdrasil', 'comp_age', 'tools_g_fortress', 'p_fortress', 'fortress_busy', 'fortress_busy_open', 'fortress_unanswered', 'fortress_ok', 'fortress_alone', 'fortress_skip', 'tools_g_health', 'p_pools', 'zfs_degraded', 'zfs_dev_errors', 'zfs_dev_state', 'zfs_ok', 'btrfs_dev_errors', 'btrfs_ok', 'crc_found', 'crc_rose', 'scrutiny_link', 'scrutiny_tip'].filter((k) => !js.includes('    ' + k + ': '));
 ok('the English fallback carries the new strings', fallback.length === 0, fallback.join(', '));
+const table = js.slice(js.indexOf('var FS_EN = {'), js.indexOf('\n  };', js.indexOf('var FS_EN = {')));
+const stale = [...table.matchAll(/^ {4}(\w+):/gm)].map((m) => m[1]).filter((k) => !(k in en));
+ok('and none that en.json has dropped', stale.length === 0, stale.join(', '));
+const differ = [...table.matchAll(/^ {4}(\w+): '((?:[^'\\]|\\.)*)',?$/gm)].filter((m) => m[1] in en && typeof en[m[1]] === 'string' && en[m[1]] !== m[2].replace(/\\'/g, "'")).map((m) => m[1]);
+ok('each the same words as en.json', differ.length === 0, differ.join(', '));
 
 done();
