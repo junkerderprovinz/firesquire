@@ -12,7 +12,7 @@
   "tools_li": [
     "A tömb elindult és tiszta: minden eszközhozzárendelés rendben (nincs letiltott/érvénytelen/hiányzó lemez)",
     "Nincs folyamatban paritás/szinkron/újraépítés/törlés vagy mover",
-    "Egyetlen konténer sem csatol host futásidejű könyvtárat, nincs beragadt docker.img/libvirt.img loop, nincs konténer olyan Docker-hálózaton, amely már nem létezik",
+    "Egyetlen konténer sem csatol host futásidejű könyvtárat, nincs beragadt docker.img/libvirt.img loop, nincs konténer olyan Docker-hálózaton, amely már nem létezik, nincs két konténer ugyanazon a host porton, egyetlen konténernek vagy VM-nek sem hiányzik útvonala",
     "Pendrive írható, szabad hely, közelmúltbeli összeomlások, futó VM-ek, szolgáltatások, SMART-állapot",
     "Az erődöd alkalmazásai: munka, amit egy újraindítás megszakítana, például egy futó mentés vagy frissítés",
     "ZFS-poolok és eszközök, btrfs-eszközhibák és növekvő CRC-számlálók, mindegyik a lemez portjával",
@@ -38,8 +38,9 @@
   "p_space": "Szabad hely ellenőrzése…",
   "p_vms": "VM-ek ellenőrzése…",
   "p_services": "Alapszolgáltatások ellenőrzése…",
-  "p_binds": "Konténer bindok ellenőrzése…",
+  "p_binds": "A konténerek és VM-ek által használt útvonalak ellenőrzése…",
   "p_nets": "Docker-hálózatok ellenőrzése…",
+  "p_ports": "Host portok ellenőrzése…",
   "p_fortress": "Az erőd lekérdezése…",
   "p_pools": "ZFS- és btrfs-poolok ellenőrzése…",
   "p_smart": "SMART-állapot ellenőrzése…",
@@ -87,15 +88,28 @@
   "svc_emhttp_ok": "Az emhttpd (WebGUI) fut.",
   "svc_emhttp_down": "Az emhttpd (WebGUI) nem fut.",
   "binds_missing": {
-    "one": "Hiányzik egy konténer bind-forrása (újraindítás után nem indul tisztán):{0}",
-    "other": "Hiányoznak konténer bind-források (újraindítás után nem indulnak tisztán):{0}"
+    "one": "Hiányzik egy útvonal, amelyet egy konténer vagy VM használ (újraindítás után nem indul tisztán):{0}",
+    "other": "Hiányoznak útvonalak, amelyeket konténerek és VM-ek használnak (újraindítás után nem indulnak tisztán):{0}"
   },
-  "binds_ok": "Minden konténer bind-forrás létezik a /mnt alatt.",
+  "binds_pool": {
+    "one": "{2} nincs csatolva, ezért hiányzik ez az útvonal:{0}",
+    "other": "{2} nincs csatolva, ezért hiányoznak ezek az útvonalak:{0}"
+  },
+  "binds_ok": "Minden útvonal létezik a /mnt alatt, amelyet konténerek és VM-ek használnak.",
   "nets_missing": {
     "one": "Egy konténer olyan Docker-hálózatot használ, amely már nem létezik (újraindítás után nem indul el):{0}",
     "other": "Konténerek olyan Docker-hálózatokat használnak, amelyek már nem léteznek (újraindítás után nem indulnak el):{0}"
   },
   "nets_ok": "Minden Docker-hálózat létezik, amelyet a konténerek használnak.",
+  "nets_via": {
+    "one": "Egy konténer egy olyan konténer hálózatát kölcsönzi, amely már nem létezik vagy nem indul el bootoláskor (újraindítás után nem indul el):{0}",
+    "other": "Konténerek olyan konténerek hálózatát kölcsönzik, amelyek már nem léteznek vagy nem indulnak el bootoláskor (újraindítás után nem indulnak el):{0}"
+  },
+  "ports_clash": {
+    "one": "Két konténer ugyanazt a host portot akarja, így az egyik újraindítás után nem indul el:{0}",
+    "other": "Konténerek ugyanazokat a host portokat akarják, így némelyikük újraindítás után nem indul el:{0}"
+  },
+  "ports_ok": "Nincs két konténer, amely ugyanazt a host portot akarná.",
   "fortress_busy": "{0} ({1}) még dolgozik ezen: {2} ({3}). Hagyd befejezni az újraindítás előtt.",
   "fortress_busy_open": "{0} ({1}) még dolgozik ezen: {2}. Hagyd befejezni az újraindítás előtt.",
   "fortress_unanswered": "{0} ({1}) nem válaszolt.",
@@ -351,6 +365,18 @@
     "one": "Ez a bővítmény nem az Unraid {2} verzióhoz készült: {0}. Keress újabb verziót vagy egy helyettesítőt.",
     "other": "Ezek a bővítmények nem az Unraid {2} verzióhoz készültek: {0}. Keress újabb verziót vagy egy helyettesítőt."
   },
+  "cfg_tpl_broken": {
+    "one": "Ez a konténersablon nem érvényes XML, így az Unraid nem tudja belőle újra létrehozni a konténert: {0}.",
+    "other": "Ezek a konténersablonok nem érvényes XML-ek, így az Unraid nem tudja belőlük újra létrehozni a konténereket: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Két sablon ugyanannak a konténernek a nevét viseli, így egy újratelepítés a rosszat választhatja: {0}. Töröld azt, amelyiket már nem használod.",
+    "other": "Sablonok ugyanazoknak a konténereknek a nevét viselik, így egy újratelepítés a rosszat választhatja: {0}. Töröld azokat, amelyeket már nem használsz."
+  },
+  "cfg_tpl_values": {
+    "one": "Egy sablonban olyan beállítás van, amelyet a Docker elutasít, amikor a konténert újra létrehozza (egy port, amely nem szám, egy útvonal, amely nem abszolút, vagy egy hálózat, amely már nem létezik): {0}.",
+    "other": "Sablonokban olyan beállítások vannak, amelyeket a Docker elutasít, amikor a konténereket újra létrehozza (egy port, amely nem szám, egy útvonal, amely nem abszolút, vagy egy hálózat, amely már nem létezik): {0}."
+  },
   "cfg_ok": "A FireSquire által nézett beállítások közül egyiken sem kell változtatni.",
   "p_impact": "Felmérés, mi fut az egyes poolokról…",
   "imp_title": "Ha kiesik egy tároló",
@@ -369,6 +395,7 @@
   "imp_docker": "A Docker itt tárolja az adatait, így minden konténer leáll vele.",
   "imp_libvirt": "A libvirt.img itt van, így minden VM leáll vele.",
   "imp_none": "Semmi sem áll le abból, ami most fut.",
+  "imp_safe": "Kibírja egy lemez kiesését ({0})",
   "imp_parity": {
     "one": "Ha a tömblemez kiesik, a paritás pótolja, és semmi sem áll le.",
     "other": "Ha a {0} tömblemez egyike kiesik, a paritás pótolja, és semmi sem áll le."

@@ -362,6 +362,7 @@ html.tt-popups-on #fs-info .fs-area .fs-findings { padding-inline-start: 32px; }
    and the names as chips under it. */
 #fs-info .fs-imp-count { flex: 0 1 auto; color: var(--fs-dim); }
 #fs-info .fs-imp-count.fs-imp-hit { color: inherit; font-weight: 600; }
+#fs-info .fs-imp-safe { flex: 0 1 auto; color: var(--fs-ok); }
 #fs-info .fs-imp-body { padding: 0 0 12px; }
 #fs-info .fs-imp-why { margin: 0 0 8px; color: var(--fs-dim); }
 #fs-info .fs-imp-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }

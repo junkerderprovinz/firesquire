@@ -12,7 +12,7 @@
   "tools_li": [
     "Array démarré et propre : toutes les affectations de périphériques OK (aucun disque désactivé/invalide/manquant)",
     "Aucune parité/synchronisation/reconstruction/effacement ni mover en cours",
-    "Aucun conteneur ne monte un répertoire d'exécution de l'hôte, aucune boucle docker.img/libvirt.img bloquée, aucun conteneur sur un réseau Docker disparu",
+    "Aucun conteneur ne monte un répertoire d’exécution de l’hôte, aucune boucle docker.img/libvirt.img bloquée, aucun conteneur sur un réseau Docker disparu, jamais deux conteneurs sur le même port de l’hôte, aucun chemin manquant pour un conteneur ou une VM",
     "Flash accessible en écriture, espace libre, plantages récents, VM en cours d'exécution, services, état SMART",
     "Apps de ta forteresse : tâches qu’un redémarrage interromprait, comme une sauvegarde ou une mise à jour en cours",
     "Pools et périphériques ZFS, erreurs de périphérique btrfs et compteurs CRC en hausse, chacun avec le port du disque",
@@ -38,8 +38,9 @@
   "p_space": "Vérification de l'espace libre…",
   "p_vms": "Vérification des VM…",
   "p_services": "Vérification des services essentiels…",
-  "p_binds": "Vérification des liaisons des conteneurs…",
+  "p_binds": "Vérification des chemins utilisés par les conteneurs et les VM…",
   "p_nets": "Vérification des réseaux Docker…",
+  "p_ports": "Vérification des ports de l’hôte…",
   "p_fortress": "Interrogation de la forteresse…",
   "p_pools": "Vérification des pools ZFS et btrfs…",
   "p_smart": "Vérification de l'état SMART…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) en cours d'exécution.",
   "svc_emhttp_down": "emhttpd (WebGUI) n'est pas en cours d'exécution.",
   "binds_missing": {
-    "one": "Source de liaison de conteneur manquante (ne démarrera pas correctement après le redémarrage) :{0}",
-    "other": "Sources de liaison de conteneur manquantes (ne démarreront pas correctement après le redémarrage) :{0}"
+    "one": "Un chemin utilisé par un conteneur ou une VM est manquant (ne démarrera pas correctement après le redémarrage) :{0}",
+    "other": "Des chemins utilisés par des conteneurs et des VM sont manquants (ne démarreront pas correctement après le redémarrage) :{0}"
   },
-  "binds_ok": "Toutes les sources de liaison de conteneur sous /mnt existent.",
+  "binds_pool": {
+    "one": "{2} n’est pas monté, donc ce chemin est manquant :{0}",
+    "other": "{2} n’est pas monté, donc ces chemins sont manquants :{0}"
+  },
+  "binds_ok": "Chaque chemin sous /mnt utilisé par les conteneurs et les VM existe.",
   "nets_missing": {
     "one": "Un conteneur utilise un réseau Docker qui n’existe plus (ne démarrera pas après le redémarrage) :{0}",
     "other": "Des conteneurs utilisent des réseaux Docker qui n’existent plus (ne démarreront pas après le redémarrage) :{0}"
   },
   "nets_ok": "Chaque réseau Docker utilisé par les conteneurs existe.",
+  "nets_via": {
+    "one": "Un conteneur emprunte le réseau d’un conteneur disparu ou qui n’est pas lancé au démarrage (ne démarrera pas après le redémarrage) :{0}",
+    "other": "Des conteneurs empruntent le réseau de conteneurs disparus ou qui ne sont pas lancés au démarrage (ne démarreront pas après le redémarrage) :{0}"
+  },
+  "ports_clash": {
+    "one": "Deux conteneurs veulent le même port de l’hôte, donc l’un d’eux ne démarrera pas après le redémarrage :{0}",
+    "other": "Des conteneurs veulent les mêmes ports de l’hôte, donc certains d’entre eux ne démarreront pas après le redémarrage :{0}"
+  },
+  "ports_ok": "Aucun port de l’hôte n’est demandé par deux conteneurs.",
   "fortress_busy": "{0} sur {1} est encore occupé par {2} ({3}). Laisse-le terminer avant de redémarrer.",
   "fortress_busy_open": "{0} sur {1} est encore occupé par {2}. Laisse-le terminer avant de redémarrer.",
   "fortress_unanswered": "{0} sur {1} n’a pas répondu.",
@@ -393,6 +407,18 @@
     "one": "Ce plugin n’est pas fait pour Unraid {2} : {0}. Cherche une version plus récente ou un remplaçant.",
     "other": "Ces plugins ne sont pas faits pour Unraid {2} : {0}. Cherche une version plus récente ou un remplaçant."
   },
+  "cfg_tpl_broken": {
+    "one": "Ce modèle de conteneur n’est pas un XML valide, donc Unraid ne peut pas recréer le conteneur à partir de lui : {0}.",
+    "other": "Ces modèles de conteneur ne sont pas des XML valides, donc Unraid ne peut pas recréer les conteneurs à partir d’eux : {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Deux modèles portent le nom du même conteneur, donc une réinstallation risque de prendre le mauvais : {0}. Supprime celui que tu n’utilises plus.",
+    "other": "Des modèles portent le nom des mêmes conteneurs, donc une réinstallation risque de prendre le mauvais : {0}. Supprime ceux que tu n’utilises plus."
+  },
+  "cfg_tpl_values": {
+    "one": "Un modèle contient un réglage que Docker refuse quand le conteneur est recréé (un port qui n’est pas un nombre, un chemin qui n’est pas absolu ou un réseau disparu) : {0}.",
+    "other": "Des modèles contiennent des réglages que Docker refuse quand les conteneurs sont recréés (un port qui n’est pas un nombre, un chemin qui n’est pas absolu ou un réseau disparu) : {0}."
+  },
   "cfg_ok": "Rien à changer dans les réglages que FireSquire examine.",
   "p_impact": "Recensement de ce qui tourne sur chaque pool…",
   "imp_title": "Si un stockage disparaît",
@@ -411,6 +437,7 @@
   "imp_docker": "Docker garde son stockage ici, donc tous les conteneurs s’arrêtent avec lui.",
   "imp_libvirt": "libvirt.img se trouve ici, donc toutes les VM s’arrêtent avec lui.",
   "imp_none": "Rien de ce qui tourne maintenant ne s’arrête.",
+  "imp_safe": "Survit à la panne d’un disque ({0})",
   "imp_parity": {
     "one": "Si le disque de l’array tombe en panne, la parité le remplace et rien ne s’arrête.",
     "other": "Si l’un des {0} disques de l’array tombe en panne, la parité le remplace et rien ne s’arrête."

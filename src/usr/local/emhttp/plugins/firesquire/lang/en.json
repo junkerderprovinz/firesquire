@@ -12,7 +12,7 @@
   "tools_li": [
     "Array started & clean: every device assignment OK (no disabled/invalid/missing disk)",
     "No parity/sync/rebuild/clear or mover in progress",
-    "No container mounting a host runtime dir, no stuck docker.img/libvirt.img loop, no container on a Docker network that is gone",
+    "No container mounting a host runtime dir, no stuck docker.img/libvirt.img loop, no container on a Docker network that is gone, no two containers on one host port, no missing path for a container or VM",
     "Flash writable, free space, recent crashes, running VMs, services, SMART health",
     "Apps in your fortress: work a reboot would cut short, such as a running backup or update",
     "ZFS pools and devices, btrfs device errors and rising CRC counts, each with the disk's port",
@@ -38,8 +38,9 @@
   "p_space": "Checking free space…",
   "p_vms": "Checking VMs…",
   "p_services": "Checking core services…",
-  "p_binds": "Checking container binds…",
+  "p_binds": "Checking the paths containers and VMs use…",
   "p_nets": "Checking Docker networks…",
+  "p_ports": "Checking host ports…",
   "p_fortress": "Asking the fortress…",
   "p_pools": "Checking ZFS and btrfs pools…",
   "p_smart": "Checking SMART health…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) running.",
   "svc_emhttp_down": "emhttpd (WebGUI) is not running.",
   "binds_missing": {
-    "one": "A container bind source is missing (won’t start cleanly after reboot):{0}",
-    "other": "Container bind sources missing (won’t start cleanly after reboot):{0}"
+    "one": "A path a container or VM uses is missing (won’t start cleanly after reboot):{0}",
+    "other": "Paths containers and VMs use are missing (won’t start cleanly after reboot):{0}"
   },
-  "binds_ok": "All container bind sources under /mnt exist.",
+  "binds_pool": {
+    "one": "{2} is not mounted, so this path is missing:{0}",
+    "other": "{2} is not mounted, so these paths are missing:{0}"
+  },
+  "binds_ok": "Every path under /mnt that containers and VMs use exists.",
   "nets_missing": {
     "one": "A container uses a Docker network that is gone (won’t start after reboot):{0}",
     "other": "Containers use Docker networks that are gone (won’t start after reboot):{0}"
   },
   "nets_ok": "Every Docker network the containers use exists.",
+  "nets_via": {
+    "one": "A container borrows the network of a container that is gone or does not start at boot (won’t start after reboot):{0}",
+    "other": "Containers borrow the network of containers that are gone or do not start at boot (won’t start after reboot):{0}"
+  },
+  "ports_clash": {
+    "one": "Two containers want the same host port, so one of them won’t start after reboot:{0}",
+    "other": "Containers want the same host ports, so some of them won’t start after reboot:{0}"
+  },
+  "ports_ok": "No two containers want the same host port.",
   "fortress_busy": "{0} on {1} is still busy with {2} ({3}). Let it finish before rebooting.",
   "fortress_busy_open": "{0} on {1} is still busy with {2}. Let it finish before rebooting.",
   "fortress_unanswered": "{0} on {1} did not answer.",
@@ -393,6 +407,18 @@
     "one": "This plugin is not made for Unraid {2}: {0}. Look for a newer version or a replacement.",
     "other": "These plugins are not made for Unraid {2}: {0}. Look for a newer version or a replacement."
   },
+  "cfg_tpl_broken": {
+    "one": "This container template is no valid XML, so Unraid cannot set the container up again from it: {0}.",
+    "other": "These container templates are no valid XML, so Unraid cannot set the containers up again from them: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Two templates are named for the same container, so a reinstall may pick the wrong one: {0}. Delete the one you no longer use.",
+    "other": "Templates are named for the same containers, so a reinstall may pick the wrong one: {0}. Delete the ones you no longer use."
+  },
+  "cfg_tpl_values": {
+    "one": "A template holds a setting Docker refuses when the container is set up again (a port that is no number, a path that is not absolute or a network that is gone): {0}.",
+    "other": "Templates hold settings Docker refuses when the containers are set up again (a port that is no number, a path that is not absolute or a network that is gone): {0}."
+  },
   "cfg_ok": "Nothing in the settings FireSquire looks at needs a change.",
   "p_impact": "Mapping what runs from each pool…",
   "imp_title": "If storage goes away",
@@ -411,6 +437,7 @@
   "imp_docker": "Docker keeps its storage here, so every container stops with it.",
   "imp_libvirt": "libvirt.img lives here, so every VM stops with it.",
   "imp_none": "Nothing that runs now stops.",
+  "imp_safe": "Rides out a failed drive ({0})",
   "imp_parity": {
     "one": "If the array disk fails, parity stands in for it and nothing stops.",
     "other": "If one of the {0} array disks fails, parity stands in for it and nothing stops."

@@ -12,7 +12,7 @@
   "tools_li": [
     "Pole spuštěno a čisté: všechna přiřazení zařízení v pořádku (žádný zakázaný/neplatný/chybějící disk)",
     "Neprobíhá žádná parita/synchronizace/obnova/mazání ani mover",
-    "Žádný kontejner nepřipojuje běhový adresář hostitele, žádná zaseknutá smyčka docker.img/libvirt.img, žádný kontejner v síti Dockeru, která už neexistuje",
+    "Žádný kontejner nepřipojuje běhový adresář hostitele, žádná zaseknutá smyčka docker.img/libvirt.img, žádný kontejner v síti Dockeru, která už neexistuje, žádné dva kontejnery na stejném portu hostitele, žádná chybějící cesta pro kontejner nebo VM",
     "Flash zapisovatelný, volné místo, nedávné pády, běžící VM, služby, stav SMART",
     "Aplikace tvé pevnosti: práce, kterou by restart přerušil, třeba běžící záloha nebo aktualizace",
     "Pooly a zařízení ZFS, chyby zařízení btrfs a rostoucí počty CRC, vždy s portem disku",
@@ -38,8 +38,9 @@
   "p_space": "Kontrola volného místa…",
   "p_vms": "Kontrola VM…",
   "p_services": "Kontrola základních služeb…",
-  "p_binds": "Kontrola vazeb kontejnerů…",
+  "p_binds": "Kontrola cest, které používají kontejnery a VM…",
   "p_nets": "Kontrola sítí Dockeru…",
+  "p_ports": "Kontrola portů hostitele…",
   "p_fortress": "Ptám se pevnosti…",
   "p_pools": "Kontroluji pooly ZFS a btrfs…",
   "p_smart": "Kontrola stavu SMART…",
@@ -101,17 +102,33 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) běží.",
   "svc_emhttp_down": "emhttpd (WebGUI) neběží.",
   "binds_missing": {
-    "one": "Chybí zdroj vazby kontejneru (po restartu nenaběhne čistě):{0}",
-    "few": "Chybí zdroje vazeb kontejnerů (po restartu nenaběhnou čistě):{0}",
-    "other": "Chybí zdroje vazeb kontejnerů (po restartu nenaběhnou čistě):{0}"
+    "one": "Chybí cesta, kterou používá kontejner nebo VM (po restartu nenaběhne čistě):{0}",
+    "few": "Chybí cesty, které používají kontejnery a VM (po restartu nenaběhnou čistě):{0}",
+    "other": "Chybí cesty, které používají kontejnery a VM (po restartu nenaběhnou čistě):{0}"
   },
-  "binds_ok": "Všechny zdroje vazeb kontejnerů pod /mnt existují.",
+  "binds_pool": {
+    "one": "{2} není připojen, takže chybí tato cesta:{0}",
+    "few": "{2} není připojen, takže chybí tyto cesty:{0}",
+    "other": "{2} není připojen, takže chybí tyto cesty:{0}"
+  },
+  "binds_ok": "Všechny cesty pod /mnt, které používají kontejnery a VM, existují.",
   "nets_missing": {
     "one": "Kontejner používá síť Dockeru, která už neexistuje (po restartu nenaběhne):{0}",
     "few": "Kontejnery používají sítě Dockeru, které už neexistují (po restartu nenaběhnou):{0}",
     "other": "Kontejnery používají sítě Dockeru, které už neexistují (po restartu nenaběhnou):{0}"
   },
   "nets_ok": "Všechny sítě Dockeru, které kontejnery používají, existují.",
+  "nets_via": {
+    "one": "Kontejner si půjčuje síť kontejneru, který už neexistuje nebo se nespouští při startu (po restartu nenaběhne):{0}",
+    "few": "Kontejnery si půjčují síť kontejnerů, které už neexistují nebo se nespouštějí při startu (po restartu nenaběhnou):{0}",
+    "other": "Kontejnery si půjčují síť kontejnerů, které už neexistují nebo se nespouštějí při startu (po restartu nenaběhnou):{0}"
+  },
+  "ports_clash": {
+    "one": "Dva kontejnery chtějí stejný port hostitele, takže jeden z nich po restartu nenaběhne:{0}",
+    "few": "Kontejnery chtějí stejné porty hostitele, takže některé z nich po restartu nenaběhnou:{0}",
+    "other": "Kontejnery chtějí stejné porty hostitele, takže některé z nich po restartu nenaběhnou:{0}"
+  },
+  "ports_ok": "Žádné dva kontejnery nechtějí stejný port hostitele.",
   "fortress_busy": "{0} na {1} ještě pracuje: {2} ({3}). Nech to před restartem dokončit.",
   "fortress_busy_open": "{0} na {1} ještě pracuje: {2}. Nech to před restartem dokončit.",
   "fortress_unanswered": "{0} na {1} neodpověděl.",
@@ -420,6 +437,21 @@
     "few": "Tyto pluginy nejsou určené pro Unraid {2}: {0}. Poohlédni se po novější verzi nebo náhradě.",
     "other": "Tyto pluginy nejsou určené pro Unraid {2}: {0}. Poohlédni se po novější verzi nebo náhradě."
   },
+  "cfg_tpl_broken": {
+    "one": "Tato šablona kontejneru není platné XML, takže z ní Unraid nemůže kontejner znovu vytvořit: {0}.",
+    "few": "Tyto šablony kontejnerů nejsou platné XML, takže z nich Unraid nemůže kontejnery znovu vytvořit: {0}.",
+    "other": "Tyto šablony kontejnerů nejsou platné XML, takže z nich Unraid nemůže kontejnery znovu vytvořit: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Dvě šablony nesou název stejného kontejneru, takže reinstalace může vybrat tu špatnou: {0}. Smaž tu, kterou už nepoužíváš.",
+    "few": "Šablony nesou názvy stejných kontejnerů, takže reinstalace může vybrat tu špatnou: {0}. Smaž ty, které už nepoužíváš.",
+    "other": "Šablony nesou názvy stejných kontejnerů, takže reinstalace může vybrat tu špatnou: {0}. Smaž ty, které už nepoužíváš."
+  },
+  "cfg_tpl_values": {
+    "one": "Šablona obsahuje nastavení, které Docker při novém vytvoření kontejneru odmítne (port, který není číslo, cesta, která není absolutní, nebo síť, která už neexistuje): {0}.",
+    "few": "Šablony obsahují nastavení, která Docker při novém vytvoření kontejnerů odmítne (port, který není číslo, cesta, která není absolutní, nebo síť, která už neexistuje): {0}.",
+    "other": "Šablony obsahují nastavení, která Docker při novém vytvoření kontejnerů odmítne (port, který není číslo, cesta, která není absolutní, nebo síť, která už neexistuje): {0}."
+  },
   "cfg_ok": "V nastaveních, na která FireSquire hledí, není potřeba nic měnit.",
   "p_impact": "Zjišťuji, co běží z jednotlivých poolů…",
   "imp_title": "Když úložiště vypadne",
@@ -440,6 +472,7 @@
   "imp_docker": "Docker tu má své úložiště, takže se s ním zastaví všechny kontejnery.",
   "imp_libvirt": "Tady leží libvirt.img, takže se s ním zastaví všechny VM.",
   "imp_none": "Nic z toho, co teď běží, se nezastaví.",
+  "imp_safe": "Přežije výpadek disku ({0})",
   "imp_parity": {
     "one": "Když selže disk pole, parita ho zastoupí a nic se nezastaví.",
     "few": "Když selže jeden ze {0} disků pole, parita ho zastoupí a nic se nezastaví.",

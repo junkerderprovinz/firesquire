@@ -12,7 +12,7 @@
   "tools_li": [
     "Array uruchomione i czyste: wszystkie przypisania urządzeń OK (brak wyłączonych/nieprawidłowych/brakujących dysków)",
     "Brak trwających operacji parzystości/synchronizacji/odbudowy/czyszczenia ani działającego movera",
-    "Żaden kontener nie montuje katalogu runtime hosta, brak zawieszonej pętli docker.img/libvirt.img, żaden kontener nie korzysta z sieci Dockera, której już nie ma",
+    "Żaden kontener nie montuje katalogu runtime hosta, brak zawieszonej pętli docker.img/libvirt.img, żaden kontener nie korzysta z sieci Dockera, której już nie ma, żadne dwa kontenery nie zajmują tego samego portu hosta, nie brakuje żadnej ścieżki kontenera ani maszyny wirtualnej",
     "Zapisywalny flash, wolne miejsce, niedawne awarie, działające maszyny wirtualne, usługi, stan SMART",
     "Aplikacje twojej twierdzy: praca, którą przerwałby restart, na przykład trwająca kopia albo aktualizacja",
     "Pule i urządzenia ZFS, błędy urządzeń btrfs i rosnące liczniki CRC, każde z portem dysku",
@@ -38,8 +38,9 @@
   "p_space": "Sprawdzanie wolnego miejsca…",
   "p_vms": "Sprawdzanie maszyn wirtualnych…",
   "p_services": "Sprawdzanie kluczowych usług…",
-  "p_binds": "Sprawdzanie powiązań kontenerów…",
+  "p_binds": "Sprawdzanie ścieżek używanych przez kontenery i maszyny wirtualne…",
   "p_nets": "Sprawdzanie sieci Dockera…",
+  "p_ports": "Sprawdzanie portów hosta…",
   "p_fortress": "Pytam twierdzę…",
   "p_pools": "Sprawdzam pule ZFS i btrfs…",
   "p_smart": "Sprawdzanie stanu SMART…",
@@ -106,12 +107,18 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) działa.",
   "svc_emhttp_down": "emhttpd (WebGUI) nie działa.",
   "binds_missing": {
-    "one": "Brak źródła powiązania kontenera (nie uruchomi się poprawnie po restarcie):{0}",
-    "few": "Brak źródeł powiązań kontenerów (nie uruchomią się poprawnie po restarcie):{0}",
-    "many": "Brak źródeł powiązań kontenerów (nie uruchomią się poprawnie po restarcie):{0}",
-    "other": "Brak źródeł powiązań kontenerów (nie uruchomią się poprawnie po restarcie):{0}"
+    "one": "Brak ścieżki używanej przez kontener lub maszynę wirtualną (nie uruchomi się poprawnie po restarcie):{0}",
+    "few": "Brak ścieżek używanych przez kontenery i maszyny wirtualne (nie uruchomią się poprawnie po restarcie):{0}",
+    "many": "Brak ścieżek używanych przez kontenery i maszyny wirtualne (nie uruchomią się poprawnie po restarcie):{0}",
+    "other": "Brak ścieżek używanych przez kontenery i maszyny wirtualne (nie uruchomią się poprawnie po restarcie):{0}"
   },
-  "binds_ok": "Wszystkie źródła powiązań kontenerów w /mnt istnieją.",
+  "binds_pool": {
+    "one": "{2} nie jest zamontowany, więc brakuje tej ścieżki:{0}",
+    "few": "{2} nie jest zamontowany, więc brakuje tych ścieżek:{0}",
+    "many": "{2} nie jest zamontowany, więc brakuje tych ścieżek:{0}",
+    "other": "{2} nie jest zamontowany, więc brakuje tych ścieżek:{0}"
+  },
+  "binds_ok": "Każda ścieżka w /mnt, której używają kontenery i maszyny wirtualne, istnieje.",
   "nets_missing": {
     "one": "Kontener używa sieci Dockera, której już nie ma (nie uruchomi się po restarcie):{0}",
     "few": "Kontenery używają sieci Dockera, których już nie ma (nie uruchomią się po restarcie):{0}",
@@ -119,6 +126,19 @@
     "other": "Kontenery używają sieci Dockera, których już nie ma (nie uruchomią się po restarcie):{0}"
   },
   "nets_ok": "Każda sieć Dockera, której używają kontenery, istnieje.",
+  "nets_via": {
+    "one": "Kontener pożycza sieć od kontenera, którego już nie ma lub który nie startuje przy uruchamianiu systemu (nie uruchomi się po restarcie):{0}",
+    "few": "Kontenery pożyczają sieć od kontenerów, których już nie ma lub które nie startują przy uruchamianiu systemu (nie uruchomią się po restarcie):{0}",
+    "many": "Kontenery pożyczają sieć od kontenerów, których już nie ma lub które nie startują przy uruchamianiu systemu (nie uruchomią się po restarcie):{0}",
+    "other": "Kontenery pożyczają sieć od kontenerów, których już nie ma lub które nie startują przy uruchamianiu systemu (nie uruchomią się po restarcie):{0}"
+  },
+  "ports_clash": {
+    "one": "Dwa kontenery chcą tego samego portu hosta, więc jeden z nich nie uruchomi się po restarcie:{0}",
+    "few": "Kontenery chcą tych samych portów hosta, więc niektóre z nich nie uruchomią się po restarcie:{0}",
+    "many": "Kontenery chcą tych samych portów hosta, więc niektóre z nich nie uruchomią się po restarcie:{0}",
+    "other": "Kontenery chcą tych samych portów hosta, więc niektóre z nich nie uruchomią się po restarcie:{0}"
+  },
+  "ports_ok": "Żadne dwa kontenery nie chcą tego samego portu hosta.",
   "fortress_busy": "{0} na {1} wciąż pracuje: {2} ({3}). Pozwól mu skończyć przed restartem.",
   "fortress_busy_open": "{0} na {1} wciąż pracuje: {2}. Pozwól mu skończyć przed restartem.",
   "fortress_unanswered": "{0} na {1} nie odpowiedział.",
@@ -447,6 +467,24 @@
     "many": "Te pluginy nie są przeznaczone dla Unraid {2}: {0}. Poszukaj nowszej wersji albo zamiennika.",
     "other": "Te pluginy nie są przeznaczone dla Unraid {2}: {0}. Poszukaj nowszej wersji albo zamiennika."
   },
+  "cfg_tpl_broken": {
+    "one": "Ten szablon kontenera nie jest poprawnym XML, więc Unraid nie może z niego ponownie utworzyć kontenera: {0}.",
+    "few": "Te szablony kontenerów nie są poprawnym XML, więc Unraid nie może z nich ponownie utworzyć kontenerów: {0}.",
+    "many": "Te szablony kontenerów nie są poprawnym XML, więc Unraid nie może z nich ponownie utworzyć kontenerów: {0}.",
+    "other": "Te szablony kontenerów nie są poprawnym XML, więc Unraid nie może z nich ponownie utworzyć kontenerów: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Dwa szablony noszą nazwę tego samego kontenera, więc ponowna instalacja może wybrać niewłaściwy: {0}. Usuń ten, którego już nie używasz.",
+    "few": "Szablony noszą nazwy tych samych kontenerów, więc ponowna instalacja może wybrać niewłaściwy: {0}. Usuń te, których już nie używasz.",
+    "many": "Szablony noszą nazwy tych samych kontenerów, więc ponowna instalacja może wybrać niewłaściwy: {0}. Usuń te, których już nie używasz.",
+    "other": "Szablony noszą nazwy tych samych kontenerów, więc ponowna instalacja może wybrać niewłaściwy: {0}. Usuń te, których już nie używasz."
+  },
+  "cfg_tpl_values": {
+    "one": "Szablon zawiera ustawienie, które Docker odrzuca przy ponownym tworzeniu kontenera (port, który nie jest liczbą, ścieżka, która nie jest bezwzględna, lub sieć, której już nie ma): {0}.",
+    "few": "Szablony zawierają ustawienia, które Docker odrzuca przy ponownym tworzeniu kontenerów (port, który nie jest liczbą, ścieżka, która nie jest bezwzględna, lub sieć, której już nie ma): {0}.",
+    "many": "Szablony zawierają ustawienia, które Docker odrzuca przy ponownym tworzeniu kontenerów (port, który nie jest liczbą, ścieżka, która nie jest bezwzględna, lub sieć, której już nie ma): {0}.",
+    "other": "Szablony zawierają ustawienia, które Docker odrzuca przy ponownym tworzeniu kontenerów (port, który nie jest liczbą, ścieżka, która nie jest bezwzględna, lub sieć, której już nie ma): {0}."
+  },
   "cfg_ok": "Nic w ustawieniach, które sprawdza FireSquire, nie wymaga zmiany.",
   "p_impact": "Ustalanie, co działa z każdej puli…",
   "imp_title": "Gdy zniknie pamięć masowa",
@@ -469,6 +507,7 @@
   "imp_docker": "Docker trzyma tu swoje dane, więc wszystkie kontenery zatrzymają się razem z nim.",
   "imp_libvirt": "Tu leży libvirt.img, więc wszystkie maszyny wirtualne zatrzymają się razem z nim.",
   "imp_none": "Nic z tego, co teraz działa, się nie zatrzyma.",
+  "imp_safe": "Przetrwa awarię dysku ({0})",
   "imp_parity": {
     "one": "Gdy dysk macierzy zawiedzie, parzystość go zastąpi i nic się nie zatrzyma.",
     "few": "Gdy zawiedzie jeden z {0} dysków macierzy, parzystość go zastąpi i nic się nie zatrzyma.",

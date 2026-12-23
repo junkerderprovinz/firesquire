@@ -14,7 +14,7 @@ const FS_AREA_OF = array(
   'smart' => 'disks', 'smart_attr' => 'disks', 'smart_trend' => 'disks', 'crc' => 'disks', 'iodisk' => 'disks', 'scrutiny' => 'disks',
   'array_state' => 'array', 'array_parity' => 'array', 'array_op' => 'array', 'zfs' => 'array', 'btrfs' => 'array',
   'space_cache' => 'array', 'unclean' => 'array', 'last_shutdown' => 'array',
-  'risky_mount' => 'docker', 'stuck_loop' => 'docker', 'binds' => 'docker', 'nets' => 'docker', 'space_docker' => 'docker', 'timeouts' => 'docker',
+  'risky_mount' => 'docker', 'stuck_loop' => 'docker', 'binds' => 'docker', 'nets' => 'docker', 'nets_via' => 'docker', 'ports' => 'docker', 'binds_pool' => 'docker', 'space_docker' => 'docker', 'timeouts' => 'docker',
   'vm_state' => 'vms',
   'flash' => 'flash', 'flash_probe' => 'flash', 'flash_backup' => 'flash', 'flash_errors' => 'flash', 'flash_space' => 'flash',
   'net' => 'network', 'cert' => 'network',

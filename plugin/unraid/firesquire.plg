@@ -34,8 +34,11 @@
   <CHANGES>
 ## 1.6.8
 ✨ **Added**
-- **A container on a Docker network that is gone is a finding.** Docker refuses to start such a container, so it would stay down after the reboot. FireSquire names it with its network under Docker, next to the missing bind sources.
-- **The Health tab shows what stops when storage goes away.** A new card lists, for each pool and for each array disk without parity, the running containers and VMs that would stop with it. A pool that holds Docker's storage or libvirt.img takes all of them along, and the card says so. Thanks to [@Revan335](https://github.com/Revan335) for pointing at [ImpactGuard](https://github.com/alexphillips-dev/ImpactGuard) in [tollroll#119](https://github.com/junkerderprovinz/tollroll/issues/119), where both ideas come from.
+- **A container on a Docker network that is gone is a finding.** Docker refuses to start such a container, so it would stay down after the reboot. The same goes for a container that borrows the network of another one that is missing or does not start at boot.
+- **Two containers on the same host port are a finding.** Only containers that run or start at boot count, and only on bridge networks, since a container with its own address on br0 has its ports to itself. The second one to start would fail after the reboot.
+- **Stopped containers, VM disks and ISOs are checked for missing paths too.** When the pool or the array a path lives on isn't mounted, FireSquire says so instead of calling the folder lost.
+- **Settings worth a look checks the container templates on the flash.** It names a template that isn't valid XML, two templates for the same container, and settings Docker would refuse when the container is set up again: a port that isn't a number, a path that isn't absolute or a network that is gone.
+- **The Health tab shows what stops when storage goes away.** A new card lists, for each pool and for each array disk without parity, the running containers and VMs that would stop with it. A pool that holds Docker's storage or libvirt.img takes all of them along, and the card says so. A mirrored pool shows that it rides out a failed drive. Thanks to [@Revan335](https://github.com/Revan335) for pointing at [ImpactGuard](https://github.com/alexphillips-dev/ImpactGuard) in [tollroll#119](https://github.com/junkerderprovinz/tollroll/issues/119), where these ideas come from.
 
 🌐 **Translations**
 - **The new texts are in all 26 languages.**

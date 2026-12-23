@@ -12,7 +12,7 @@
   "tools_li": [
     "阵列已启动且干净：所有设备分配正常（无禁用/无效/缺失的磁盘）",
     "没有正在进行的校验/同步/重建/清零或 mover",
-    "没有容器挂载主机运行时目录，没有卡住的 docker.img/libvirt.img loop，没有容器使用已不存在的 Docker 网络",
+    "没有容器挂载主机运行时目录，没有卡住的 docker.img/libvirt.img loop，没有容器使用已不存在的 Docker 网络，没有两个容器占用同一个主机端口，没有容器或虚拟机缺少路径",
     "闪存盘可写、可用空间、近期崩溃、运行中的虚拟机、服务、SMART 健康状况",
     "堡垒中的应用：会被重启打断的工作，例如正在进行的备份或更新",
     "ZFS 存储池和设备、btrfs 设备错误以及上升的 CRC 计数，均附带硬盘端口",
@@ -38,8 +38,9 @@
   "p_space": "正在检查可用空间…",
   "p_vms": "正在检查虚拟机…",
   "p_services": "正在检查核心服务…",
-  "p_binds": "正在检查容器绑定挂载…",
+  "p_binds": "正在检查容器和虚拟机使用的路径…",
   "p_nets": "正在检查 Docker 网络…",
+  "p_ports": "正在检查主机端口…",
   "p_fortress": "正在询问堡垒…",
   "p_pools": "正在检查 ZFS 和 btrfs 存储池…",
   "p_smart": "正在检查 SMART 健康状况…",
@@ -80,10 +81,20 @@
   "svc_libvirt_down": "libvirt 已启用，但 libvirtd 未在运行。",
   "svc_emhttp_ok": "emhttpd (WebGUI) 正在运行。",
   "svc_emhttp_down": "emhttpd (WebGUI) 未在运行。",
-  "binds_missing": "容器绑定挂载源缺失（重启后将无法正常启动）：{0}",
-  "binds_ok": "/mnt 下所有容器绑定挂载源均存在。",
+  "binds_missing": "容器或虚拟机使用的路径缺失（重启后将无法正常启动）：{0}",
+  "binds_pool": {
+    "other": "{2} 未挂载，因此以下路径缺失：{0}"
+  },
+  "binds_ok": "/mnt 下容器和虚拟机使用的路径均存在。",
   "nets_missing": "有容器使用已不存在的 Docker 网络（重启后将无法启动）：{0}",
   "nets_ok": "容器使用的 Docker 网络都存在。",
+  "nets_via": {
+    "other": "有容器借用了另一个容器的网络，而那个容器已不存在或不随开机启动（重启后将无法启动）：{0}"
+  },
+  "ports_clash": {
+    "other": "有容器要用同一个主机端口，重启后其中一些将无法启动：{0}"
+  },
+  "ports_ok": "没有两个容器要用同一个主机端口。",
   "fortress_busy": "{1} 上的 {0} 仍在处理 {2}（{3}）。请等它完成后再重启。",
   "fortress_busy_open": "{1} 上的 {0} 仍在处理 {2}。请等它完成后再重启。",
   "fortress_unanswered": "{1} 上的 {0} 没有响应。",
@@ -328,6 +339,15 @@
   "cfg_plugin_unfit": {
     "other": "这些插件不适用于 Unraid {2}：{0}。请寻找更新的版本或替代品。"
   },
+  "cfg_tpl_broken": {
+    "other": "这些容器模板不是有效的 XML，Unraid 无法用它们重新创建容器：{0}。"
+  },
+  "cfg_tpl_dupe": {
+    "other": "有多个模板以同一个容器命名，重新安装时可能选错：{0}。请删除不再使用的那个。"
+  },
+  "cfg_tpl_values": {
+    "other": "有模板包含 Docker 在重新创建容器时会拒绝的设置（端口不是数字、路径不是绝对路径或网络已不存在）：{0}。"
+  },
   "cfg_ok": "FireSquire 检查的设置中没有需要更改的地方。",
   "p_impact": "正在梳理每个存储池上运行的内容…",
   "imp_title": "存储消失时",
@@ -340,6 +360,7 @@
   "imp_docker": "Docker 的存储在这里，所有容器都会随之停止。",
   "imp_libvirt": "libvirt.img 在这里，所有虚拟机都会随之停止。",
   "imp_none": "当前运行的内容都不会停止。",
+  "imp_safe": "可承受一块硬盘故障（{0}）",
   "imp_parity": "{0} 块阵列磁盘中任意一块故障时，校验会顶替它，什么都不会停止。",
   "imp_empty": "尚未梳理。下一次检查会补上。",
   "net_ok": "{0} 的连接速度为 {1} Mb/s。",

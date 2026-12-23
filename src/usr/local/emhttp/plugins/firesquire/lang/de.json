@@ -12,7 +12,7 @@
   "tools_li": [
     "Array gestartet & sauber: jede Gerätezuweisung OK (keine deaktivierte/ungültige/fehlende Disk)",
     "Keine Parity/Sync/Rebuild/Clear- oder Mover-Operation aktiv",
-    "Kein Container mountet ein Host-Runtime-Verzeichnis, kein hängender docker.img/libvirt.img-Loop, kein Container an einem Docker-Netz, das es nicht mehr gibt",
+    "Kein Container mountet ein Host-Runtime-Verzeichnis, kein hängender docker.img/libvirt.img-Loop, kein Container an einem Docker-Netz, das es nicht mehr gibt, keine zwei Container auf demselben Host-Port, kein fehlender Pfad für einen Container oder eine VM",
     "Flash beschreibbar, freier Platz, jüngste Crashes, laufende VMs, Dienste, SMART-Status",
     "Apps deiner Festung: Arbeit, die ein Neustart abbrechen würde, etwa eine laufende Sicherung oder ein Update",
     "ZFS-Pools und Geräte, btrfs-Gerätefehler und steigende CRC-Zähler, jeweils mit dem Anschluss der Platte",
@@ -38,8 +38,9 @@
   "p_space": "Prüfe freien Speicher…",
   "p_vms": "Prüfe VMs…",
   "p_services": "Prüfe Kerndienste…",
-  "p_binds": "Prüfe Container-Binds…",
+  "p_binds": "Prüfe die Pfade, die Container und VMs nutzen…",
   "p_nets": "Prüfe Docker-Netze…",
+  "p_ports": "Prüfe Host-Ports…",
   "p_fortress": "Frage die Festung…",
   "p_pools": "Prüfe ZFS- und btrfs-Pools…",
   "p_smart": "Prüfe SMART-Status…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) läuft.",
   "svc_emhttp_down": "emhttpd (WebGUI) läuft nicht.",
   "binds_missing": {
-    "one": "Eine Container-Bind-Quelle fehlt (startet nach dem Neustart nicht sauber):{0}",
-    "other": "Container-Bind-Quellen fehlen (starten nach dem Neustart nicht sauber):{0}"
+    "one": "Ein Pfad, den ein Container oder eine VM nutzt, fehlt (startet nach dem Neustart nicht sauber):{0}",
+    "other": "Pfade, die Container und VMs nutzen, fehlen (starten nach dem Neustart nicht sauber):{0}"
   },
-  "binds_ok": "Alle Container-Bind-Quellen unter /mnt vorhanden.",
+  "binds_pool": {
+    "one": "{2} ist nicht gemountet, darum fehlt dieser Pfad:{0}",
+    "other": "{2} ist nicht gemountet, darum fehlen diese Pfade:{0}"
+  },
+  "binds_ok": "Jeder Pfad unter /mnt, den Container und VMs nutzen, ist da.",
   "nets_missing": {
     "one": "Ein Container hängt an einem Docker-Netz, das es nicht mehr gibt (startet nach dem Neustart nicht):{0}",
     "other": "Container hängen an Docker-Netzen, die es nicht mehr gibt (starten nach dem Neustart nicht):{0}"
   },
   "nets_ok": "Jedes Docker-Netz, das die Container nutzen, ist da.",
+  "nets_via": {
+    "one": "Ein Container leiht sich das Netz eines Containers, den es nicht mehr gibt oder der beim Booten nicht startet (startet nach dem Neustart nicht):{0}",
+    "other": "Container leihen sich das Netz von Containern, die es nicht mehr gibt oder die beim Booten nicht starten (starten nach dem Neustart nicht):{0}"
+  },
+  "ports_clash": {
+    "one": "Zwei Container wollen denselben Host-Port, also startet einer davon nach dem Neustart nicht:{0}",
+    "other": "Container wollen dieselben Host-Ports, also starten einige davon nach dem Neustart nicht:{0}"
+  },
+  "ports_ok": "Keine zwei Container wollen denselben Host-Port.",
   "fortress_busy": "{0} auf {1} ist noch beschäftigt: {2} ({3}). Lass das vor dem Neustart fertig werden.",
   "fortress_busy_open": "{0} auf {1} ist noch beschäftigt: {2}. Lass das vor dem Neustart fertig werden.",
   "fortress_unanswered": "{0} auf {1} hat nicht geantwortet.",
@@ -390,6 +404,18 @@
     "one": "Dieses Plugin ist nicht für Unraid {2} gemacht: {0}. Such nach einer neueren Version oder einem Ersatz.",
     "other": "Diese Plugins sind nicht für Unraid {2} gemacht: {0}. Such nach einer neueren Version oder einem Ersatz."
   },
+  "cfg_tpl_broken": {
+    "one": "Diese Container-Vorlage ist kein gültiges XML, also kann Unraid den Container daraus nicht neu aufsetzen: {0}.",
+    "other": "Diese Container-Vorlagen sind kein gültiges XML, also kann Unraid die Container daraus nicht neu aufsetzen: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Zwei Vorlagen tragen den Namen desselben Containers, also greift eine Neuinstallation womöglich zur falschen: {0}. Lösch die, die du nicht mehr nutzt.",
+    "other": "Mehrere Vorlagen tragen die Namen derselben Container, also greift eine Neuinstallation womöglich zur falschen: {0}. Lösch die, die du nicht mehr nutzt."
+  },
+  "cfg_tpl_values": {
+    "one": "Eine Vorlage enthält eine Einstellung, die Docker beim neuen Aufsetzen des Containers ablehnt (ein Port, der keine Zahl ist, ein Pfad, der nicht absolut ist, oder ein Netz, das es nicht mehr gibt): {0}.",
+    "other": "Vorlagen enthalten Einstellungen, die Docker beim neuen Aufsetzen der Container ablehnt (ein Port, der keine Zahl ist, ein Pfad, der nicht absolut ist, oder ein Netz, das es nicht mehr gibt): {0}."
+  },
   "cfg_ok": "In den Einstellungen, die FireSquire ansieht, muss nichts geändert werden.",
   "p_impact": "Prüfe, was an jedem Pool hängt…",
   "imp_title": "Wenn Speicher wegfällt",
@@ -408,6 +434,7 @@
   "imp_docker": "Hier liegt der Speicher von Docker, also bleiben alle Container mit stehen.",
   "imp_libvirt": "Hier liegt libvirt.img, also bleiben alle VMs mit stehen.",
   "imp_none": "Nichts, was gerade läuft, bleibt stehen.",
+  "imp_safe": "Übersteht den Ausfall einer Platte ({0})",
   "imp_parity": {
     "one": "Fällt die Array-Platte aus, springt die Parität für sie ein, und nichts bleibt stehen.",
     "other": "Fällt eine der {0} Array-Platten aus, springt die Parität für sie ein, und nichts bleibt stehen."

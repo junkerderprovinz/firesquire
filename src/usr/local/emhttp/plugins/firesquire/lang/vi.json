@@ -12,7 +12,7 @@
   "tools_li": [
     "Array đã khởi động & sạch: mọi gán thiết bị đều OK (không có đĩa bị vô hiệu hóa/không hợp lệ/thiếu)",
     "Không có parity/sync/rebuild/clear hoặc mover đang chạy",
-    "Không có container nào mount thư mục runtime của host, không có loop docker.img/libvirt.img bị kẹt, không có container nào trên mạng Docker không còn tồn tại",
+    "Không có container nào mount thư mục runtime của host, không có loop docker.img/libvirt.img bị kẹt, không có container nào trên mạng Docker không còn tồn tại, không có hai container dùng chung một cổng host, không có đường dẫn nào bị thiếu cho container hay VM",
     "Flash ghi được, dung lượng trống, sự cố gần đây, VM đang chạy, dịch vụ, tình trạng SMART",
     "Ứng dụng trong pháo đài của bạn: công việc mà khởi động lại sẽ cắt ngang, như một bản sao lưu hay bản cập nhật đang chạy",
     "Pool và thiết bị ZFS, lỗi thiết bị btrfs và bộ đếm CRC tăng lên, kèm cổng của ổ đĩa",
@@ -38,8 +38,9 @@
   "p_space": "Đang kiểm tra dung lượng trống…",
   "p_vms": "Đang kiểm tra VM…",
   "p_services": "Đang kiểm tra dịch vụ cốt lõi…",
-  "p_binds": "Đang kiểm tra bind của container…",
+  "p_binds": "Đang kiểm tra các đường dẫn mà container và VM dùng…",
   "p_nets": "Đang kiểm tra mạng Docker…",
+  "p_ports": "Đang kiểm tra cổng host…",
   "p_fortress": "Đang hỏi pháo đài…",
   "p_pools": "Đang kiểm tra pool ZFS và btrfs…",
   "p_smart": "Đang kiểm tra tình trạng SMART…",
@@ -80,10 +81,20 @@
   "svc_libvirt_down": "libvirt đã bật nhưng libvirtd không chạy.",
   "svc_emhttp_ok": "emhttpd (WebGUI) đang chạy.",
   "svc_emhttp_down": "emhttpd (WebGUI) không chạy.",
-  "binds_missing": "Thiếu nguồn bind của container (sẽ không khởi động sạch sau khi khởi động lại):{0}",
-  "binds_ok": "Tất cả nguồn bind của container trong /mnt đều tồn tại.",
+  "binds_missing": "Thiếu đường dẫn mà container hoặc VM dùng (sẽ không khởi động sạch sau khi khởi động lại):{0}",
+  "binds_pool": {
+    "other": "{2} chưa được mount, nên thiếu các đường dẫn này:{0}"
+  },
+  "binds_ok": "Mọi đường dẫn trong /mnt mà container và VM dùng đều tồn tại.",
   "nets_missing": "Có container dùng mạng Docker không còn tồn tại (sẽ không khởi động sau khi khởi động lại):{0}",
   "nets_ok": "Mọi mạng Docker mà các container dùng đều tồn tại.",
+  "nets_via": {
+    "other": "Có container mượn mạng của container không còn tồn tại hoặc không khởi động lúc boot (sẽ không khởi động sau khi khởi động lại):{0}"
+  },
+  "ports_clash": {
+    "other": "Có container muốn dùng cùng một cổng host, nên một số sẽ không khởi động sau khi khởi động lại:{0}"
+  },
+  "ports_ok": "Không có hai container nào muốn dùng cùng một cổng host.",
   "fortress_busy": "{0} trên {1} vẫn đang bận với {2} ({3}). Hãy để nó xong trước khi khởi động lại.",
   "fortress_busy_open": "{0} trên {1} vẫn đang bận với {2}. Hãy để nó xong trước khi khởi động lại.",
   "fortress_unanswered": "{0} trên {1} không trả lời.",
@@ -328,6 +339,15 @@
   "cfg_plugin_unfit": {
     "other": "Các plugin này không dành cho Unraid {2}: {0}. Hãy tìm phiên bản mới hơn hoặc một plugin thay thế."
   },
+  "cfg_tpl_broken": {
+    "other": "Các template container này không phải XML hợp lệ, nên Unraid không thể dựng lại container từ chúng: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "other": "Có nhiều template mang tên cùng một container, nên khi cài lại có thể chọn nhầm: {0}. Hãy xóa template bạn không còn dùng."
+  },
+  "cfg_tpl_values": {
+    "other": "Có template chứa thiết lập mà Docker từ chối khi dựng lại container (cổng không phải là số, đường dẫn không tuyệt đối hoặc mạng không còn tồn tại): {0}."
+  },
   "cfg_ok": "Không có cài đặt nào FireSquire xem xét cần thay đổi.",
   "p_impact": "Đang xem những gì chạy từ mỗi pool…",
   "imp_title": "Nếu bộ lưu trữ biến mất",
@@ -340,6 +360,7 @@
   "imp_docker": "Docker lưu dữ liệu ở đây, nên mọi container sẽ dừng theo.",
   "imp_libvirt": "libvirt.img nằm ở đây, nên mọi VM sẽ dừng theo.",
   "imp_none": "Không có gì đang chạy bị dừng.",
+  "imp_safe": "Chịu được một ổ đĩa hỏng ({0})",
   "imp_parity": "Nếu một trong {0} ổ đĩa array hỏng, parity sẽ thay thế và không có gì dừng.",
   "imp_empty": "Chưa xem xét. Lần kiểm tra tiếp theo sẽ bổ sung.",
   "net_ok": "{0} kết nối ở {1} Mb/s.",

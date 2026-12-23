@@ -12,7 +12,7 @@
   "tools_li": [
     "Array startet og rent: alle enhedstildelinger OK (ingen deaktiveret/ugyldig/manglende disk)",
     "Ingen paritet/sync/genopbygning/rydning eller mover i gang",
-    "Ingen container der mounter en runtime-mappe på værten, ingen hængende docker.img/libvirt.img-loop, ingen container på et Docker-netværk, der ikke findes længere",
+    "Ingen container der mounter en runtime-mappe på værten, ingen hængende docker.img/libvirt.img-loop, ingen container på et Docker-netværk, der ikke findes længere, ingen to containere på samme værtsport, ingen manglende sti til en container eller VM",
     "Flash skrivbar, ledig plads, nylige crashes, kørende VM'er, tjenester, SMART-helbred",
     "Apps i din fæstning: arbejde, en genstart ville afbryde, fx en kørende backup eller opdatering",
     "ZFS-pools og enheder, btrfs-enhedsfejl og stigende CRC-tællere, hver med diskens port",
@@ -38,8 +38,9 @@
   "p_space": "Tjekker ledig plads…",
   "p_vms": "Tjekker VM'er…",
   "p_services": "Tjekker kernetjenester…",
-  "p_binds": "Tjekker container-binds…",
+  "p_binds": "Tjekker stierne, som containere og VM’er bruger…",
   "p_nets": "Tjekker Docker-netværk…",
+  "p_ports": "Tjekker værtsporte…",
   "p_fortress": "Spørger fæstningen…",
   "p_pools": "Tjekker ZFS- og btrfs-pools…",
   "p_smart": "Tjekker SMART-helbred…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) kører.",
   "svc_emhttp_down": "emhttpd (WebGUI) kører ikke.",
   "binds_missing": {
-    "one": "En container-bind-kilde mangler (starter ikke rent efter genstart):{0}",
-    "other": "Container-bind-kilder mangler (starter ikke rent efter genstart):{0}"
+    "one": "En sti, som en container eller VM bruger, mangler (starter ikke rent efter genstart):{0}",
+    "other": "Stier, som containere og VM’er bruger, mangler (starter ikke rent efter genstart):{0}"
   },
-  "binds_ok": "Alle container-bind-kilder under /mnt findes.",
+  "binds_pool": {
+    "one": "{2} er ikke mountet, så denne sti mangler:{0}",
+    "other": "{2} er ikke mountet, så disse stier mangler:{0}"
+  },
+  "binds_ok": "Alle stier under /mnt, som containere og VM’er bruger, findes.",
   "nets_missing": {
     "one": "En container bruger et Docker-netværk, der ikke findes længere (starter ikke efter genstart):{0}",
     "other": "Containere bruger Docker-netværk, der ikke findes længere (starter ikke efter genstart):{0}"
   },
   "nets_ok": "Alle Docker-netværk, som containerne bruger, findes.",
+  "nets_via": {
+    "one": "En container låner netværket fra en container, der ikke findes længere eller ikke starter ved opstart (starter ikke efter genstart):{0}",
+    "other": "Containere låner netværket fra containere, der ikke findes længere eller ikke starter ved opstart (starter ikke efter genstart):{0}"
+  },
+  "ports_clash": {
+    "one": "To containere vil have den samme værtsport, så en af dem starter ikke efter genstart:{0}",
+    "other": "Containere vil have de samme værtsporte, så nogle af dem starter ikke efter genstart:{0}"
+  },
+  "ports_ok": "Ingen to containere vil have den samme værtsport.",
   "fortress_busy": "{0} på {1} er stadig i gang med {2} ({3}). Lad det blive færdigt, før du genstarter.",
   "fortress_busy_open": "{0} på {1} er stadig i gang med {2}. Lad det blive færdigt, før du genstarter.",
   "fortress_unanswered": "{0} på {1} svarede ikke.",
@@ -390,6 +404,18 @@
     "one": "Dette plugin er ikke lavet til Unraid {2}: {0}. Kig efter en nyere version eller en afløser.",
     "other": "Disse plugins er ikke lavet til Unraid {2}: {0}. Kig efter en nyere version eller en afløser."
   },
+  "cfg_tpl_broken": {
+    "one": "Denne container-skabelon er ikke gyldig XML, så Unraid kan ikke sætte containeren op igen ud fra den: {0}.",
+    "other": "Disse container-skabeloner er ikke gyldig XML, så Unraid kan ikke sætte containerne op igen ud fra dem: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "To skabeloner har navnet på den samme container, så en geninstallation kan vælge den forkerte: {0}. Slet den, du ikke bruger længere.",
+    "other": "Skabeloner har navnene på de samme containere, så en geninstallation kan vælge den forkerte: {0}. Slet dem, du ikke bruger længere."
+  },
+  "cfg_tpl_values": {
+    "one": "En skabelon har en indstilling, som Docker afviser, når containeren sættes op igen (en port, der ikke er et tal, en sti, der ikke er absolut, eller et netværk, der ikke findes længere): {0}.",
+    "other": "Skabeloner har indstillinger, som Docker afviser, når containerne sættes op igen (en port, der ikke er et tal, en sti, der ikke er absolut, eller et netværk, der ikke findes længere): {0}."
+  },
   "cfg_ok": "Intet i de indstillinger, FireSquire kigger på, skal ændres.",
   "p_impact": "Kortlægger, hvad der kører fra hver pool…",
   "imp_title": "Hvis lager forsvinder",
@@ -408,6 +434,7 @@
   "imp_docker": "Docker har sit lager her, så alle containere stopper med det.",
   "imp_libvirt": "libvirt.img ligger her, så alle VM’er stopper med det.",
   "imp_none": "Intet af det, der kører nu, stopper.",
+  "imp_safe": "Klarer, at et drev svigter ({0})",
   "imp_parity": {
     "one": "Svigter array-disken, træder pariteten til, og intet stopper.",
     "other": "Svigter en af de {0} array-diske, træder pariteten til, og intet stopper."

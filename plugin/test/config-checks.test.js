@@ -71,6 +71,35 @@ ok('plugins with an update waiting are listed, Unraid itself is not', f.length =
 f = keyed(r, 'cfg_plugin_unfit');
 ok('a plugin made only up to an older Unraid is named', f.length === 1 && same(f[0].args, ['old', '1', '7.2.0']), JSON.stringify(r));
 
+console.log('\nContainer templates');
+const tpl = (name, body) => fs.writeFileSync(path.join(tmp, 'templates', name), body);
+fs.mkdirSync(path.join(tmp, 'templates'));
+const container = (n, extra = '') => `<?xml version="1.0"?>\n<Container version="2">\n  <Name>${n}</Name>\n  <Network>bridge</Network>\n  <Config Name="WebUI" Target="8080" Default="8080" Mode="tcp" Type="Port" Display="always">8080</Config>\n  <Config Name="Config" Target="/config" Default="" Mode="rw" Type="Path" Display="always">/mnt/user/appdata/${n}</Config>\n${extra}</Container>\n`;
+tpl('my-Plex.xml', container('Plex'));
+tpl('my-Plex-old.xml', container('Plex'));
+tpl('my-Sonarr.xml', container('Sonarr', '  <Config Name="Port" Target="8989" Mode="tcp" Type="Port" Display="always">89x9</Config>\n'));
+tpl('my-Radarr.xml', container('Radarr').replace('<Network>bridge</Network>', '<Network>oldnet</Network>'));
+tpl('my-Lidarr.xml', container('Lidarr', '  <Config Name="Music" Target="/music" Mode="rw" Type="Path" Display="always">music</Config>\n'));
+tpl('my-Broken.xml', '<?xml version="1.0"?>\n<Container><Name>Broken</Name>\n');
+tpl('other.xml', '<nope>');
+const tplEnv = `FS_TEMPLATES="${T}/templates"
+xmllint() { case "$2" in *Broken*) return 1 ;; esac; }
+docker() { case "$1" in info) return 0 ;; network) printf 'bridge\\nhost\\nnone\\nproxynet\\n' ;; esac; }`;
+r = config(`${tplEnv}\nconfig_templates`);
+f = keyed(r, 'cfg_tpl_broken');
+ok('a template that is no valid XML is named', f.length === 1 && same(f[0].args, ['my-Broken.xml', '1']) && f[0].tier === 'config' && f[0].status === 'warn', JSON.stringify(r));
+f = keyed(r, 'cfg_tpl_dupe');
+ok('two templates for one container name are named together', f.length === 1 && same(f[0].args, ['Plex (my-Plex-old.xml, my-Plex.xml)', '1']), JSON.stringify(r));
+f = keyed(r, 'cfg_tpl_values');
+ok('a port that is no number, a relative path and a network that is gone are named by template and setting',
+  f.length === 1 && same(f[0].args, ['my-Lidarr.xml (Music), my-Radarr.xml (oldnet), my-Sonarr.xml (Port)', '3']), JSON.stringify(r));
+ok('only my-*.xml counts', !r.some((x) => x.args[0] && x.args[0].includes('other.xml')), JSON.stringify(r));
+r = config(`${tplEnv.replace(/docker\(\) \{.*\}/, 'docker() { return 1; }')}\nconfig_templates`);
+ok('without Docker a network is not judged', !keyed(r, 'cfg_tpl_values').some((x) => x.args[0].includes('oldnet')), JSON.stringify(r));
+for (const n of ['my-Plex-old.xml', 'my-Sonarr.xml', 'my-Radarr.xml', 'my-Lidarr.xml', 'my-Broken.xml']) fs.rmSync(path.join(tmp, 'templates', n));
+r = config(`${tplEnv}\nconfig_templates`);
+ok('sound templates say nothing', r.length === 0, JSON.stringify(r));
+
 console.log('\nAll in order');
 fs.writeFileSync(path.join(tmp, 'shares-ok.ini'), '["isos"]\nname="isos"\nuseCache="only"\ncachePool="cache"\nexclusive="yes"\n');
 r = config(`FS_SHARES_INI="${T}/shares-ok.ini"; FS_PLUGINS_NEW="${T}/none"; rm -f "${T}/plugins/old.plg"\nconfig_shares; config_plugins; config_done`);
@@ -79,8 +108,8 @@ fs.rmSync(tmp, { recursive: true, force: true });
 
 console.log('\nThe engine and the texts');
 const engine = read('firesquire-check.sh');
-ok('the engine runs the configuration checks', /\. "\$HERE\/firesquire-config\.sh"/.test(engine) && /^config_shares$/m.test(engine) && /^config_plugins$/m.test(engine) && /^config_done$/m.test(engine));
-const missing = ['cfg_cache_only_array', 'cfg_on_array', 'cfg_pool_missing', 'cfg_plugin_update', 'cfg_plugin_unfit', 'cfg_ok'].filter((k) => !(k in en));
+ok('the engine runs the configuration checks', /\. "\$HERE\/firesquire-config\.sh"/.test(engine) && ['config_shares', 'config_plugins', 'config_templates', 'config_done'].every((c) => new RegExp('^' + c + '$', 'm').test(engine)));
+const missing = ['cfg_cache_only_array', 'cfg_on_array', 'cfg_pool_missing', 'cfg_plugin_update', 'cfg_plugin_unfit', 'cfg_tpl_broken', 'cfg_tpl_dupe', 'cfg_tpl_values', 'cfg_ok'].filter((k) => !(k in en));
 ok('every text is in en.json', missing.length === 0, missing.join(', '));
 ok('ShellCheck covers the new file', /firesquire-config\.sh/.test(fs.readFileSync(path.join(__dirname, '..', '..', '.github', 'workflows', 'lint.yml'), 'utf8')));
 

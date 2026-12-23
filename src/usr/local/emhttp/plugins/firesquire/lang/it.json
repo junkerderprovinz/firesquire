@@ -12,7 +12,7 @@
   "tools_li": [
     "Array avviato e pulito: ogni assegnazione dei dispositivi OK (nessun disco disabilitato/non valido/mancante)",
     "Nessuna operazione di parità/sync/ricostruzione/azzeramento o mover in corso",
-    "Nessun container che monta una directory di runtime dell'host, nessun loop docker.img/libvirt.img bloccato, nessun container su una rete Docker che non esiste più",
+    "Nessun container che monta una directory di runtime dell’host, nessun loop docker.img/libvirt.img bloccato, nessun container su una rete Docker che non esiste più, mai due container sulla stessa porta dell’host, nessun percorso mancante per un container o una VM",
     "Flash scrivibile, spazio libero, crash recenti, VM in esecuzione, servizi, stato SMART",
     "App della tua fortezza: lavori che un riavvio interromperebbe, come un backup o un aggiornamento in corso",
     "Pool e dispositivi ZFS, errori dei dispositivi btrfs e contatori CRC in aumento, ciascuno con la porta del disco",
@@ -38,8 +38,9 @@
   "p_space": "Controllo spazio libero…",
   "p_vms": "Controllo VM…",
   "p_services": "Controllo servizi principali…",
-  "p_binds": "Controllo bind dei container…",
+  "p_binds": "Controllo dei percorsi usati da container e VM…",
   "p_nets": "Controllo delle reti Docker…",
+  "p_ports": "Controllo delle porte dell’host…",
   "p_fortress": "Interrogo la fortezza…",
   "p_pools": "Controllo dei pool ZFS e btrfs…",
   "p_smart": "Controllo stato SMART…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) in esecuzione.",
   "svc_emhttp_down": "emhttpd (WebGUI) non è in esecuzione.",
   "binds_missing": {
-    "one": "Manca l’origine di un bind di container (non si avvierà correttamente dopo il riavvio):{0}",
-    "other": "Mancano origini dei bind dei container (non si avvieranno correttamente dopo il riavvio):{0}"
+    "one": "Manca un percorso usato da un container o da una VM (non si avvierà correttamente dopo il riavvio):{0}",
+    "other": "Mancano percorsi usati da container e VM (non si avvieranno correttamente dopo il riavvio):{0}"
   },
-  "binds_ok": "Tutte le origini dei bind dei container in /mnt esistono.",
+  "binds_pool": {
+    "one": "{2} non è montato, quindi manca questo percorso:{0}",
+    "other": "{2} non è montato, quindi mancano questi percorsi:{0}"
+  },
+  "binds_ok": "Tutti i percorsi in /mnt usati da container e VM esistono.",
   "nets_missing": {
     "one": "Un container usa una rete Docker che non esiste più (non si avvierà dopo il riavvio):{0}",
     "other": "Alcuni container usano reti Docker che non esistono più (non si avvieranno dopo il riavvio):{0}"
   },
   "nets_ok": "Tutte le reti Docker usate dai container esistono.",
+  "nets_via": {
+    "one": "Un container prende in prestito la rete di un container che non esiste più o che non parte all’avvio (non si avvierà dopo il riavvio):{0}",
+    "other": "Alcuni container prendono in prestito la rete di container che non esistono più o che non partono all’avvio (non si avvieranno dopo il riavvio):{0}"
+  },
+  "ports_clash": {
+    "one": "Due container vogliono la stessa porta dell’host, quindi uno di loro non si avvierà dopo il riavvio:{0}",
+    "other": "Alcuni container vogliono le stesse porte dell’host, quindi qualcuno di loro non si avvierà dopo il riavvio:{0}"
+  },
+  "ports_ok": "Non ci sono due container che vogliono la stessa porta dell’host.",
   "fortress_busy": "{0} su {1} è ancora occupato con {2} ({3}). Lascialo finire prima di riavviare.",
   "fortress_busy_open": "{0} su {1} è ancora occupato con {2}. Lascialo finire prima di riavviare.",
   "fortress_unanswered": "{0} su {1} non ha risposto.",
@@ -384,6 +398,18 @@
     "one": "Questo plugin non è fatto per Unraid {2}: {0}. Cerca una versione più recente o un sostituto.",
     "other": "Questi plugin non sono fatti per Unraid {2}: {0}. Cerca una versione più recente o un sostituto."
   },
+  "cfg_tpl_broken": {
+    "one": "Questo modello di container non è un XML valido, quindi Unraid non può ricreare il container a partire da esso: {0}.",
+    "other": "Questi modelli di container non sono XML validi, quindi Unraid non può ricreare i container a partire da essi: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Due modelli hanno il nome dello stesso container, quindi una reinstallazione potrebbe prendere quello sbagliato: {0}. Elimina quello che non usi più.",
+    "other": "Alcuni modelli hanno il nome degli stessi container, quindi una reinstallazione potrebbe prendere quello sbagliato: {0}. Elimina quelli che non usi più."
+  },
+  "cfg_tpl_values": {
+    "one": "Un modello contiene un’impostazione che Docker rifiuta quando il container viene ricreato (una porta che non è un numero, un percorso che non è assoluto o una rete che non esiste più): {0}.",
+    "other": "Alcuni modelli contengono impostazioni che Docker rifiuta quando i container vengono ricreati (una porta che non è un numero, un percorso che non è assoluto o una rete che non esiste più): {0}."
+  },
   "cfg_ok": "Nelle impostazioni che FireSquire controlla non c’è niente da cambiare.",
   "p_impact": "Rilevo cosa gira su ogni pool…",
   "imp_title": "Se viene a mancare uno storage",
@@ -402,6 +428,7 @@
   "imp_docker": "Docker tiene qui il suo storage, quindi tutti i container si fermano con esso.",
   "imp_libvirt": "libvirt.img si trova qui, quindi tutte le VM si fermano con esso.",
   "imp_none": "Niente di ciò che gira adesso si ferma.",
+  "imp_safe": "Regge il guasto di un disco ({0})",
   "imp_parity": {
     "one": "Se il disco dell’array si guasta, la parità lo sostituisce e niente si ferma.",
     "other": "Se uno dei {0} dischi dell’array si guasta, la parità lo sostituisce e niente si ferma."

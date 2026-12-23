@@ -459,28 +459,13 @@ else
   add warning svc_emhttp warn svc_emhttp_down "" "emhttpd (WebGUI) is not running."
 fi
 
-# Container bind sources exist.
+# Paths containers and VMs use, the networks they need and their host ports.
 fspush 66 p_binds
-if have docker && docker info >/dev/null 2>&1; then
-  missing=""
-  for cid in $(docker ps -q 2>/dev/null); do
-    cname="$(docker inspect -f '{{.Name}}' "$cid" 2>/dev/null | sed 's#^/##')"
-    while IFS= read -r src; do
-      case "$src" in
-        /mnt/*) [ -e "$src" ] || missing="$missing $cname:$src" ;;
-      esac
-    done < <(docker inspect -f '{{range .Mounts}}{{println .Source}}{{end}}' "$cid" 2>/dev/null)
-  done
-  missing="${missing//|/ }"
-  if [ -n "$missing" ]; then
-    nmissing=$(wc -w <<< "$missing")
-    add warning binds warn binds_missing "$missing|$nmissing" "$(plural "$nmissing" 'A container bind source is' 'Container bind sources') missing (won't start cleanly after reboot):$missing"
-  else
-    add warning binds pass binds_ok "" "All container bind sources under /mnt exist."
-  fi
-fi
+impact_paths
 fspush 67 p_nets
 impact_networks
+fspush 68 p_ports
+impact_ports
 
 # Shutdown time-outs, open files on shares and the UPS.
 fspush 61 p_timeouts
@@ -565,6 +550,7 @@ smart_trend_report
 health_hint
 config_shares
 config_plugins
+config_templates
 config_done
 fspush 96 p_impact
 impact_map

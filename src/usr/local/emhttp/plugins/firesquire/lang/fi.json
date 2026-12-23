@@ -12,7 +12,7 @@
   "tools_li": [
     "Array käynnistetty ja puhdas: kaikki laitemääritykset OK (ei poistettuja/virheellisiä/puuttuvia levyjä)",
     "Ei käynnissä olevaa parity-/sync-/rebuild-/clear-operaatiota tai moveria",
-    "Yksikään kontti ei liitä isännän ajonaikaista hakemistoa, ei jumittunutta docker.img/libvirt.img-looppia, ei konttia Docker-verkossa, jota ei enää ole",
+    "Yksikään kontti ei liitä isännän ajonaikaista hakemistoa, ei jumittunutta docker.img/libvirt.img-looppia, ei konttia Docker-verkossa, jota ei enää ole, ei kahta konttia samassa isännän portissa, ei puuttuvaa polkua kontilta tai VM:ltä",
     "Flash kirjoitettavissa, vapaa tila, viimeaikaiset kaatumiset, käynnissä olevat VM:t, palvelut, SMART-kunto",
     "Linnoituksesi sovellukset: työ, jonka uudelleenkäynnistys katkaisisi, kuten käynnissä oleva varmuuskopio tai päivitys",
     "ZFS-poolit ja -laitteet, btrfs-laitevirheet ja kasvavat CRC-laskurit, kukin levyn portin kanssa",
@@ -38,8 +38,9 @@
   "p_space": "Tarkistetaan vapaa tila…",
   "p_vms": "Tarkistetaan VM:t…",
   "p_services": "Tarkistetaan ydinpalvelut…",
-  "p_binds": "Tarkistetaan konttien bind-liitokset…",
+  "p_binds": "Tarkistetaan konttien ja VM:ien käyttämät polut…",
   "p_nets": "Tarkistetaan Docker-verkot…",
+  "p_ports": "Tarkistetaan isännän portit…",
   "p_fortress": "Kysytään linnoitukselta…",
   "p_pools": "Tarkistetaan ZFS- ja btrfs-poolit…",
   "p_smart": "Tarkistetaan SMART-kunto…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) käynnissä.",
   "svc_emhttp_down": "emhttpd (WebGUI) ei ole käynnissä.",
   "binds_missing": {
-    "one": "Kontin bind-lähde puuttuu (ei käynnisty puhtaasti uudelleenkäynnistyksen jälkeen):{0}",
-    "other": "Konttien bind-lähteitä puuttuu (ei käynnisty puhtaasti uudelleenkäynnistyksen jälkeen):{0}"
+    "one": "Kontin tai VM:n käyttämä polku puuttuu (ei käynnisty puhtaasti uudelleenkäynnistyksen jälkeen):{0}",
+    "other": "Konttien ja VM:ien käyttämiä polkuja puuttuu (ei käynnisty puhtaasti uudelleenkäynnistyksen jälkeen):{0}"
   },
-  "binds_ok": "Kaikki konttien bind-lähteet /mnt-hakemistossa ovat olemassa.",
+  "binds_pool": {
+    "one": "{2} ei ole liitettynä, joten tämä polku puuttuu:{0}",
+    "other": "{2} ei ole liitettynä, joten nämä polut puuttuvat:{0}"
+  },
+  "binds_ok": "Kaikki konttien ja VM:ien käyttämät polut /mnt-hakemistossa ovat olemassa.",
   "nets_missing": {
     "one": "Kontti käyttää Docker-verkkoa, jota ei enää ole (ei käynnisty uudelleenkäynnistyksen jälkeen):{0}",
     "other": "Kontit käyttävät Docker-verkkoja, joita ei enää ole (eivät käynnisty uudelleenkäynnistyksen jälkeen):{0}"
   },
   "nets_ok": "Kaikki konttien käyttämät Docker-verkot ovat olemassa.",
+  "nets_via": {
+    "one": "Kontti lainaa verkon kontilta, jota ei enää ole tai joka ei käynnisty automaattisesti (ei käynnisty uudelleenkäynnistyksen jälkeen):{0}",
+    "other": "Kontit lainaavat verkon konteilta, joita ei enää ole tai jotka eivät käynnisty automaattisesti (eivät käynnisty uudelleenkäynnistyksen jälkeen):{0}"
+  },
+  "ports_clash": {
+    "one": "Kaksi konttia haluaa saman isännän portin, joten toinen niistä ei käynnisty uudelleenkäynnistyksen jälkeen:{0}",
+    "other": "Kontit haluavat samat isännän portit, joten osa niistä ei käynnisty uudelleenkäynnistyksen jälkeen:{0}"
+  },
+  "ports_ok": "Mitkään kaksi konttia eivät halua samaa isännän porttia.",
   "fortress_busy": "{0} laitteessa {1} tekee vielä työtä {2} ({3}). Anna sen valmistua ennen uudelleenkäynnistystä.",
   "fortress_busy_open": "{0} laitteessa {1} tekee vielä työtä {2}. Anna sen valmistua ennen uudelleenkäynnistystä.",
   "fortress_unanswered": "{0} laitteessa {1} ei vastannut.",
@@ -390,6 +404,18 @@
     "one": "Tätä laajennusta ei ole tehty Unraidin versiolle {2}: {0}. Etsi uudempi versio tai korvaaja.",
     "other": "Näitä laajennuksia ei ole tehty Unraidin versiolle {2}: {0}. Etsi uudempi versio tai korvaaja."
   },
+  "cfg_tpl_broken": {
+    "one": "Tämä konttimalli ei ole kelvollista XML:ää, joten Unraid ei voi luoda konttia siitä uudelleen: {0}.",
+    "other": "Nämä konttimallit eivät ole kelvollista XML:ää, joten Unraid ei voi luoda kontteja niistä uudelleen: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Kaksi mallia on nimetty saman kontin mukaan, joten uudelleenasennus voi valita väärän: {0}. Poista se, jota et enää käytä.",
+    "other": "Malleja on nimetty samojen konttien mukaan, joten uudelleenasennus voi valita väärän: {0}. Poista ne, joita et enää käytä."
+  },
+  "cfg_tpl_values": {
+    "one": "Mallissa on asetus, jonka Docker hylkää, kun kontti luodaan uudelleen (portti, joka ei ole numero, polku, joka ei ole absoluuttinen, tai verkko, jota ei enää ole): {0}.",
+    "other": "Malleissa on asetuksia, jotka Docker hylkää, kun kontit luodaan uudelleen (portti, joka ei ole numero, polku, joka ei ole absoluuttinen, tai verkko, jota ei enää ole): {0}."
+  },
   "cfg_ok": "Mikään FireSquiren tarkistamista asetuksista ei kaipaa muutosta.",
   "p_impact": "Selvitetään, mitä kustakin poolista ajetaan…",
   "imp_title": "Jos tallennustila katoaa",
@@ -408,6 +434,7 @@
   "imp_docker": "Docker pitää tallennustilansa täällä, joten kaikki kontit pysähtyvät sen mukana.",
   "imp_libvirt": "libvirt.img on täällä, joten kaikki VM:t pysähtyvät sen mukana.",
   "imp_none": "Mikään nyt käynnissä oleva ei pysähdy.",
+  "imp_safe": "Kestää yhden levyn hajoamisen ({0})",
   "imp_parity": {
     "one": "Jos array-levy hajoaa, pariteetti korvaa sen eikä mikään pysähdy.",
     "other": "Jos yksi {0} array-levystä hajoaa, pariteetti korvaa sen eikä mikään pysähdy."

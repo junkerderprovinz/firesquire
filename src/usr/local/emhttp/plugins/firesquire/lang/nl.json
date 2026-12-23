@@ -12,7 +12,7 @@
   "tools_li": [
     "Array gestart & schoon: elke apparaattoewijzing OK (geen uitgeschakelde/ongeldige/ontbrekende schijf)",
     "Geen parity/sync/rebuild/clear of mover bezig",
-    "Geen container die een host-runtimemap mount, geen hangende docker.img/libvirt.img-loop, geen container op een Docker-netwerk dat niet meer bestaat",
+    "Geen container die een host-runtimemap mount, geen hangende docker.img/libvirt.img-loop, geen container op een Docker-netwerk dat niet meer bestaat, geen twee containers op dezelfde hostpoort, geen ontbrekend pad voor een container of VM",
     "Flash beschrijfbaar, vrije ruimte, recente crashes, draaiende VM's, services, SMART-status",
     "Apps in je vesting: werk dat een herstart zou afbreken, zoals een lopende back-up of update",
     "ZFS-pools en apparaten, btrfs-apparaatfouten en stijgende CRC-tellers, telkens met de poort van de schijf",
@@ -38,8 +38,9 @@
   "p_space": "Vrije ruimte controleren…",
   "p_vms": "VM's controleren…",
   "p_services": "Kernservices controleren…",
-  "p_binds": "Container-binds controleren…",
+  "p_binds": "Paden van containers en VM’s controleren…",
   "p_nets": "Docker-netwerken controleren…",
+  "p_ports": "Hostpoorten controleren…",
   "p_fortress": "Vesting bevragen…",
   "p_pools": "ZFS- en btrfs-pools controleren…",
   "p_smart": "SMART-status controleren…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) draait.",
   "svc_emhttp_down": "emhttpd (WebGUI) draait niet.",
   "binds_missing": {
-    "one": "Een container-bindbron ontbreekt (start niet schoon na herstart):{0}",
-    "other": "Container-bindbronnen ontbreken (starten niet schoon na herstart):{0}"
+    "one": "Een pad dat een container of VM gebruikt ontbreekt (start niet schoon na herstart):{0}",
+    "other": "Paden die containers en VM’s gebruiken ontbreken (starten niet schoon na herstart):{0}"
   },
-  "binds_ok": "Alle container-bindbronnen onder /mnt bestaan.",
+  "binds_pool": {
+    "one": "{2} is niet gemount, dus dit pad ontbreekt:{0}",
+    "other": "{2} is niet gemount, dus deze paden ontbreken:{0}"
+  },
+  "binds_ok": "Elk pad onder /mnt dat containers en VM’s gebruiken bestaat.",
   "nets_missing": {
     "one": "Een container gebruikt een Docker-netwerk dat niet meer bestaat (start niet na herstart):{0}",
     "other": "Containers gebruiken Docker-netwerken die niet meer bestaan (starten niet na herstart):{0}"
   },
   "nets_ok": "Elk Docker-netwerk dat de containers gebruiken bestaat.",
+  "nets_via": {
+    "one": "Een container leent het netwerk van een container die niet meer bestaat of niet meestart bij het opstarten (start niet na herstart):{0}",
+    "other": "Containers lenen het netwerk van containers die niet meer bestaan of niet meestarten bij het opstarten (starten niet na herstart):{0}"
+  },
+  "ports_clash": {
+    "one": "Twee containers willen dezelfde hostpoort, dus een van beide start niet na herstart:{0}",
+    "other": "Containers willen dezelfde hostpoorten, dus sommige starten niet na herstart:{0}"
+  },
+  "ports_ok": "Geen twee containers willen dezelfde hostpoort.",
   "fortress_busy": "{0} op {1} is nog bezig met {2} ({3}). Laat het afronden voor je herstart.",
   "fortress_busy_open": "{0} op {1} is nog bezig met {2}. Laat het afronden voor je herstart.",
   "fortress_unanswered": "{0} op {1} heeft niet geantwoord.",
@@ -393,6 +407,18 @@
     "one": "Deze plugin is niet gemaakt voor Unraid {2}: {0}. Zoek een nieuwere versie of een vervanger.",
     "other": "Deze plugins zijn niet gemaakt voor Unraid {2}: {0}. Zoek een nieuwere versie of een vervanger."
   },
+  "cfg_tpl_broken": {
+    "one": "Deze containertemplate is geen geldige XML, dus Unraid kan de container er niet opnieuw mee opzetten: {0}.",
+    "other": "Deze containertemplates zijn geen geldige XML, dus Unraid kan de containers er niet opnieuw mee opzetten: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Twee templates dragen de naam van dezelfde container, dus een herinstallatie kan de verkeerde kiezen: {0}. Verwijder de template die je niet meer gebruikt.",
+    "other": "Templates dragen de naam van dezelfde containers, dus een herinstallatie kan de verkeerde kiezen: {0}. Verwijder de templates die je niet meer gebruikt."
+  },
+  "cfg_tpl_values": {
+    "one": "Een template bevat een instelling die Docker weigert als de container opnieuw wordt opgezet (een poort die geen getal is, een pad dat niet absoluut is of een netwerk dat niet meer bestaat): {0}.",
+    "other": "Templates bevatten instellingen die Docker weigert als de containers opnieuw worden opgezet (een poort die geen getal is, een pad dat niet absoluut is of een netwerk dat niet meer bestaat): {0}."
+  },
   "cfg_ok": "Niets in de instellingen waar FireSquire naar kijkt hoeft te veranderen.",
   "p_impact": "In kaart brengen wat op elke pool draait…",
   "imp_title": "Als opslag wegvalt",
@@ -411,6 +437,7 @@
   "imp_docker": "Docker bewaart hier zijn opslag, dus alle containers stoppen mee.",
   "imp_libvirt": "libvirt.img staat hier, dus alle VM’s stoppen mee.",
   "imp_none": "Niets van wat nu draait stopt.",
+  "imp_safe": "Overleeft een uitgevallen schijf ({0})",
   "imp_parity": {
     "one": "Valt de array-schijf uit, dan springt de pariteit in en stopt er niets.",
     "other": "Valt een van de {0} array-schijven uit, dan springt de pariteit in en stopt er niets."

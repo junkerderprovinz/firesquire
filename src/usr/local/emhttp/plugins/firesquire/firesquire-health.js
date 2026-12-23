@@ -83,6 +83,7 @@
       if (nv) words.push(t("imp_vm", [nv]));
       sum.appendChild(el("span", "fs-area-name", parity ? t("imp_array") : t(a[1] === "disk" ? "imp_disk" : "imp_pool", [a[0]])));
       sum.appendChild(el("span", "fs-imp-count" + (nc + nv ? " fs-imp-hit" : ""), parity ? t("imp_parity", [a[0]]) : words.length ? words.join(" · ") : t("imp_none")));
+      if (a[8]) sum.appendChild(el("span", "fs-imp-safe", t("imp_safe", [a[8]])));
       if (sum.tagName !== "SUMMARY") { li.appendChild(sum); list.appendChild(li); return; }
       var more = el("details", "fs-area-more"), body = el("div", "fs-imp-body");
       more.appendChild(sum);

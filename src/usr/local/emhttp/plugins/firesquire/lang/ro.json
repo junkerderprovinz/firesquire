@@ -12,7 +12,7 @@
   "tools_li": [
     "Array pornit și curat: toate atribuirile de dispozitive OK (niciun disc dezactivat/nevalid/lipsă)",
     "Nicio operațiune de paritate/sincronizare/reconstrucție/ștergere sau mover în curs",
-    "Niciun container care montează un director runtime al gazdei, niciun loop docker.img/libvirt.img blocat, niciun container într-o rețea Docker care nu mai există",
+    "Niciun container care montează un director runtime al gazdei, niciun loop docker.img/libvirt.img blocat, niciun container într-o rețea Docker care nu mai există, niciodată două containere pe același port al gazdei, nicio cale lipsă pentru un container sau o VM",
     "Flash inscriptibil, spațiu liber, blocări recente, VM-uri în rulare, servicii, stare SMART",
     "Aplicațiile din fortăreața ta: lucrări pe care o repornire le-ar întrerupe, de pildă o copie de rezervă sau o actualizare în curs",
     "Pool-uri și dispozitive ZFS, erori de dispozitiv btrfs și contoare CRC în creștere, fiecare cu portul discului",
@@ -38,8 +38,9 @@
   "p_space": "Se verifică spațiul liber…",
   "p_vms": "Se verifică VM-urile…",
   "p_services": "Se verifică serviciile de bază…",
-  "p_binds": "Se verifică legăturile (bind) ale containerelor…",
+  "p_binds": "Se verifică căile folosite de containere și VM-uri…",
   "p_nets": "Se verifică rețelele Docker…",
+  "p_ports": "Se verifică porturile gazdei…",
   "p_fortress": "Interoghez fortăreața…",
   "p_pools": "Verific pool-urile ZFS și btrfs…",
   "p_smart": "Se verifică starea SMART…",
@@ -101,17 +102,33 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) rulează.",
   "svc_emhttp_down": "emhttpd (WebGUI) nu rulează.",
   "binds_missing": {
-    "one": "Lipsește o sursă bind de container (nu va porni corect după repornire):{0}",
-    "few": "Lipsesc surse bind de container (nu vor porni corect după repornire):{0}",
-    "other": "Lipsesc surse bind de container (nu vor porni corect după repornire):{0}"
+    "one": "Lipsește o cale folosită de un container sau o VM (nu va porni corect după repornire):{0}",
+    "few": "Lipsesc căi folosite de containere și VM-uri (nu vor porni corect după repornire):{0}",
+    "other": "Lipsesc căi folosite de containere și VM-uri (nu vor porni corect după repornire):{0}"
   },
-  "binds_ok": "Toate sursele bind de container din /mnt există.",
+  "binds_pool": {
+    "one": "{2} nu este montat, așa că lipsește această cale:{0}",
+    "few": "{2} nu este montat, așa că lipsesc aceste căi:{0}",
+    "other": "{2} nu este montat, așa că lipsesc aceste căi:{0}"
+  },
+  "binds_ok": "Toate căile din /mnt folosite de containere și VM-uri există.",
   "nets_missing": {
     "one": "Un container folosește o rețea Docker care nu mai există (nu va porni după repornire):{0}",
     "few": "Unele containere folosesc rețele Docker care nu mai există (nu vor porni după repornire):{0}",
     "other": "Unele containere folosesc rețele Docker care nu mai există (nu vor porni după repornire):{0}"
   },
   "nets_ok": "Toate rețelele Docker folosite de containere există.",
+  "nets_via": {
+    "one": "Un container împrumută rețeaua unui container care nu mai există sau nu pornește la boot (nu va porni după repornire):{0}",
+    "few": "Unele containere împrumută rețeaua unor containere care nu mai există sau nu pornesc la boot (nu vor porni după repornire):{0}",
+    "other": "Unele containere împrumută rețeaua unor containere care nu mai există sau nu pornesc la boot (nu vor porni după repornire):{0}"
+  },
+  "ports_clash": {
+    "one": "Două containere vor același port al gazdei, așa că unul dintre ele nu va porni după repornire:{0}",
+    "few": "Unele containere vor aceleași porturi ale gazdei, așa că unele dintre ele nu vor porni după repornire:{0}",
+    "other": "Unele containere vor aceleași porturi ale gazdei, așa că unele dintre ele nu vor porni după repornire:{0}"
+  },
+  "ports_ok": "Nu există două containere care să vrea același port al gazdei.",
   "fortress_busy": "{0} pe {1} încă lucrează la {2} ({3}). Lasă-l să termine înainte de repornire.",
   "fortress_busy_open": "{0} pe {1} încă lucrează la {2}. Lasă-l să termine înainte de repornire.",
   "fortress_unanswered": "{0} pe {1} nu a răspuns.",
@@ -420,6 +437,21 @@
     "few": "Aceste pluginuri nu sunt făcute pentru Unraid {2}: {0}. Caută o versiune mai nouă sau un înlocuitor.",
     "other": "Aceste pluginuri nu sunt făcute pentru Unraid {2}: {0}. Caută o versiune mai nouă sau un înlocuitor."
   },
+  "cfg_tpl_broken": {
+    "one": "Acest șablon de container nu este XML valid, așa că Unraid nu poate recrea containerul din el: {0}.",
+    "few": "Aceste șabloane de container nu sunt XML valid, așa că Unraid nu poate recrea containerele din ele: {0}.",
+    "other": "Aceste șabloane de container nu sunt XML valid, așa că Unraid nu poate recrea containerele din ele: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Două șabloane poartă numele aceluiași container, așa că o reinstalare poate alege șablonul greșit: {0}. Șterge-l pe cel pe care nu-l mai folosești.",
+    "few": "Unele șabloane poartă numele acelorași containere, așa că o reinstalare poate alege șablonul greșit: {0}. Șterge-le pe cele pe care nu le mai folosești.",
+    "other": "Unele șabloane poartă numele acelorași containere, așa că o reinstalare poate alege șablonul greșit: {0}. Șterge-le pe cele pe care nu le mai folosești."
+  },
+  "cfg_tpl_values": {
+    "one": "Un șablon conține o setare pe care Docker o refuză când containerul este recreat (un port care nu este număr, o cale care nu este absolută sau o rețea care nu mai există): {0}.",
+    "few": "Unele șabloane conțin setări pe care Docker le refuză când containerele sunt recreate (un port care nu este număr, o cale care nu este absolută sau o rețea care nu mai există): {0}.",
+    "other": "Unele șabloane conțin setări pe care Docker le refuză când containerele sunt recreate (un port care nu este număr, o cale care nu este absolută sau o rețea care nu mai există): {0}."
+  },
   "cfg_ok": "Nimic din setările la care se uită FireSquire nu trebuie schimbat.",
   "p_impact": "Se cartografiază ce rulează de pe fiecare pool…",
   "imp_title": "Dacă dispare o stocare",
@@ -440,6 +472,7 @@
   "imp_docker": "Docker își ține aici stocarea, așa că toate containerele se opresc odată cu el.",
   "imp_libvirt": "Aici se află libvirt.img, așa că toate VM-urile se opresc odată cu el.",
   "imp_none": "Nimic din ce rulează acum nu se oprește.",
+  "imp_safe": "Rezistă la căderea unui disc ({0})",
   "imp_parity": {
     "one": "Dacă discul din array cade, paritatea îl înlocuiește și nimic nu se oprește.",
     "few": "Dacă unul dintre cele {0} discuri din array cade, paritatea îl înlocuiește și nimic nu se oprește.",

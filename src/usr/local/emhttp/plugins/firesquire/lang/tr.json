@@ -12,7 +12,7 @@
   "tools_li": [
     "Array başlatılmış ve temiz: tüm cihaz atamaları sorunsuz (devre dışı/geçersiz/eksik disk yok)",
     "Süren parity/sync/rebuild/clear veya mover işlemi yok",
-    "Ana sistem çalışma dizinini bağlayan konteyner yok, takılı docker.img/libvirt.img loop'u yok, artık var olmayan bir Docker ağında konteyner yok",
+    "Ana sistem çalışma dizinini bağlayan konteyner yok, takılı docker.img/libvirt.img loop’u yok, artık var olmayan bir Docker ağında konteyner yok, aynı ana sistem portunda iki konteyner yok, bir konteyner ya da VM için eksik yol yok",
     "Flash yazılabilir, boş alan, son çökmeler, çalışan VM'ler, servisler, SMART sağlığı",
     "Kalendeki uygulamalar: yeniden başlatmanın yarıda keseceği işler, örneğin süren bir yedekleme ya da güncelleme",
     "ZFS havuzları ve aygıtları, btrfs aygıt hataları ve artan CRC sayaçları, her biri diskin portuyla",
@@ -38,8 +38,9 @@
   "p_space": "Boş alan kontrol ediliyor…",
   "p_vms": "VM'ler kontrol ediliyor…",
   "p_services": "Temel servisler kontrol ediliyor…",
-  "p_binds": "Konteyner bind'leri kontrol ediliyor…",
+  "p_binds": "Konteynerlerin ve VM’lerin kullandığı yollar kontrol ediliyor…",
   "p_nets": "Docker ağları kontrol ediliyor…",
+  "p_ports": "Ana sistem portları kontrol ediliyor…",
   "p_fortress": "Kaleye soruluyor…",
   "p_pools": "ZFS ve btrfs havuzları denetleniyor…",
   "p_smart": "SMART sağlığı kontrol ediliyor…",
@@ -87,15 +88,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) çalışıyor.",
   "svc_emhttp_down": "emhttpd (WebGUI) çalışmıyor.",
   "binds_missing": {
-    "one": "Bir konteyner bind kaynağı eksik (yeniden başlatmadan sonra temiz başlamaz):{0}",
-    "other": "Konteyner bind kaynakları eksik (yeniden başlatmadan sonra temiz başlamaz):{0}"
+    "one": "Bir konteynerin ya da VM’in kullandığı bir yol eksik (yeniden başlatmadan sonra temiz başlamaz):{0}",
+    "other": "Konteynerlerin ve VM’lerin kullandığı yollar eksik (yeniden başlatmadan sonra temiz başlamaz):{0}"
   },
-  "binds_ok": "/mnt altındaki tüm konteyner bind kaynakları mevcut.",
+  "binds_pool": {
+    "one": "{2} bağlı değil, bu yüzden bu yol eksik:{0}",
+    "other": "{2} bağlı değil, bu yüzden bu yollar eksik:{0}"
+  },
+  "binds_ok": "/mnt altında konteynerlerin ve VM’lerin kullandığı her yol mevcut.",
   "nets_missing": {
     "one": "Bir konteyner artık var olmayan bir Docker ağını kullanıyor (yeniden başlatmadan sonra başlamaz):{0}",
     "other": "Konteynerler artık var olmayan Docker ağlarını kullanıyor (yeniden başlatmadan sonra başlamaz):{0}"
   },
   "nets_ok": "Konteynerlerin kullandığı her Docker ağı mevcut.",
+  "nets_via": {
+    "one": "Bir konteyner, artık var olmayan ya da açılışta başlamayan bir konteynerin ağını ödünç alıyor (yeniden başlatmadan sonra başlamaz):{0}",
+    "other": "Konteynerler, artık var olmayan ya da açılışta başlamayan konteynerlerin ağını ödünç alıyor (yeniden başlatmadan sonra başlamaz):{0}"
+  },
+  "ports_clash": {
+    "one": "İki konteyner aynı ana sistem portunu istiyor, bu yüzden biri yeniden başlatmadan sonra başlamaz:{0}",
+    "other": "Konteynerler aynı ana sistem portlarını istiyor, bu yüzden bazıları yeniden başlatmadan sonra başlamaz:{0}"
+  },
+  "ports_ok": "Hiçbir ana sistem portunu iki konteyner birden istemiyor.",
   "fortress_busy": "{1} üzerindeki {0} hâlâ {2} ile meşgul ({3}). Yeniden başlatmadan önce bitmesini bekle.",
   "fortress_busy_open": "{1} üzerindeki {0} hâlâ {2} ile meşgul. Yeniden başlatmadan önce bitmesini bekle.",
   "fortress_unanswered": "{1} üzerindeki {0} yanıt vermedi.",
@@ -351,6 +365,18 @@
     "one": "Bu eklenti Unraid {2} için yapılmamış: {0}. Daha yeni bir sürüm ya da bir alternatif ara.",
     "other": "Bu eklentiler Unraid {2} için yapılmamış: {0}. Daha yeni bir sürüm ya da bir alternatif ara."
   },
+  "cfg_tpl_broken": {
+    "one": "Bu konteyner şablonu geçerli XML değil, bu yüzden Unraid konteyneri ondan yeniden kuramaz: {0}.",
+    "other": "Bu konteyner şablonları geçerli XML değil, bu yüzden Unraid konteynerleri onlardan yeniden kuramaz: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "İki şablon aynı konteynerin adını taşıyor, bu yüzden yeniden kurulum yanlış olanı seçebilir: {0}. Artık kullanmadığını sil.",
+    "other": "Şablonlar aynı konteynerlerin adlarını taşıyor, bu yüzden yeniden kurulum yanlış olanı seçebilir: {0}. Artık kullanmadıklarını sil."
+  },
+  "cfg_tpl_values": {
+    "one": "Bir şablon, konteyner yeniden kurulurken Docker’ın reddettiği bir ayar içeriyor (sayı olmayan bir port, mutlak olmayan bir yol ya da artık var olmayan bir ağ): {0}.",
+    "other": "Şablonlar, konteynerler yeniden kurulurken Docker’ın reddettiği ayarlar içeriyor (sayı olmayan bir port, mutlak olmayan bir yol ya da artık var olmayan bir ağ): {0}."
+  },
   "cfg_ok": "FireSquire'ın baktığı ayarlarda değişmesi gereken bir şey yok.",
   "p_impact": "Her havuzda neyin çalıştığı çıkarılıyor…",
   "imp_title": "Bir depolama ortadan kalkarsa",
@@ -369,6 +395,7 @@
   "imp_docker": "Docker depolamasını burada tutuyor, bu yüzden tüm konteynerler onunla birlikte durur.",
   "imp_libvirt": "libvirt.img burada, bu yüzden tüm VM’ler onunla birlikte durur.",
   "imp_none": "Şu an çalışanlardan hiçbiri durmaz.",
+  "imp_safe": "Bir diskin arızasını atlatır ({0})",
   "imp_parity": {
     "one": "Array diski arızalanırsa parite onun yerine geçer ve hiçbir şey durmaz.",
     "other": "{0} array diskinden biri arızalanırsa parite onun yerine geçer ve hiçbir şey durmaz."

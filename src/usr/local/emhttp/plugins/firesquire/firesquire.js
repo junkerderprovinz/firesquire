@@ -26,7 +26,7 @@
     tools_li: [
       'Array started & clean: every device assignment OK (no disabled/invalid/missing disk)',
       'No parity/sync/rebuild/clear or mover in progress',
-      'No container mounting a host runtime dir, no stuck docker.img/libvirt.img loop, no container on a Docker network that is gone',
+      'No container mounting a host runtime dir, no stuck docker.img/libvirt.img loop, no container on a Docker network that is gone, no two containers on one host port, no missing path for a container or VM',
       'Flash writable, free space, recent crashes, running VMs, services, SMART health',
       'Apps in your fortress: work a reboot would cut short, such as a running backup or update',
       'ZFS pools and devices, btrfs device errors and rising CRC counts, each with the disk\'s port',
@@ -75,8 +75,9 @@
     p_space: 'Checking free space…',
     p_vms: 'Checking VMs…',
     p_services: 'Checking core services…',
-    p_binds: 'Checking container binds…',
+    p_binds: 'Checking the paths containers and VMs use…',
     p_nets: 'Checking Docker networks…',
+    p_ports: 'Checking host ports…',
     p_impact: 'Mapping what runs from each pool…',
     p_fortress: 'Asking the fortress…',
     p_pools: 'Checking ZFS and btrfs pools…',
@@ -122,10 +123,14 @@
     svc_libvirt_down: 'libvirt enabled but libvirtd is not running.',
     svc_emhttp_ok: 'emhttpd (WebGUI) running.',
     svc_emhttp_down: 'emhttpd (WebGUI) is not running.',
-    binds_missing: { one: 'A container bind source is missing (won’t start cleanly after reboot):{0}', other: 'Container bind sources missing (won’t start cleanly after reboot):{0}' },
-    binds_ok: 'All container bind sources under /mnt exist.',
+    binds_missing: { one: 'A path a container or VM uses is missing (won’t start cleanly after reboot):{0}', other: 'Paths containers and VMs use are missing (won’t start cleanly after reboot):{0}' },
+    binds_pool: { one: '{2} is not mounted, so this path is missing:{0}', other: '{2} is not mounted, so these paths are missing:{0}' },
+    binds_ok: 'Every path under /mnt that containers and VMs use exists.',
     nets_missing: { one: 'A container uses a Docker network that is gone (won’t start after reboot):{0}', other: 'Containers use Docker networks that are gone (won’t start after reboot):{0}' },
     nets_ok: 'Every Docker network the containers use exists.',
+    nets_via: { one: 'A container borrows the network of a container that is gone or does not start at boot (won’t start after reboot):{0}', other: 'Containers borrow the network of containers that are gone or do not start at boot (won’t start after reboot):{0}' },
+    ports_clash: { one: 'Two containers want the same host port, so one of them won’t start after reboot:{0}', other: 'Containers want the same host ports, so some of them won’t start after reboot:{0}' },
+    ports_ok: 'No two containers want the same host port.',
     fortress_busy: '{0} on {1} is still busy with {2} ({3}). Let it finish before rebooting.',
     fortress_busy_open: '{0} on {1} is still busy with {2}. Let it finish before rebooting.',
     fortress_unanswered: '{0} on {1} did not answer.',
@@ -181,7 +186,7 @@
 
   // A text that changes with a number holds one form per plural category of
   // the language, and COUNTED names the argument whose number picks the form.
-  var COUNTED = { array_bad_devices: 1, risky_mount_found: 1, binds_missing: 1, nets_missing: 1, imp_ct: 0, imp_vm: 0, imp_parity: 0, timeouts_container: 2, syslog_crashes: 0, io_errors: 0, vms_running: 0, fortress_ok: 0, zfs_ok: 0, btrfs_ok: 0, crc_found: 1, smart_ok: 0, share_open: 3, share_writing: 3, ups_battery: 1, ups_low: 1, flash_backup_ok: 0, flash_backup_old: 0, smart_asleep: 0, smart_disk: 4, smart_disk_short: 2, flash_errors: 0, cert_soon: 2, cfg_plugin_update: 1, cfg_plugin_unfit: 1, vm_paused: 1, stop_open_files: 1, stop_mounts: 1, stop_loops: 1, stop_vm_agent: 1, stop_containers: 0, fortress_ok_stop: 0 };
+  var COUNTED = { array_bad_devices: 1, risky_mount_found: 1, binds_missing: 1, binds_pool: 1, nets_missing: 1, nets_via: 1, ports_clash: 1, imp_ct: 0, imp_vm: 0, imp_parity: 0, timeouts_container: 2, syslog_crashes: 0, io_errors: 0, vms_running: 0, fortress_ok: 0, zfs_ok: 0, btrfs_ok: 0, crc_found: 1, smart_ok: 0, share_open: 3, share_writing: 3, ups_battery: 1, ups_low: 1, flash_backup_ok: 0, flash_backup_old: 0, smart_asleep: 0, smart_disk: 4, smart_disk_short: 2, flash_errors: 0, cert_soon: 2, cfg_plugin_update: 1, cfg_plugin_unfit: 1, cfg_tpl_broken: 1, cfg_tpl_dupe: 1, cfg_tpl_values: 1, vm_paused: 1, stop_open_files: 1, stop_mounts: 1, stop_loops: 1, stop_vm_agent: 1, stop_containers: 0, fortress_ok_stop: 0 };
   function plural(m, key, args){
     if (m == null || typeof m !== 'object' || Array.isArray(m)) return m;
     var n = Number((args || [])[COUNTED[key]]);
@@ -416,6 +421,8 @@
       case 'risky_mount_found':
       case 'binds_missing':
       case 'nets_missing':
+      case 'nets_via':
+      case 'ports_clash':
       case 'stuck_loop_found':
         return '/Docker';
       case 'array_not_started':

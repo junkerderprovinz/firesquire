@@ -13,6 +13,7 @@ FS_POOLS="${FS_POOLS:-/boot/config/pools}"
 FS_PLUGINS="${FS_PLUGINS:-/var/log/plugins}"
 FS_PLUGINS_NEW="${FS_PLUGINS_NEW:-/tmp/plugins}"
 FS_UNRAID_VERSION="${FS_UNRAID_VERSION:-/etc/unraid-version}"
+FS_TEMPLATES="${FS_TEMPLATES:-/boot/config/plugins/dockerMan/templates-user}"
 CONFIG_FOUND=0
 
 # shares prints each share as name, cache setting, pool and whether Unraid
@@ -118,6 +119,50 @@ config_plugins() {
   if [ -n "$unfit" ]; then
     config_warn plugins warn cfg_plugin_unfit "$unfit|$nunfit|$os" "$(plural "$nunfit" 'This plugin is' 'These plugins are') not made for Unraid $os: $unfit. Look for a newer version or a replacement."
   fi
+}
+
+# config_templates looks at the container templates on the flash: one that
+# isn't valid XML, two for the same container name, and settings Docker refuses
+# when the container is set up again (a port that isn't a number, a path that
+# isn't absolute or a network that is gone).
+config_templates() {
+  local f base nets="" broken="" nbroken=0 bad="" nbad=0 names="" dupes ndupes what
+  if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    nets=" $(docker network ls --format '{{.Name}}' 2>/dev/null | tr '\n' ' ') "
+  fi
+  for f in "$FS_TEMPLATES"/my-*.xml; do
+    [ -f "$f" ] || continue
+    base="${f##*/}"
+    if command -v xmllint >/dev/null 2>&1 && ! xmllint --noout "$f" >/dev/null 2>&1; then
+      broken="${broken:+$broken, }$base"; nbroken=$((nbroken + 1))
+      continue
+    fi
+    names="$names$(sed -n 's:.*<Name>\(.*\)</Name>.*:\1:p' "$f" | head -n1)"$'\t'"$base"$'\n'
+    while IFS= read -r what; do
+      bad="${bad:+$bad, }$base ($what)"; nbad=$((nbad + 1))
+    done < <(awk -v nets="$nets" '
+      function attr(a,   v) { if (!match($0, a "=\"[^\"]*\"")) return ""; v = substr($0, RSTART, RLENGTH); sub(/^[^"]*"/, "", v); sub(/"$/, "", v); return v }
+      function body(   v) { if (!match($0, />[^<]*<\//)) return ""; v = substr($0, RSTART + 1, RLENGTH - 3); gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
+      /<Network>/ && nets != "" { n = body(); if (n != "" && n !~ /^(host|bridge|none|container:.*)$/ && index(nets, " " n " ") == 0) print n }
+      /<Config / && attr("Type") == "Port" { v = body(); if (v != "" && (v !~ /^[0-9]+(-[0-9]+)?$/ || v + 0 > 65535)) print attr("Name") }
+      /<Config / && attr("Type") == "Path" { v = body(); if (v != "" && v !~ /^\//) print attr("Name") }' "$f")
+  done
+  dupes="$(printf '%s' "$names" | LC_ALL=C sort -t$'\t' -k1,1 -k2,2 | awk -F'\t' '
+    $1 == "" { next }
+    $1 == last { files = files ", " $2; n++; next }
+    { if (n > 1) out = out (out == "" ? "" : "; ") last " (" files ")"; last = $1; files = $2; n = 1 }
+    END { if (n > 1) out = out (out == "" ? "" : "; ") last " (" files ")"; print out }')"
+  if [ -n "$broken" ]; then
+    config_warn templates warn cfg_tpl_broken "$broken|$nbroken" "$(plural "$nbroken" 'This container template is' 'These container templates are') no valid XML, so Unraid cannot set the container up again from it: $broken."
+  fi
+  if [ -n "$dupes" ]; then
+    ndupes=$(awk -F'; ' '{ print NF }' <<< "$dupes")
+    config_warn templates warn cfg_tpl_dupe "$dupes|$ndupes" "$(plural "$ndupes" 'Two templates are' 'Templates are') named for the same container, so a reinstall may pick the wrong one: $dupes. Delete the one you no longer use."
+  fi
+  if [ -n "$bad" ]; then
+    config_warn templates warn cfg_tpl_values "$bad|$nbad" "$(plural "$nbad" 'A template holds a setting' 'Templates hold settings') Docker refuses when the container is set up again (a port that is no number, a path that is not absolute or a network that is gone): $bad."
+  fi
+  return 0
 }
 
 config_done() {

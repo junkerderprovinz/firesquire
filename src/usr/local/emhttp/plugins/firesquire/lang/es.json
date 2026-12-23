@@ -12,7 +12,7 @@
   "tools_li": [
     "Array iniciado y limpio: todas las asignaciones de dispositivo OK (sin discos desactivados/no válidos/ausentes)",
     "Sin paridad/sincronización/reconstrucción/borrado ni mover en curso",
-    "Ningún contenedor monta un directorio de runtime del host, sin loop de docker.img/libvirt.img atascado, ningún contenedor en una red de Docker que ya no existe",
+    "Ningún contenedor monta un directorio de runtime del host, sin loop de docker.img/libvirt.img atascado, ningún contenedor en una red de Docker que ya no existe, nunca dos contenedores en el mismo puerto del host, ninguna ruta que le falte a un contenedor o una VM",
     "Flash con escritura, espacio libre, fallos recientes, VMs en ejecución, servicios, estado SMART",
     "Apps de tu fortaleza: trabajo que un reinicio interrumpiría, como una copia o una actualización en curso",
     "Pools y dispositivos ZFS, errores de dispositivo btrfs y contadores CRC al alza, cada uno con el puerto del disco",
@@ -38,8 +38,9 @@
   "p_space": "Comprobando espacio libre…",
   "p_vms": "Comprobando VMs…",
   "p_services": "Comprobando servicios principales…",
-  "p_binds": "Comprobando binds de contenedores…",
+  "p_binds": "Comprobando las rutas que usan contenedores y VMs…",
   "p_nets": "Comprobando redes de Docker…",
+  "p_ports": "Comprobando puertos del host…",
   "p_fortress": "Consultando la fortaleza…",
   "p_pools": "Comprobando pools ZFS y btrfs…",
   "p_smart": "Comprobando estado SMART…",
@@ -96,15 +97,28 @@
   "svc_emhttp_ok": "emhttpd (WebGUI) en ejecución.",
   "svc_emhttp_down": "emhttpd (WebGUI) no está en ejecución.",
   "binds_missing": {
-    "one": "Falta un origen de bind de contenedor (no arrancará limpio tras el reinicio):{0}",
-    "other": "Faltan orígenes de bind de contenedor (no arrancarán limpios tras el reinicio):{0}"
+    "one": "Falta una ruta que usa un contenedor o una VM (no arrancará limpio tras el reinicio):{0}",
+    "other": "Faltan rutas que usan contenedores y VMs (no arrancarán limpios tras el reinicio):{0}"
   },
-  "binds_ok": "Todos los orígenes de bind de contenedores bajo /mnt existen.",
+  "binds_pool": {
+    "one": "{2} no está montado, así que falta esta ruta:{0}",
+    "other": "{2} no está montado, así que faltan estas rutas:{0}"
+  },
+  "binds_ok": "Todas las rutas bajo /mnt que usan contenedores y VMs existen.",
   "nets_missing": {
     "one": "Un contenedor usa una red de Docker que ya no existe (no arrancará tras el reinicio):{0}",
     "other": "Hay contenedores que usan redes de Docker que ya no existen (no arrancarán tras el reinicio):{0}"
   },
   "nets_ok": "Todas las redes de Docker que usan los contenedores existen.",
+  "nets_via": {
+    "one": "Un contenedor toma prestada la red de un contenedor que ya no existe o que no arranca al inicio (no arrancará tras el reinicio):{0}",
+    "other": "Hay contenedores que toman prestada la red de contenedores que ya no existen o que no arrancan al inicio (no arrancarán tras el reinicio):{0}"
+  },
+  "ports_clash": {
+    "one": "Dos contenedores quieren el mismo puerto del host, así que uno de ellos no arrancará tras el reinicio:{0}",
+    "other": "Hay contenedores que quieren los mismos puertos del host, así que algunos no arrancarán tras el reinicio:{0}"
+  },
+  "ports_ok": "No hay dos contenedores que quieran el mismo puerto del host.",
   "fortress_busy": "{0} en {1} sigue ocupado con {2} ({3}). Deja que termine antes de reiniciar.",
   "fortress_busy_open": "{0} en {1} sigue ocupado con {2}. Deja que termine antes de reiniciar.",
   "fortress_unanswered": "{0} en {1} no respondió.",
@@ -393,6 +407,18 @@
     "one": "Este plugin no está hecho para Unraid {2}: {0}. Busca una versión más nueva o un sustituto.",
     "other": "Estos plugins no están hechos para Unraid {2}: {0}. Busca una versión más nueva o un sustituto."
   },
+  "cfg_tpl_broken": {
+    "one": "Esta plantilla de contenedor no es un XML válido, así que Unraid no puede volver a crear el contenedor a partir de ella: {0}.",
+    "other": "Estas plantillas de contenedor no son XML válido, así que Unraid no puede volver a crear los contenedores a partir de ellas: {0}."
+  },
+  "cfg_tpl_dupe": {
+    "one": "Dos plantillas llevan el nombre del mismo contenedor, así que una reinstalación puede elegir la equivocada: {0}. Borra la que ya no uses.",
+    "other": "Hay plantillas con el nombre de los mismos contenedores, así que una reinstalación puede elegir la equivocada: {0}. Borra las que ya no uses."
+  },
+  "cfg_tpl_values": {
+    "one": "Una plantilla tiene un ajuste que Docker rechaza al volver a crear el contenedor (un puerto que no es un número, una ruta que no es absoluta o una red que ya no existe): {0}.",
+    "other": "Hay plantillas con ajustes que Docker rechaza al volver a crear los contenedores (un puerto que no es un número, una ruta que no es absoluta o una red que ya no existe): {0}."
+  },
   "cfg_ok": "Nada en los ajustes que mira FireSquire necesita un cambio.",
   "p_impact": "Viendo qué funciona desde cada pool…",
   "imp_title": "Si falta un almacenamiento",
@@ -411,6 +437,7 @@
   "imp_docker": "Docker guarda aquí su almacenamiento, así que todos los contenedores se detienen con él.",
   "imp_libvirt": "libvirt.img está aquí, así que todas las VM se detienen con él.",
   "imp_none": "Nada de lo que funciona ahora se detiene.",
+  "imp_safe": "Aguanta el fallo de un disco ({0})",
   "imp_parity": {
     "one": "Si falla el disco del array, la paridad lo sustituye y nada se detiene.",
     "other": "Si falla uno de los {0} discos del array, la paridad lo sustituye y nada se detiene."
