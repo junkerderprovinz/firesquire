@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.6">
+<!ENTITY version   "1.6.7">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,19 @@
 </ICON>
 
   <CHANGES>
+## 1.6.7
+🎨 **Design**
+- **Built on GlimStone 5.3.4.** The Components card leaves the licences out, and the (i) follows your look, filled or as a ring and in the shape you picked. On a light theme, glyphs keep their accent colour and the marks on the help and donation buttons stand out from their buttons. The About card has new words from your knight.
+
+⚡ **Improved**
+- **Fortress helpers 1.6.0 from ParleyPort.** Your fortress links its members directly over Yggdrasil wherever the network allows, on the project relay too. A router that grants a port for zero seconds no longer keeps a CPU core busy.
+
+🐛 **Fixed**
+- **A fresh install brings its fortress and notification helpers again.** The ParleyPort release they came from is gone, so a new FireSquire came without its Fortress card and its notifications. Servers that already had the helpers kept them.
+
+🌐 **Translations**
+- **The new texts are in all 26 languages.**
+
 ## 1.6.6
 🐛 **Fixed**
 - **A stopped array passes the check.** Nothing on it can be cut short, so it is the safest state to reboot in. An array that is still starting or stopping keeps holding the reboot back. Thanks to [@Squidly271](https://github.com/Squidly271) for [#124](https://github.com/junkerderprovinz/firesquire/issues/124).
