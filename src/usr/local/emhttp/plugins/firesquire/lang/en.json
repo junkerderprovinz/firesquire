@@ -408,16 +408,16 @@
     "other": "These plugins are not made for Unraid {2}: {0}. Look for a newer version or a replacement."
   },
   "cfg_tpl_broken": {
-    "one": "This container template is no valid XML, so Unraid cannot set the container up again from it: {0}.",
-    "other": "These container templates are no valid XML, so Unraid cannot set the containers up again from them: {0}."
+    "one": "This container template isn’t valid XML, so Unraid cannot set the container up again from it: {0}.",
+    "other": "These container templates aren’t valid XML, so Unraid cannot set the containers up again from them: {0}."
   },
   "cfg_tpl_dupe": {
     "one": "Two templates are named for the same container, so a reinstall may pick the wrong one: {0}. Delete the one you no longer use.",
     "other": "Templates are named for the same containers, so a reinstall may pick the wrong one: {0}. Delete the ones you no longer use."
   },
   "cfg_tpl_values": {
-    "one": "A template holds a setting Docker refuses when the container is set up again (a port that is no number, a path that is not absolute or a network that is gone): {0}.",
-    "other": "Templates hold settings Docker refuses when the containers are set up again (a port that is no number, a path that is not absolute or a network that is gone): {0}."
+    "one": "A template holds a setting Docker refuses when the container is set up again (a port that isn’t a number, a path that isn’t absolute or a network that is gone): {0}.",
+    "other": "Templates hold settings Docker refuses when the containers are set up again (a port that isn’t a number, a path that isn’t absolute or a network that is gone): {0}."
   },
   "cfg_ok": "Nothing in the settings FireSquire looks at needs a change.",
   "p_impact": "Mapping what runs from each pool…",

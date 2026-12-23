@@ -153,14 +153,14 @@ config_templates() {
     { if (n > 1) out = out (out == "" ? "" : "; ") last " (" files ")"; last = $1; files = $2; n = 1 }
     END { if (n > 1) out = out (out == "" ? "" : "; ") last " (" files ")"; print out }')"
   if [ -n "$broken" ]; then
-    config_warn templates warn cfg_tpl_broken "$broken|$nbroken" "$(plural "$nbroken" 'This container template is' 'These container templates are') no valid XML, so Unraid cannot set the container up again from it: $broken."
+    config_warn templates warn cfg_tpl_broken "$broken|$nbroken" "$(plural "$nbroken" 'This container template is' 'These container templates are') not valid XML, so Unraid cannot set the container up again from it: $broken."
   fi
   if [ -n "$dupes" ]; then
     ndupes=$(awk -F'; ' '{ print NF }' <<< "$dupes")
     config_warn templates warn cfg_tpl_dupe "$dupes|$ndupes" "$(plural "$ndupes" 'Two templates are' 'Templates are') named for the same container, so a reinstall may pick the wrong one: $dupes. Delete the one you no longer use."
   fi
   if [ -n "$bad" ]; then
-    config_warn templates warn cfg_tpl_values "$bad|$nbad" "$(plural "$nbad" 'A template holds a setting' 'Templates hold settings') Docker refuses when the container is set up again (a port that is no number, a path that is not absolute or a network that is gone): $bad."
+    config_warn templates warn cfg_tpl_values "$bad|$nbad" "$(plural "$nbad" 'A template holds a setting' 'Templates hold settings') Docker refuses when the container is set up again (a port that isn't a number, a path that isn't absolute or a network that is gone): $bad."
   fi
   return 0
 }
