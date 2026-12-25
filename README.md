@@ -69,38 +69,43 @@ The plugin adds a **FireSquire** button next to *Reboot* on the **Main** tab, a 
 
 <p><a id="3-screenshots" href="#3-screenshots"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-screenshots-dark.svg"><img src=".github/assets/sections/3-screenshots.svg" alt="3. Screenshots" width="100%"></picture></a></p>
 
-<p align="center">
-  <img src=".github/assets/screenshots/firesquire-1.png" alt="FireSquire's report window with the verdict Smouldering and five warnings: rising CRC errors on a disk's port, a shutdown time-out that is too short, a file open over SMB, the UPS on battery and a flash backup twelve days old" width="100%">
-  <br><em>The report: one verdict at the top, then every finding on its own card.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-1-light.png" alt="FireSquire&#x27;s report over the Dashboard with the verdict Smouldering and five warnings, followed by the checks that passed" width="100%"></picture></p>
+
+### Smells like smoke? You'll know before you reboot.
+
+You get one verdict and a card for each finding, such as an open file, CRC errors or an old flash backup.
 
 <br>
 
-<p align="center">
-  <img src=".github/assets/screenshots/firesquire-2.png" alt="FireSquire's report with the verdict The roof is on fire: a parity check is running and a ZFS pool is degraded, with Smouldering and All clear groups below" width="100%">
-  <br><em>The roof is on fire: a parity check is still running and a ZFS pool is degraded.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-2-light.png" alt="FireSquire&#x27;s report with the verdict The roof is on fire, a running parity check and a degraded ZFS pool at the top" width="100%"></picture></p>
+
+### Roof on fire? Leave that reboot alone.
+
+A running parity check or a degraded ZFS pool turns the beacon red. The checks that passed are listed below.
 
 <br>
 
-<p align="center">
-  <img src=".github/assets/screenshots/firesquire-3.png" alt="FireSquire stepping in after Reboot was clicked on the Main tab, showing its findings with the question Reboot anyway? and the buttons Cancel, Check again and Reboot anyway" width="100%">
-  <br><em>Click Reboot and FireSquire checks first. What happens next is up to you.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-3.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-3-light.png" alt="FireSquire over the Main tab after a click on Reboot, with its findings and the buttons Cancel, Check again and Reboot anyway" width="100%"></picture></p>
+
+### Clicked Reboot? Hold that thought.
+
+FireSquire checks first and shows what it found, then you decide. When all is clear, the reboot goes straight through.
 
 <br>
 
-<p align="center">
-  <img src=".github/assets/screenshots/firesquire-4.png" alt="Unraid's Dashboard with FireSquire's icon in the server tile, and the Main tab's Array Operation section with the FireSquire button between Reboot and Shutdown" width="100%">
-  <br><em>The FireSquire button next to Reboot on Main, and its icon in the Dashboard's server tile.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-4.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-4-light.png" alt="Unraid&#x27;s Main tab with five disks and the FireSquire button between Reboot and Shutdown" width="100%"></picture></p>
+
+### Right next to Reboot. Hard to miss.
+
+A FireSquire button on the Main tab starts the check with one click.
 
 <br>
 
-<p align="center">
-  <img src=".github/assets/screenshots/firesquire-5.png" alt="FireSquire's settings page with the banner, the pre-reboot check card and its Run pre-reboot check button, and the Version, Help and About cards" width="100%">
-  <br><em>The settings page under User Utilities: what the check covers, the version and where to get help.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-5.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/.github/assets/screenshots/firesquire-5-light.png" alt="FireSquire&#x27;s settings page with the tabs General, Health, Notifications, Fortress and Info, what the check covers and the button to run it" width="100%"></picture></p>
+
+### Nothing to set up. Just run it.
+
+Its page under User Utilities lists what the check covers. You can run it from there whenever you like.
 
 <br>
 
