@@ -70,9 +70,9 @@
     li.appendChild(hide);
     return li;
   }
+  // Url-encoded, since Unraid 7.3's login check stalls a multipart post until it times out.
   function send(fields, state) {
-    var f = new FormData();
-    Object.keys(fields).forEach(function (k) { f.append(k, fields[k]); });
+    var f = new URLSearchParams(fields);
     f.append("csrf_token", window.csrf_token || "");
     fetch(URL, { method: "POST", body: f, credentials: "same-origin" })
       .then(function (r) { return r.json(); })

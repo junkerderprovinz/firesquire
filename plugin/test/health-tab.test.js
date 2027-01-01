@@ -44,7 +44,7 @@ function tab(answers) {
   let pending = null;
   const ctx = {
     window: { fireSquireUI: UI, csrf_token: 'tok' },
-    FormData: class { constructor() { this.d = {}; } append(k, v) { this.d[k] = v; } },
+    URLSearchParams,
     document: { getElementById: (id) => (id === 'fs-health' ? root : null), dispatchEvent() {} }, CustomEvent: class { constructor(t) { this.type = t; } },
     fetch: (url, opts) => { asked.push(url); sent.push({ url, opts: opts || {} }); const a = answers.shift(); return new Promise((res) => { pending = () => res({ json: () => Promise.resolve(a) }); }); },
     Object, Array, String, Promise,
@@ -110,15 +110,15 @@ function tab(answers) {
     note.find('fs-unhide')[0].glyph === 'Eye' && note.find('fs-unhide')[0].textContent === en.cfg_unhide, note && note.textContent);
   lines[1].find('fs-hide')[0].fire('click');
   let post = p.sent[p.sent.length - 1];
-  ok('hiding sends the line\'s key with the form token', /FireSquireHealth\.php$/.test(post.url) && post.opts.method === 'POST' &&
-    post.opts.body.d.do === 'hide' && post.opts.body.d.key === 'cfg_risky:TrialYard:privileged' && post.opts.body.d.csrf_token === 'tok', JSON.stringify(post.opts.body));
+  ok('hiding sends the line\'s key with the form token, url-encoded', post.opts.body instanceof URLSearchParams && /FireSquireHealth\.php$/.test(post.url) && post.opts.method === 'POST' &&
+    post.opts.body.get('do') === 'hide' && post.opts.body.get('key') === 'cfg_risky:TrialYard:privileged' && post.opts.body.get('csrf_token') === 'tok', String(post.opts.body));
   await p.answer();
   advice = p.root.find('fs-card-config')[0];
   ok('the line goes at once and the count follows', !advice.textContent.includes('TrialYard') && advice.find('fs-finding').length === 2 &&
     advice.find('fs-hidden')[0].textContent.startsWith(fill(en.cfg_hidden.other, ['2'])), advice.textContent);
   advice.find('fs-unhide')[0].fire('click');
   post = p.sent[p.sent.length - 1];
-  ok('showing them again asks for every line back', post.opts.method === 'POST' && post.opts.body.d.do === 'show' && post.opts.body.d.csrf_token === 'tok');
+  ok('showing them again asks for every line back', post.opts.method === 'POST' && post.opts.body.get('do') === 'show' && post.opts.body.get('csrf_token') === 'tok');
   await p.answer();
   advice = p.root.find('fs-card-config')[0];
   ok('and every line is back, without the count', advice.find('fs-finding').length === 4 && advice.find('fs-hidden').length === 0);
