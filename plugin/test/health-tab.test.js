@@ -110,7 +110,7 @@ function tab(answers) {
     note.find('fs-unhide')[0].glyph === 'Eye' && note.find('fs-unhide')[0].textContent === en.cfg_unhide, note && note.textContent);
   lines[1].find('fs-hide')[0].fire('click');
   let post = p.sent[p.sent.length - 1];
-  ok('hiding sends the line\'s key with the form token, url-encoded', post.opts.body instanceof URLSearchParams && /FireSquireHealth\.php$/.test(post.url) && post.opts.method === 'POST' &&
+  ok('hiding sends the line\'s key with the form token, URL-encoded', post.opts.body instanceof URLSearchParams && /FireSquireHealth\.php$/.test(post.url) && post.opts.method === 'POST' &&
     post.opts.body.get('do') === 'hide' && post.opts.body.get('key') === 'cfg_risky:TrialYard:privileged' && post.opts.body.get('csrf_token') === 'tok', String(post.opts.body));
   await p.answer();
   advice = p.root.find('fs-card-config')[0];

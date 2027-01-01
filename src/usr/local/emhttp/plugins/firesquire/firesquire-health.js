@@ -70,7 +70,7 @@
     li.appendChild(hide);
     return li;
   }
-  // Url-encoded, since Unraid 7.3's login check stalls a multipart post until it times out.
+  // Unraid's webGUI never answers a multipart POST, so the body goes URL-encoded.
   function send(fields, state) {
     var f = new URLSearchParams(fields);
     f.append("csrf_token", window.csrf_token || "");
