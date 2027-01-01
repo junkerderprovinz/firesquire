@@ -6,7 +6,7 @@
   "v_NO-GO": "Il y a le feu",
   "tier_info": "Info",
   "err": "Impossible d'exécuter le moteur de vérification.",
-  "err_hint": "Réessaie dans un instant. Si ça échoue encore, le syslog dira peut-être pourquoi.",
+  "err_hint": "Réessayez dans un instant. Si ça échoue encore, le syslog dira peut-être pourquoi.",
   "tools_lead": "FireSquire vérifie si votre serveur redémarrera proprement avant que vous ne redémarriez, et rend un verdict unique (Tout va bien / Ça couve / Il y a le feu) accompagné des constats exacts. C'est un simple avis : il lit l'hôte et rapporte. Sur la clé flash, il écrit un fichier de test vide pour vérifier que /boot est accessible en écriture, et le supprime aussitôt. Il y garde aussi le compteur d'erreurs CRC et les valeurs SMART de chaque disque, pour voir quand l'un d'eux augmente, ainsi que les voyants de l'onglet Santé des 30 derniers jours.",
   "tools_intro": "Il recherche les pièges du redémarrage détectables depuis le système en fonctionnement :",
   "tools_li": [
@@ -14,7 +14,7 @@
     "Aucune parité/synchronisation/reconstruction/effacement ni mover en cours",
     "Aucun conteneur ne monte un répertoire d’exécution de l’hôte, aucune boucle docker.img/libvirt.img bloquée, aucun conteneur sur un réseau Docker disparu, jamais deux conteneurs sur le même port de l’hôte, aucun chemin manquant pour un conteneur ou une VM",
     "Flash accessible en écriture, espace libre, plantages récents, VM en cours d'exécution, services, état SMART",
-    "Apps de ta forteresse : tâches qu’un redémarrage interromprait, comme une sauvegarde ou une mise à jour en cours",
+    "Apps de votre forteresse : tâches qu’un redémarrage interromprait, comme une sauvegarde ou une mise à jour en cours",
     "Pools et périphériques ZFS, erreurs de périphérique btrfs et compteurs CRC en hausse, chacun avec le port du disque",
     "Délais d’arrêt, dernier arrêt non propre, fichiers ouverts via SMB et NFS, onduleur et âge de la sauvegarde de la clé flash"
   ],
@@ -24,7 +24,7 @@
   "tools_g_ops": "Opérations en cours",
   "tools_g_containers": "Conteneurs et images",
   "tools_g_host": "Flash, espace et services",
-  "tools_g_fortress": "Ta forteresse",
+  "tools_g_fortress": "Votre forteresse",
   "tools_g_health": "Santé des disques",
   "tools_note": "Simple avis, hormis un test d'écriture et les compteurs CRC, valeurs SMART et voyants Santé sur la clé flash",
   "goto": "Aller à la source",
@@ -119,22 +119,22 @@
     "other": "Des conteneurs veulent les mêmes ports de l’hôte, donc certains d’entre eux ne démarreront pas après le redémarrage :{0}"
   },
   "ports_ok": "Aucun port de l’hôte n’est demandé par deux conteneurs.",
-  "fortress_busy": "{0} sur {1} est encore occupé par {2} ({3}). Laisse-le terminer avant de redémarrer.",
-  "fortress_busy_open": "{0} sur {1} est encore occupé par {2}. Laisse-le terminer avant de redémarrer.",
+  "fortress_busy": "{0} sur {1} est encore occupé par {2} ({3}). Laissez-le terminer avant de redémarrer.",
+  "fortress_busy_open": "{0} sur {1} est encore occupé par {2}. Laissez-le terminer avant de redémarrer.",
   "fortress_unanswered": "{0} sur {1} n’a pas répondu.",
   "fortress_ok": {
-    "one": "{0} app de ta forteresse a répondu. Elle n’a pas de tâche qu’un redémarrage interromprait.",
-    "other": "{0} apps de ta forteresse ont répondu. Aucune n’a de tâche qu’un redémarrage interromprait."
+    "one": "{0} app de votre forteresse a répondu. Elle n’a pas de tâche qu’un redémarrage interromprait.",
+    "other": "{0} apps de votre forteresse ont répondu. Aucune n’a de tâche qu’un redémarrage interromprait."
   },
-  "fortress_alone": "Aucune autre app de ta forteresse n’est joignable pour le moment.",
+  "fortress_alone": "Aucune autre app de votre forteresse n’est joignable pour le moment.",
   "fortress_skip": "FireSquire n’a pas pu joindre la forteresse et a ignoré ses apps.",
   "fortress_ok_stop": {
-    "one": "{0} app de ta forteresse a répondu. Elle n’a pas de tâche que l’arrêt de l’array interromprait.",
-    "other": "{0} apps de ta forteresse ont répondu. Aucune n’a de tâche que l’arrêt de l’array interromprait."
+    "one": "{0} app de votre forteresse a répondu. Elle n’a pas de tâche que l’arrêt de l’array interromprait.",
+    "other": "{0} apps de votre forteresse ont répondu. Aucune n’a de tâche que l’arrêt de l’array interromprait."
   },
-  "fortress_busy_stop": "{0} sur {1} est encore occupé par {2} ({3}). Laisse-le terminer avant d’arrêter l’array.",
-  "fortress_busy_open_stop": "{0} sur {1} est encore occupé par {2}. Laisse-le terminer avant d’arrêter l’array.",
-  "zfs_degraded": "Le pool ZFS {0} est {1}. Règle ça avant de redémarrer.",
+  "fortress_busy_stop": "{0} sur {1} est encore occupé par {2} ({3}). Laissez-le terminer avant d’arrêter l’array.",
+  "fortress_busy_open_stop": "{0} sur {1} est encore occupé par {2}. Laissez-le terminer avant d’arrêter l’array.",
+  "zfs_degraded": "Le pool ZFS {0} est {1}. Réglez ça avant de redémarrer.",
   "zfs_dev_errors": "Pool ZFS {0} : {1} a {2} erreurs de lecture, {3} d’écriture et {4} de somme de contrôle.",
   "zfs_dev_state": "Pool ZFS {0} : {1} est {2}.",
   "zfs_ok": {
@@ -147,11 +147,11 @@
     "other": "{0} systèmes de fichiers btrfs sans erreur de périphérique."
   },
   "crc_found": {
-    "one": "{0} a {1} erreur CRC. Cela vient en général du câble ou du port. FireSquire retient le compteur et te prévient à nouveau s’il augmente.",
-    "other": "{0} a {1} erreurs CRC. Cela vient en général du câble ou du port. FireSquire retient le compteur et te prévient à nouveau s’il augmente."
+    "one": "{0} a {1} erreur CRC. Cela vient en général du câble ou du port. FireSquire retient le compteur et vous prévient à nouveau s’il augmente.",
+    "other": "{0} a {1} erreurs CRC. Cela vient en général du câble ou du port. FireSquire retient le compteur et vous prévient à nouveau s’il augmente."
   },
-  "crc_rose": "Les erreurs CRC sur {0} sont passées de {1} à {2} depuis la dernière vérification. Vérifie ou remplace le câble sur ce port.",
-  "scrutiny_link": "Une appli d’historique SMART tourne sur ce serveur. Ouvre-la pour voir depuis quand les compteurs augmentent.",
+  "crc_rose": "Les erreurs CRC sur {0} sont passées de {1} à {2} depuis la dernière vérification. Vérifiez ou remplacez le câble sur ce port.",
+  "scrutiny_link": "Une appli d’historique SMART tourne sur ce serveur. Ouvrez-la pour voir depuis quand les compteurs augmentent.",
   "scrutiny_tip": "Astuce : une appli d’historique SMART des Community Apps montre depuis quand un compteur augmente.",
   "smart_failing": "État SMART DÉFAILLANT sur :{0}. À examiner avant de redémarrer.",
   "smart_ok": {
@@ -184,16 +184,16 @@
   "comp_title": "Composants",
   "comp_design": "Le système de design sur lequel repose l'interface.",
   "comp_helpers": "Les assistants de la forteresse et des notifications que FireSquire apporte avec lui.",
-  "comp_yggdrasil": "Le maillage qui relie les appareils directement partout où le réseau le permet, via le relais du projet ou le tien.",
+  "comp_yggdrasil": "Le maillage qui relie les appareils directement partout où le réseau le permet, via le relais du projet ou le vôtre.",
   "comp_age": "Le chiffrement qui scelle les appels pour l’appareil auquel ils sont destinés, avec des clés post-quantiques.",
   "help_title": "Aide",
-  "help_body": "Un problème, une envie ou une idée ? N’hésite pas à ouvrir une issue sur GitHub, ou à passer dire bonjour sur Discord.",
+  "help_body": "Un problème, une envie ou une idée ? N’hésitez pas à ouvrir une issue sur GitHub, ou à passer dire bonjour sur Discord.",
   "about_title": "À propos",
   "t_general": "Général",
   "t_fortress": "Forteresse",
   "t_info": "Infos",
   "about_body": "Je forge FireSquire tout seul, sur mon temps libre, à un bureau qui a connu de meilleurs châteaux. Je suis un simple chevalier sans trésor bien rempli, et mes applis ne me rapportent pas une seule pièce. Chaque ligne de code, chaque traduction et chaque bug corrigé sort de mes heures libres.",
-  "about_coin": "Si FireSquire te rend de bons services, lance une pièce à ton chevalier. Ça m'aide vraiment, ça garde le feu de la forge allumé et ça paie le café ou le cola. Selon l'humeur.",
+  "about_coin": "Si FireSquire vous rend de bons services, lancez une pièce à votre chevalier. Ça m'aide vraiment, ça garde le feu de la forge allumé et ça paie le café ou le cola. Selon l'humeur.",
   "give_crypto": "Crypto",
   "give_close": "Fermer",
   "paypal_often": "À quelle fréquence",
@@ -216,7 +216,7 @@
   "n_hub_title_go": "{0} : de nouveau {1}",
   "n_body_go": "Rien dans la dernière vérification ne s’oppose à un redémarrage.",
   "n_test_title": "Test FireSquire",
-  "n_test_body": "Si tu lis ceci, les messages de FireSquire t’arrivent bien.",
+  "n_test_body": "Si vous lisez ceci, les messages de FireSquire vous arrivent bien.",
   "n_card": "Notifications",
   "n_lead": "FireSquire envoie son verdict quand une vérification se termine en « Ça couve » ou « Il y a le feu », puis une fois encore quand tout repasse à « Tout va bien ». Une vérification sans constat n’envoie rien.",
   "nc_add": "Ajouter un canal",
@@ -302,7 +302,7 @@
   "nc_empty": "Aucun canal pour l'instant. Ajoutez-en un, et les messages vous joindront où que vous soyez.",
   "nc_headers": "En-têtes",
   "nc_headers_hint": "Un par ligne, sous la forme Nom : valeur.",
-  "n_hub_on": "TollRoll, dans ta forteresse, envoie les messages de FireSquire avec ses propres canaux et ses heures de calme. Les canaux ci-dessous prennent le relais quand TollRoll n’accepte pas un message.",
+  "n_hub_on": "TollRoll, dans votre forteresse, envoie les messages de FireSquire avec ses propres canaux et ses heures de calme. Les canaux ci-dessous prennent le relais quand TollRoll n’accepte pas un message.",
   "n_nohelper": "L’outil de notification n’est pas encore installé, donc FireSquire ne peut rien envoyer pour l’instant.",
   "n_sent_hub": "TollRoll a accepté le test et l’envoie par ses canaux.",
   "n_hub_skipped": "TollRoll n’a pas accepté le test, il est donc parti directement vers ce canal.",
@@ -316,7 +316,7 @@
   "n_sched_saved": "Planification enregistrée.",
   "p_timeouts": "Vérification des délais d’arrêt…",
   "timeouts_ok": "Le délai d’arrêt d’Unraid de {0} s couvre les conteneurs et les VM ({1} s).",
-  "timeouts_short": "Unraid attend {0} s pour un arrêt propre, mais les conteneurs ({1} s) et les VM ({2} s) peuvent prendre {3} s ensemble. Augmente le délai d’arrêt dans les réglages des disques.",
+  "timeouts_short": "Unraid attend {0} s pour un arrêt propre, mais les conteneurs ({1} s) et les VM ({2} s) peuvent prendre {3} s ensemble. Augmentez le délai d’arrêt dans les réglages des disques.",
   "timeouts_container": {
     "one": "Ce conteneur demande plus de temps pour s’arrêter qu’Unraid ne lui en donne ({1} s dans les réglages Docker) : {0}",
     "other": "Ces conteneurs demandent plus de temps pour s’arrêter qu’Unraid ne leur en donne ({1} s dans les réglages Docker) : {0}"
@@ -348,10 +348,10 @@
     "other": "La dernière sauvegarde de la clé flash ({1}) date de {0} jours."
   },
   "flash_backup_old": {
-    "one": "La dernière sauvegarde de la clé flash ({1}) date de {0} jour. Sauvegarde la clé flash avant de redémarrer.",
-    "other": "La dernière sauvegarde de la clé flash ({1}) date de {0} jours. Sauvegarde la clé flash avant de redémarrer."
+    "one": "La dernière sauvegarde de la clé flash ({1}) date de {0} jour. Sauvegardez la clé flash avant de redémarrer.",
+    "other": "La dernière sauvegarde de la clé flash ({1}) date de {0} jours. Sauvegardez la clé flash avant de redémarrer."
   },
-  "flash_backup_none": "FireSquire ne connaît aucune sauvegarde de la clé flash. BombVault dans ta forteresse ou Unraid Connect peut en tenir une.",
+  "flash_backup_none": "FireSquire ne connaît aucune sauvegarde de la clé flash. BombVault dans votre forteresse ou Unraid Connect peut en tenir une.",
   "flash_backup_none_connect": "FireSquire ne connaît aucune sauvegarde de la clé flash. Unraid Connect peut en tenir une.",
   "tools_g_shutdown": "Prêt à s’arrêter",
   "g_ask_reboot": "Redémarrer quand même ?",
@@ -359,7 +359,7 @@
   "g_reboot": "Redémarrer quand même",
   "g_shutdown": "Éteindre quand même",
   "g_cancel": "Annuler",
-  "flash_probe_left": "FireSquire n’a pas pu supprimer son fichier de test {0} sur la clé flash. Supprime-le toi-même, s’il te plaît.",
+  "flash_probe_left": "FireSquire n’a pas pu supprimer son fichier de test {0} sur la clé flash. Supprimez-le vous-même, s’il vous plaît.",
   "smart_disk": {
     "one": "{0} : {1} °C, {2} secteurs réalloués et {3} en attente, {4} heure de fonctionnement.",
     "other": "{0} : {1} °C, {2} secteurs réalloués et {3} en attente, {4} heures de fonctionnement."
@@ -368,54 +368,54 @@
     "one": "{0} : {1} °C, {2} heure de fonctionnement.",
     "other": "{0} : {1} °C, {2} heures de fonctionnement."
   },
-  "smart_realloc_rose": "Les secteurs réalloués sur {0} sont passés de {1} à {2} le {3}. Le disque remplace des zones usées, alors garde un œil dessus et prépare une sauvegarde.",
-  "smart_pending_rose": "Les secteurs en attente sur {0} sont passés de {1} à {2} le {3}. Certaines zones n’ont pas pu être lues, alors vérifie que ta sauvegarde est à jour.",
-  "smart_temp_rose": "{0} tourne à {1} °C, bien au-dessus de ses {2} °C habituels. Vérifie les ventilateurs et la circulation d’air.",
+  "smart_realloc_rose": "Les secteurs réalloués sur {0} sont passés de {1} à {2} le {3}. Le disque remplace des zones usées, alors gardez un œil dessus et préparez une sauvegarde.",
+  "smart_pending_rose": "Les secteurs en attente sur {0} sont passés de {1} à {2} le {3}. Certaines zones n’ont pas pu être lues, alors vérifiez que votre sauvegarde est à jour.",
+  "smart_temp_rose": "{0} tourne à {1} °C, bien au-dessus de ses {2} °C habituels. Vérifiez les ventilateurs et la circulation d’air.",
   "smart_asleep": {
     "one": "{0} disque était en veille et FireSquire l’a laissé tranquille.",
     "other": "{0} disques étaient en veille et FireSquire les a laissés tranquilles."
   },
   "flash_errors": {
-    "one": "La clé flash a {0} ligne d’erreur de lecture dans le syslog depuis le démarrage. Dernière : {1}. Unraid démarre sur cette clé, alors sauvegarde-la avant de redémarrer.",
-    "other": "La clé flash a {0} lignes d’erreur de lecture dans le syslog depuis le démarrage. Dernière : {1}. Unraid démarre sur cette clé, alors sauvegarde-la avant de redémarrer."
+    "one": "La clé flash a {0} ligne d’erreur de lecture dans le syslog depuis le démarrage. Dernière : {1}. Unraid démarre sur cette clé, alors sauvegardez-la avant de redémarrer.",
+    "other": "La clé flash a {0} lignes d’erreur de lecture dans le syslog depuis le démarrage. Dernière : {1}. Unraid démarre sur cette clé, alors sauvegardez-la avant de redémarrer."
   },
   "flash_errors_ok": "Aucune erreur de lecture de la clé flash dans le syslog depuis le démarrage.",
-  "flash_space_low": "Il ne reste que {0} GB libres sur la clé flash, et la prochaine mise à jour d’Unraid demande environ {1} GB. Commence par effacer les anciens diagnostics dans /boot/logs.",
+  "flash_space_low": "Il ne reste que {0} GB libres sur la clé flash, et la prochaine mise à jour d’Unraid demande environ {1} GB. Commencez par effacer les anciens diagnostics dans /boot/logs.",
   "flash_space_ok": "{0} GB libres sur la clé flash.",
   "cert_expired": "Le certificat d’Unraid {0} a expiré le {1}. Les navigateurs mettent en garde contre la WebGUI jusqu’à son renouvellement dans Réglages, Management Access.",
   "cert_soon": {
-    "one": "Le certificat d’Unraid {0} expire le {1}, dans {2} jour. Unraid le renouvelle tout seul, donc le renouvellement a peut-être échoué : regarde dans Réglages, Management Access.",
-    "other": "Le certificat d’Unraid {0} expire le {1}, dans {2} jours. Unraid le renouvelle tout seul, donc le renouvellement a peut-être échoué : regarde dans Réglages, Management Access."
+    "one": "Le certificat d’Unraid {0} expire le {1}, dans {2} jour. Unraid le renouvelle tout seul, donc le renouvellement a peut-être échoué : regardez dans Réglages, Management Access.",
+    "other": "Le certificat d’Unraid {0} expire le {1}, dans {2} jours. Unraid le renouvelle tout seul, donc le renouvellement a peut-être échoué : regardez dans Réglages, Management Access."
   },
   "cert_ok": "Le certificat d’Unraid {0} est valable jusqu’au {1}.",
-  "timeout_suggest": "Le dernier arrêt a atteint son délai de {0} s. Les VM et les conteneurs ont besoin d’environ {1} s pour s’arrêter, alors règle le délai d’arrêt sur {2} s dans les réglages des disques.",
-  "shutdown_held": "Le dernier arrêt a atteint son délai de {0} s alors que les VM et les conteneurs étaient déjà arrêtés, parce que quelque chose occupait encore {1}. Ferme ce qui tourne là avant de redémarrer.",
+  "timeout_suggest": "Le dernier arrêt a atteint son délai de {0} s. Les VM et les conteneurs ont besoin d’environ {1} s pour s’arrêter, alors réglez le délai d’arrêt sur {2} s dans les réglages des disques.",
+  "shutdown_held": "Le dernier arrêt a atteint son délai de {0} s alors que les VM et les conteneurs étaient déjà arrêtés, parce que quelque chose occupait encore {1}. Fermez ce qui tourne là avant de redémarrer.",
   "timeout_raised": "Le dernier arrêt a atteint son délai de {0} s. Le délai est maintenant de {1} s, assez pour ce que les VM et les conteneurs ont pris cette fois-là.",
-  "unclean_suggest": "Le dernier arrêt n’a pas été propre, donc le prochain démarrage de l’array lancera un contrôle de parité. Les conteneurs peuvent mettre {0} s et les VM {1} s pour s’arrêter : règle le délai d’arrêt sur {2} s dans les réglages des disques.",
-  "cfg_cache_only_array": "Le partage {0} est censé vivre uniquement sur son pool, mais il a des fichiers sur {1}. Le mover les laisse là, alors déplace-les à la main ou règle le partage pour qu’il les déplace vers le pool.",
-  "cfg_on_array": "Le partage {0} contient {1}, mais son réglage ({2}) place les fichiers sur l’array, où les conteneurs et les VM tournent lentement et empêchent les disques de dormir. Garde-le sur un pool.",
-  "cfg_pool_missing": "Le partage {0} utilise le pool {1}, qui n’existe pas sur ce serveur. Choisis l’un de tes pools dans les réglages du partage.",
+  "unclean_suggest": "Le dernier arrêt n’a pas été propre, donc le prochain démarrage de l’array lancera un contrôle de parité. Les conteneurs peuvent mettre {0} s et les VM {1} s pour s’arrêter : réglez le délai d’arrêt sur {2} s dans les réglages des disques.",
+  "cfg_cache_only_array": "Le partage {0} est censé vivre uniquement sur son pool, mais il a des fichiers sur {1}. Le mover les laisse là, alors déplacez-les à la main ou réglez le partage pour qu’il les déplace vers le pool.",
+  "cfg_on_array": "Le partage {0} contient {1}, mais son réglage ({2}) place les fichiers sur l’array, où les conteneurs et les VM tournent lentement et empêchent les disques de dormir. Gardez-le sur un pool.",
+  "cfg_pool_missing": "Le partage {0} utilise le pool {1}, qui n’existe pas sur ce serveur. Choisissez l’un de vos pools dans les réglages du partage.",
   "cfg_plugin_update": {
-    "one": "Une mise à jour attend ce plugin : {0}. Installe-la dans l’onglet Plugins.",
-    "other": "Des mises à jour attendent ces plugins : {0}. Installe-les dans l’onglet Plugins."
+    "one": "Une mise à jour attend ce plugin : {0}. Installez-la dans l’onglet Plugins.",
+    "other": "Des mises à jour attendent ces plugins : {0}. Installez-les dans l’onglet Plugins."
   },
   "cfg_plugin_unfit": {
-    "one": "Ce plugin n’est pas fait pour Unraid {2} : {0}. Cherche une version plus récente ou un remplaçant.",
-    "other": "Ces plugins ne sont pas faits pour Unraid {2} : {0}. Cherche une version plus récente ou un remplaçant."
+    "one": "Ce plugin n’est pas fait pour Unraid {2} : {0}. Cherchez une version plus récente ou un remplaçant.",
+    "other": "Ces plugins ne sont pas faits pour Unraid {2} : {0}. Cherchez une version plus récente ou un remplaçant."
   },
   "cfg_tpl_broken": {
     "one": "Ce modèle de conteneur n’est pas un XML valide, donc Unraid ne peut pas recréer le conteneur à partir de lui : {0}.",
     "other": "Ces modèles de conteneur ne sont pas des XML valides, donc Unraid ne peut pas recréer les conteneurs à partir d’eux : {0}."
   },
   "cfg_tpl_dupe": {
-    "one": "Deux modèles portent le nom du même conteneur, donc une réinstallation risque de prendre le mauvais : {0}. Supprime celui que tu n’utilises plus.",
-    "other": "Des modèles portent le nom des mêmes conteneurs, donc une réinstallation risque de prendre le mauvais : {0}. Supprime ceux que tu n’utilises plus."
+    "one": "Deux modèles portent le nom du même conteneur, donc une réinstallation risque de prendre le mauvais : {0}. Supprimez celui que vous n’utilisez plus.",
+    "other": "Des modèles portent le nom des mêmes conteneurs, donc une réinstallation risque de prendre le mauvais : {0}. Supprimez ceux que vous n’utilisez plus."
   },
   "cfg_tpl_values": {
     "one": "Un modèle contient un réglage que Docker refuse quand le conteneur est recréé (un port qui n’est pas un nombre, un chemin qui n’est pas absolu ou un réseau disparu) : {0}.",
     "other": "Des modèles contiennent des réglages que Docker refuse quand les conteneurs sont recréés (un port qui n’est pas un nombre, un chemin qui n’est pas absolu ou un réseau disparu) : {0}."
   },
-  "cfg_risky": "{0} peut faire bien plus qu’un conteneur d’habitude : {1}. Beaucoup d’apps en ont besoin, alors masque la ligne si tu lui fais confiance.",
+  "cfg_risky": "{0} peut faire bien plus qu’un conteneur d’habitude : {1}. Beaucoup d’apps en ont besoin, alors masquez la ligne si vous lui faites confiance.",
   "risk_privileged": "il tourne en mode privilégié",
   "risk_docker": "il peut piloter Docker et donc tous les autres conteneurs",
   "risk_pid": "il voit tous les processus du serveur",
@@ -475,15 +475,15 @@
   "fortress_app_failed": "{0} sur {1} signale un échec.",
   "t_health": "Santé",
   "h_title": "L’état du serveur",
-  "h_lead": "Chaque vérification, planifiée ou avant un redémarrage, allume un voyant pour chaque partie du serveur. Ouvre une partie pour voir ce qui se cache derrière son voyant.",
+  "h_lead": "Chaque vérification, planifiée ou avant un redémarrage, allume un voyant pour chaque partie du serveur. Ouvrez une partie pour voir ce qui se cache derrière son voyant.",
   "h_checked": "Dernière vérification : {0}",
   "h_never": "Pas vérifié depuis le démarrage du serveur.",
   "h_check": "Vérifier maintenant",
   "h_checking": "Vérification…",
-  "h_failed": "La vérification n’a pas pu se lancer. Réessaie dans un instant.",
+  "h_failed": "La vérification n’a pas pu se lancer. Réessayez dans un instant.",
   "h_light_green": "En bonne santé",
   "h_light_yellow": "À regarder",
-  "h_light_red": "A besoin de toi",
+  "h_light_red": "A besoin de vous",
   "h_light_grey": "Rien à vérifier",
   "h_days": "Les 30 derniers jours",
   "h_day": "{0} : {1}",
@@ -495,17 +495,17 @@
   "p_ops": "Vérification des tâches en cours…",
   "p_open": "Recherche des fichiers ouverts…",
   "stop_open_files": {
-    "one": "Ce processus garde des fichiers ouverts dans l’array, qui ne peut donc pas être démonté : {0}. Ferme-le d’abord.",
-    "other": "Ces processus gardent des fichiers ouverts dans l’array, qui ne peut donc pas être démonté : {0}. Ferme-les d’abord."
+    "one": "Ce processus garde des fichiers ouverts dans l’array, qui ne peut donc pas être démonté : {0}. Fermez-le d’abord.",
+    "other": "Ces processus gardent des fichiers ouverts dans l’array, qui ne peut donc pas être démonté : {0}. Fermez-les d’abord."
   },
   "stop_open_ok": "Aucun processus hors des conteneurs et des VM n’a de fichiers ouverts dans l’array.",
   "stop_mounts": {
-    "one": "Ce montage se trouve dans l’array et l’empêche d’être démonté : {0}. Démonte-le d’abord.",
-    "other": "Ces montages se trouvent dans l’array et l’empêchent d’être démonté : {0}. Démonte-les d’abord."
+    "one": "Ce montage se trouve dans l’array et l’empêche d’être démonté : {0}. Démontez-le d’abord.",
+    "other": "Ces montages se trouvent dans l’array et l’empêchent d’être démonté : {0}. Démontez-les d’abord."
   },
   "stop_loops": {
-    "one": "Ce fichier image est rattaché depuis l’array et l’empêche d’être démonté : {0}. Détache-le d’abord.",
-    "other": "Ces fichiers image sont rattachés depuis l’array et l’empêchent d’être démonté : {0}. Détache-les d’abord."
+    "one": "Ce fichier image est rattaché depuis l’array et l’empêche d’être démonté : {0}. Détachez-le d’abord.",
+    "other": "Ces fichiers image sont rattachés depuis l’array et l’empêchent d’être démonté : {0}. Détachez-les d’abord."
   },
   "stop_mounts_ok": "Rien n’est monté dans l’array.",
   "stop_vm_agent": {

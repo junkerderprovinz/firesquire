@@ -37,10 +37,11 @@
 - **Settings worth a look names containers that may do much more than a container usually can.** That means privileged containers, containers with access to Docker itself, containers that see every process on the server and containers with extra rights that reach into the host, such as SYS_ADMIN. Many apps need these rights, so each line has a button that hides it, and the line comes back once the container's rights change. No light changes and no notification goes out. Thanks to [@Revan335](https://github.com/Revan335) for pointing at [unraid-cve-lens](https://github.com/luuvasara/unraid-cve-lens) in [shiplog#185](https://github.com/junkerderprovinz/shiplog/issues/185), where the idea comes from.
 
 🎨 **Design**
-- **Built on GlimStone 5.5.2.** The coffee, PayPal and crypto windows go straight from their band to the giving, since the ask already stands on the About card. On the Components card, every (i) names the part first.
+- **Built on GlimStone 5.5.3.** The coffee, PayPal and crypto windows go straight from their band to the giving, since the ask already stands on the About card. On the Components card, every (i) names the part first.
 
 🌐 **Translations**
 - **The new texts are in all 26 languages.**
+- **Czech, French, Greek, Hebrew, Russian and Ukrainian each keep to one form of address.** Some of their texts spoke to you politely and others casually. They match the GlimStone parts on the same page.
 
 ## 1.6.8
 ✨ **Added**
