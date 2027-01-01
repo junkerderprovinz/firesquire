@@ -21,12 +21,12 @@ class N {
 
 const coins = info.slice(info.indexOf('  var BTC = '), info.indexOf('  ];', info.indexOf('  var COINS = ')) + 4);
 const el = (t, c, x) => new N(t, c, x);
-const UI = { button: (cls, glyph, label) => { const b = new N('button', cls); b.appendChild(new N('span', 'fs-btn-l', label)); return b; } };
 const body = new N('div');
-const giveWindow = (o) => o.build(body, new N('div'));
-new Function('el', 'UI', 't', 'giveWindow', 'coinMark', 'qrLib', 'shake', 'copyText',
+const UI = { button: (cls, glyph, label) => { const b = new N('button', cls); b.appendChild(new N('span', 'fs-btn-l', label)); return b; },
+  openWindow: (o) => o.build(body, new N('div')) };
+new Function('el', 'UI', 't', 'coinMark', 'qrLib', 'shake', 'copyText',
   coins + '\n' + grabFn(info, 'button') + '\n' + grabFn(info, 'openCrypto') + '\nopenCrypto(null);')(
-  el, UI, (k) => k, giveWindow, () => new N('svg'), () => new Promise(() => {}), () => {}, () => Promise.resolve());
+  el, UI, (k) => k, () => new N('svg'), () => new Promise(() => {}), () => {}, () => Promise.resolve());
 
 const tiles = body.all().filter((n) => n.cls.has('fs-coin'));
 const label = (sym) => tiles.find((b) => b.kids.some((k) => k.cls.has('fs-coin-tick') && k.textContent === sym)).getAttribute('aria-label');

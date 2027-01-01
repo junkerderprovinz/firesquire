@@ -63,7 +63,7 @@
     { id: "xrp", symbol: "XRP", name: "XRP", tile: ["#23292f", "#ffffff"], rest: "var(--fs-coin-xrp)", networks: [{ id: "xrpl", name: "XRP Ledger", address: XRP, note: "crypto_notag" }] }
   ];
 
-  var GLS_VER = "5.3.5";
+  var GLS_VER = "5.5.1";
   var GLS_REPO = "https://github.com/junkerderprovinz/glimstone";
   var RELEASES_API = "https://api.github.com/repos/junkerderprovinz/firesquire/releases";
   var PARLEYPORT_REPO = "https://github.com/junkerderprovinz/parleyport";
@@ -527,21 +527,9 @@
   new MutationObserver(paint).observe(html, { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("storage", function (e) { if (!e.key || /^tt\./.test(e.key)) paint(); });
 
-  /* A give window opens with the appeal and the sentence naming who takes the
-     payment, then its own content. */
-  function giveWindow(o) {
-    var build = o.build;
-    o.build = function (body, win) {
-      body.appendChild(el("p", "fs-win-text", t("give_appeal")));
-      body.appendChild(el("p", "fs-win-text fs-win-sub", o.intro));
-      return build(body, win);
-    };
-    UI.openWindow(o);
-  }
-
   function openCoffee(opener) {
-    giveWindow({
-      cls: "fs-win-coffee", title: "Buy Me a Coffee", intro: t("coffee_intro"), opener: opener,
+    UI.openWindow({
+      cls: "fs-win-coffee", title: "Buy Me a Coffee", opener: opener,
       build: function (body) {
         var frame = el("div", "fs-frame"), f = el("iframe");
         f.src = COFFEE_WIDGET;
@@ -636,8 +624,8 @@
   function openPaypal(opener) {
     var freq = "once", preset = DEFAULT_AMOUNT, typed = "", buttons = null, run = 0;
     function amount() { return typed === "" ? preset : parseAmount(typed); }
-    giveWindow({
-      cls: "fs-win-paypal", title: "PayPal", intro: t("paypal_intro"), opener: opener,
+    UI.openWindow({
+      cls: "fs-win-paypal", title: "PayPal", opener: opener,
       onClose: function () { run++; if (buttons) buttons.close().catch(function () {}); },
       build: function (body) {
         var often = selector(t("paypal_often"), [["once", t("paypal_once")], ["month", t("paypal_monthly")], ["year", t("paypal_yearly")]], function (id) {
@@ -814,8 +802,8 @@
 
   function openCrypto(opener) {
     var coin = COINS[0], net = coin.networks[0], copiedTimer = 0;
-    giveWindow({
-      cls: "fs-win-crypto", title: t("crypto_title"), intro: t("crypto_intro"), opener: opener,
+    UI.openWindow({
+      cls: "fs-win-crypto", title: t("crypto_title"), opener: opener,
       onClose: function () { clearTimeout(copiedTimer); },
       build: function (body, win) {
         var well = el("div", "fs-crypto");

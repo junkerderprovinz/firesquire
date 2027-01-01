@@ -223,7 +223,6 @@ html.tt-popups-on .fs-scrim { -webkit-backdrop-filter: var(--tt-backdrop-blur, b
   display: flex; flex-direction: column; gap: 14px; padding: 8px 20px 4px;
 }
 .fs-win .fs-win-text { margin: 0; text-align: start; }
-.fs-win .fs-win-sub { color: var(--fs-dim); }
 .fs-win-act { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 14px 20px 0; }
 .fs-win-act > button { margin: 0; }
 /* A button keeps its words: the question beside it gives way and wraps

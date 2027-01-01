@@ -86,7 +86,7 @@ console.log('\nThe Info tab runs Version, Components, Help, About');
 console.log('\nEvery version reads as text and opens its newest release');
 {
   const pins = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'glimstone.json'), 'utf8')).targets.map((t) => t.version);
-  ok('GlimStone is 5.3.5, and both pins name it', /var GLS_VER = "5\.3\.5";/.test(info) && pins.join() === '5.3.5,5.3.5', pins.join());
+  ok('GlimStone is 5.5.1, and both pins name it', /var GLS_VER = "5\.5\.1";/.test(info) && pins.join() === '5.5.1,5.5.1', pins.join());
   const { version, newer } = load(en);
   const v = version('v3.0.3', 'https://r.example');
   ok('a release is a link that shows the number alone', v.tagName === 'A' && v.textContent === '3.0.3');
@@ -234,7 +234,7 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('ParleyPort\'s helpers first, GlimStone last', rows.map((r) => r.find('fs-ver-part').textContent).join() === 'ParleyPort,GlimStone');
     const num = (r) => r.find('fs-ver');
     ok('the helpers show the version the plugin brings, 1.6.0, opening ParleyPort\'s newest release', num(rows[0]).textContent === '1.6.0' && num(rows[0]).href === 'https://github.com/junkerderprovinz/parleyport/releases/latest');
-    ok('GlimStone shows 5.3.5 and opens its newest release', num(rows[1]).textContent === '5.3.5' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
+    ok('GlimStone shows 5.5.1 and opens its newest release', num(rows[1]).textContent === '5.5.1' && num(rows[1]).href === 'https://github.com/junkerderprovinz/glimstone/releases/latest');
     ok('a row ends in its number alone, with no licence', rows.every((r) => r.find('fs-ver-end').kids.length === 1 && r.find('fs-ver-end').kids[0].cls.has('fs-ver')));
     ok('what each is stands in its (i), never under its name', rows[0].find('fs-info').getAttribute('data-tip') === en.comp_helpers && rows[1].find('fs-info').getAttribute('data-tip') === 'The design system the screens are built from.');
     const deInto = new N('div'); load(de).componentsCard(deInto);
@@ -260,7 +260,9 @@ console.log('\nEvery version reads as text and opens its newest release');
     ok('what each is stands in its (i), from FireSquire\'s own strings', age.find('fs-info').getAttribute('data-tip') === en.comp_age && ygg.find('fs-info').getAttribute('data-tip') === en.comp_yggdrasil);
     const deRows = rowsOf(load(de, { components: helperComponents }));
     ok('in German too', deRows[0].find('fs-info').getAttribute('data-tip') === de.comp_age && deRows[1].find('fs-info').getAttribute('data-tip') === de.comp_yggdrasil && de.comp_age !== en.comp_age);
-    ok('age seals the calls, since FireSquire keeps no logins of its own, and Yggdrasil links on any relay', en.comp_age === 'Seals calls for the device they are meant for, with post-quantum keys.' && en.comp_yggdrasil === 'Connects devices directly where the network allows, through the project relay or your own.');
+    ok('age seals the calls, since FireSquire keeps no logins of its own, and Yggdrasil links on any relay', en.comp_age === 'The encryption that seals calls for the device they are meant for, with post-quantum keys.' &&
+      en.comp_yggdrasil === 'The mesh that links devices directly wherever the network allows, through the project relay or your own.');
+    ok('every hint names the thing first', ['comp_age', 'comp_yggdrasil', 'comp_helpers', 'comp_design'].every((k) => /^The /.test(en[k])), ['comp_age', 'comp_yggdrasil'].map((k) => en[k]).join(' | '));
     const other = '[{"name":"other","version":"v1.0.0","repoUrl":"https://example.org","license":"MIT","licenseUrl":"https://example.org/L"}]';
     ok('a program the plugin has no words for stays out', rowsOf(load(en, { components: other })).map(name).join() === 'ParleyPort,GlimStone');
     const odd = '[{"name":"age","version":"v1.4.0","repoUrl":"javascript:alert(1)","license":"BSD-3-Clause","licenseUrl":"javascript:alert(2)"}]';
