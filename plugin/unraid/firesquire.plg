@@ -3,7 +3,7 @@
 <!ENTITY name      "firesquire">
 <!ENTITY pkg       "firesquire">
 <!ENTITY author    "Junker der Provinz">
-<!ENTITY version   "1.6.8">
+<!ENTITY version   "1.6.9">
 <!ENTITY launch    "Main">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/firesquire/main/plugin/unraid">
 <!ENTITY pluginURL "&gitURL;/firesquire.plg">
@@ -32,6 +32,16 @@
 </ICON>
 
   <CHANGES>
+## 1.6.9
+✨ **Added**
+- **Settings worth a look names containers that may do much more than a container usually can.** That means privileged containers, containers with access to Docker itself, containers that see every process on the server and containers with extra rights that reach into the host, such as SYS_ADMIN. Many apps need these rights, so each line has a button that hides it, and the line comes back once the container's rights change. No light changes and no notification goes out. Thanks to [@Revan335](https://github.com/Revan335) for pointing at [unraid-cve-lens](https://github.com/luuvasara/unraid-cve-lens) in [shiplog#185](https://github.com/junkerderprovinz/shiplog/issues/185), where the idea comes from.
+
+🎨 **Design**
+- **Built on GlimStone 5.5.1.** The coffee, PayPal and crypto windows go straight from their band to the giving, since the ask already stands on the About card. On the Components card, every (i) names the part first.
+
+🌐 **Translations**
+- **The new texts are in all 26 languages.**
+
 ## 1.6.8
 ✨ **Added**
 - **A container on a Docker network that is gone is a finding.** Docker refuses to start such a container, so it would stay down after the reboot. The same goes for a container that borrows the network of another one that is missing or does not start at boot.
