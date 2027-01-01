@@ -413,6 +413,17 @@
     "one": "En mal har en innstilling Docker avviser når containeren settes opp igjen (en port som ikke er et tall, en sti som ikke er absolutt eller et nettverk som ikke finnes lenger): {0}.",
     "other": "Maler har innstillinger Docker avviser når containerne settes opp igjen (en port som ikke er et tall, en sti som ikke er absolutt eller et nettverk som ikke finnes lenger): {0}."
   },
+  "cfg_risky": "{0} kan gjøre mye mer enn en container vanligvis kan: {1}. Mange apper trenger det, så skjul linjen hvis du stoler på den.",
+  "risk_privileged": "den kjører privilegert",
+  "risk_docker": "den kan styre Docker og dermed alle andre containere",
+  "risk_pid": "den ser alle prosesser på serveren",
+  "risk_caps": "den har de ekstra rettighetene {0}",
+  "cfg_hide": "Skjul",
+  "cfg_hidden": {
+    "one": "{0} linje er skjult.",
+    "other": "{0} linjer er skjult."
+  },
+  "cfg_unhide": "Vis igjen",
   "cfg_ok": "Ingenting i innstillingene FireSquire ser på trenger en endring.",
   "p_impact": "Kartlegger hva som kjører fra hver pool…",
   "imp_title": "Hvis lagring faller bort",

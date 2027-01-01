@@ -100,6 +100,35 @@ for (const n of ['my-Plex-old.xml', 'my-Sonarr.xml', 'my-Radarr.xml', 'my-Lidarr
 r = config(`${tplEnv}\nconfig_templates`);
 ok('sound templates say nothing', r.length === 0, JSON.stringify(r));
 
+console.log('\nContainers with rights beyond the usual');
+const riskEnv = `docker() { case "$1" in
+  info) return 0 ;;
+  ps) printf 'a1\\nb2\\nc3\\nd4\\ne5\\nf6\\ng7\\nh8\\n' ;;
+  inspect) printf '%s\\n' \\
+    '/TrialYard|true|||/mnt/user/appdata/trialyard,' \\
+    '/homarr|false|||/mnt/user/appdata/homarr,/var/run/docker.sock,' \\
+    '/GitHub-Runner|false|||/var/run,/mnt/user/appdata/runner,' \\
+    '/CannonCommander|false||NET_ADMIN,SYS_ADMIN,|/mnt/user/appdata/cc,' \\
+    '/Glances|false|host|||' \\
+    '/BombVault-Test-DinD|true||CAP_SYS_PTRACE,|/run/docker.sock,' \\
+    '/Gluetun|false||NET_ADMIN,|/mnt/user/appdata/gluetun,' \\
+    '/Plex|false|||/mnt/user/media,/mnt/user/appdata/plex,' ;;
+esac; }`;
+r = config(`${riskEnv}\nconfig_risky`);
+f = keyed(r, 'cfg_risky');
+const byName = Object.fromEntries(f.map((x) => [x.args[0], x.args[1]]));
+ok('a privileged container is named', byName.TrialYard === 'privileged', JSON.stringify(r));
+ok('the Docker socket mounted counts as access to Docker', byName.homarr === 'docker', JSON.stringify(r));
+ok('/var/run mounted counts as access to Docker', byName['GitHub-Runner'] === 'docker', JSON.stringify(r));
+ok('of the extra rights only the ones that reach into the host are named', byName.CannonCommander === 'caps:SYS_ADMIN', JSON.stringify(r));
+ok('sharing the host\'s processes is named', byName.Glances === 'pid', JSON.stringify(r));
+ok('every reason of one container stands in one line', byName['BombVault-Test-DinD'] === 'privileged,docker,caps:SYS_PTRACE', JSON.stringify(r));
+ok('a container with the usual rights says nothing', !('Gluetun' in byName) && !('Plex' in byName), JSON.stringify(r));
+ok('each container gets a line of its own in the settings advice, never a light',
+  f.length === 6 && f.every((x) => x.tier === 'config' && x.status === 'warn' && x.id === 'risky'), JSON.stringify(r));
+r = config('docker() { return 1; }\nconfig_risky');
+ok('without Docker nothing is said', r.length === 0, JSON.stringify(r));
+
 console.log('\nAll in order');
 fs.writeFileSync(path.join(tmp, 'shares-ok.ini'), '["isos"]\nname="isos"\nuseCache="only"\ncachePool="cache"\nexclusive="yes"\n');
 r = config(`FS_SHARES_INI="${T}/shares-ok.ini"; FS_PLUGINS_NEW="${T}/none"; rm -f "${T}/plugins/old.plg"\nconfig_shares; config_plugins; config_done`);
@@ -108,8 +137,8 @@ fs.rmSync(tmp, { recursive: true, force: true });
 
 console.log('\nThe engine and the texts');
 const engine = read('firesquire-check.sh');
-ok('the engine runs the configuration checks', /\. "\$HERE\/firesquire-config\.sh"/.test(engine) && ['config_shares', 'config_plugins', 'config_templates', 'config_done'].every((c) => new RegExp('^' + c + '$', 'm').test(engine)));
-const missing = ['cfg_cache_only_array', 'cfg_on_array', 'cfg_pool_missing', 'cfg_plugin_update', 'cfg_plugin_unfit', 'cfg_tpl_broken', 'cfg_tpl_dupe', 'cfg_tpl_values', 'cfg_ok'].filter((k) => !(k in en));
+ok('the engine runs the configuration checks', /\. "\$HERE\/firesquire-config\.sh"/.test(engine) && ['config_shares', 'config_plugins', 'config_templates', 'config_risky', 'config_done'].every((c) => new RegExp('^' + c + '$', 'm').test(engine)));
+const missing = ['cfg_cache_only_array', 'cfg_on_array', 'cfg_pool_missing', 'cfg_plugin_update', 'cfg_plugin_unfit', 'cfg_tpl_broken', 'cfg_tpl_dupe', 'cfg_tpl_values', 'cfg_risky', 'risk_privileged', 'risk_docker', 'risk_pid', 'risk_caps', 'cfg_hide', 'cfg_hidden', 'cfg_unhide', 'cfg_ok'].filter((k) => !(k in en));
 ok('every text is in en.json', missing.length === 0, missing.join(', '));
 ok('ShellCheck covers the new file', /firesquire-config\.sh/.test(fs.readFileSync(path.join(__dirname, '..', '..', '.github', 'workflows', 'lint.yml'), 'utf8')));
 

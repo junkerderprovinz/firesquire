@@ -348,6 +348,16 @@
   "cfg_tpl_values": {
     "other": "Có template chứa thiết lập mà Docker từ chối khi dựng lại container (cổng không phải là số, đường dẫn không tuyệt đối hoặc mạng không còn tồn tại): {0}."
   },
+  "cfg_risky": "{0} được làm nhiều hơn hẳn so với một container thông thường: {1}. Nhiều ứng dụng cần quyền này, nên hãy ẩn dòng nếu bạn tin nó.",
+  "risk_privileged": "nó chạy ở chế độ đặc quyền",
+  "risk_docker": "nó có thể điều khiển Docker và qua đó mọi container khác",
+  "risk_pid": "nó thấy mọi tiến trình trên máy chủ",
+  "risk_caps": "nó có thêm các quyền {0}",
+  "cfg_hide": "Ẩn",
+  "cfg_hidden": {
+    "other": "Đã ẩn {0} dòng."
+  },
+  "cfg_unhide": "Hiện lại",
   "cfg_ok": "Không có cài đặt nào FireSquire xem xét cần thay đổi.",
   "p_impact": "Đang xem những gì chạy từ mỗi pool…",
   "imp_title": "Nếu bộ lưu trữ biến mất",

@@ -419,6 +419,17 @@
     "one": "Een template bevat een instelling die Docker weigert als de container opnieuw wordt opgezet (een poort die geen getal is, een pad dat niet absoluut is of een netwerk dat niet meer bestaat): {0}.",
     "other": "Templates bevatten instellingen die Docker weigert als de containers opnieuw worden opgezet (een poort die geen getal is, een pad dat niet absoluut is of een netwerk dat niet meer bestaat): {0}."
   },
+  "cfg_risky": "{0} mag veel meer dan een container normaal kan: {1}. Veel apps hebben dat nodig, dus verberg de regel als je deze vertrouwt.",
+  "risk_privileged": "hij draait geprivilegieerd",
+  "risk_docker": "hij kan Docker aansturen en daarmee elke andere container",
+  "risk_pid": "hij ziet elk proces op de server",
+  "risk_caps": "hij heeft de extra rechten {0}",
+  "cfg_hide": "Verbergen",
+  "cfg_hidden": {
+    "one": "{0} regel is verborgen.",
+    "other": "{0} regels zijn verborgen."
+  },
+  "cfg_unhide": "Weer tonen",
   "cfg_ok": "Niets in de instellingen waar FireSquire naar kijkt hoeft te veranderen.",
   "p_impact": "In kaart brengen wat op elke pool draait…",
   "imp_title": "Als opslag wegvalt",

@@ -419,6 +419,17 @@
     "one": "A template holds a setting Docker refuses when the container is set up again (a port that isn’t a number, a path that isn’t absolute or a network that is gone): {0}.",
     "other": "Templates hold settings Docker refuses when the containers are set up again (a port that isn’t a number, a path that isn’t absolute or a network that is gone): {0}."
   },
+  "cfg_risky": "{0} may do much more than a container usually can: {1}. Many apps need that, so hide the line if you trust this one.",
+  "risk_privileged": "it runs privileged",
+  "risk_docker": "it can steer Docker and with it every other container",
+  "risk_pid": "it sees every process on the server",
+  "risk_caps": "it holds the extra rights {0}",
+  "cfg_hide": "Hide",
+  "cfg_hidden": {
+    "one": "{0} line is hidden.",
+    "other": "{0} lines are hidden."
+  },
+  "cfg_unhide": "Show again",
   "cfg_ok": "Nothing in the settings FireSquire looks at needs a change.",
   "p_impact": "Mapping what runs from each pool…",
   "imp_title": "If storage goes away",

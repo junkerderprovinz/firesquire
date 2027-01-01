@@ -165,6 +165,37 @@ config_templates() {
   return 0
 }
 
+# config_risky names each container that may do much more than a container
+# usually can: privileged, access to Docker itself, the host's processes or
+# extra rights that reach into the host. Many apps need this, so it is advice
+# the Health tab lets you hide line by line.
+config_risky() {
+  command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1 || return 0
+  local ids name priv pid caps mounts why cap risky
+  ids="$(docker ps -aq 2>/dev/null)"
+  [ -n "$ids" ] || return 0
+  # shellcheck disable=SC2086
+  while IFS='|' read -r name priv pid caps mounts; do
+    why=""
+    [ "$priv" = true ] && why="privileged"
+    case ",$mounts" in
+      *,/var/run,*|*,/run,*|*/docker.sock,*) why="${why:+$why,}docker" ;;
+    esac
+    [ "$pid" = host ] && why="${why:+$why,}pid"
+    risky=""
+    for cap in ${caps//,/ }; do
+      case "${cap#CAP_}" in
+        ALL|SYS_ADMIN|SYS_MODULE|SYS_PTRACE|SYS_RAWIO|DAC_READ_SEARCH) risky="${risky:+$risky+}${cap#CAP_}" ;;
+      esac
+    done
+    [ -n "$risky" ] && why="${why:+$why,}caps:$risky"
+    [ -n "$why" ] || continue
+    name="${name#/}"
+    config_warn risky warn cfg_risky "$name|$why" "$name may do much more than a container usually can ($why). Many apps need this, so hide the line if you trust this one."
+  done < <(docker inspect -f '{{.Name}}|{{.HostConfig.Privileged}}|{{.HostConfig.PidMode}}|{{range .HostConfig.CapAdd}}{{.}},{{end}}|{{range .Mounts}}{{.Source}},{{end}}' $ids 2>/dev/null)
+  return 0
+}
+
 config_done() {
   [ "$CONFIG_FOUND" -eq 0 ] && add config settings pass cfg_ok "" "Nothing in the settings FireSquire looks at needs a change."
   return 0

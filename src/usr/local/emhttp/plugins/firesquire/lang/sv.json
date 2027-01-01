@@ -413,6 +413,17 @@
     "one": "En mall har en inställning som Docker vägrar när containern sätts upp igen (en port som inte är ett tal, en sökväg som inte är absolut eller ett nätverk som inte längre finns): {0}.",
     "other": "Mallar har inställningar som Docker vägrar när containrarna sätts upp igen (en port som inte är ett tal, en sökväg som inte är absolut eller ett nätverk som inte längre finns): {0}."
   },
+  "cfg_risky": "{0} får göra mycket mer än en container brukar: {1}. Många appar behöver det, så dölj raden om du litar på den.",
+  "risk_privileged": "den körs privilegierad",
+  "risk_docker": "den kan styra Docker och därmed alla andra containrar",
+  "risk_pid": "den ser alla processer på servern",
+  "risk_caps": "den har de extra rättigheterna {0}",
+  "cfg_hide": "Dölj",
+  "cfg_hidden": {
+    "one": "{0} rad är dold.",
+    "other": "{0} rader är dolda."
+  },
+  "cfg_unhide": "Visa igen",
   "cfg_ok": "Inget i inställningarna som FireSquire tittar på behöver ändras.",
   "p_impact": "Kartlägger vad som körs från varje pool…",
   "imp_title": "Om lagring försvinner",

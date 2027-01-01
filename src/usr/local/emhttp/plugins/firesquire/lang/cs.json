@@ -452,6 +452,18 @@
     "few": "Šablony obsahují nastavení, která Docker při novém vytvoření kontejnerů odmítne (port, který není číslo, cesta, která není absolutní, nebo síť, která už neexistuje): {0}.",
     "other": "Šablony obsahují nastavení, která Docker při novém vytvoření kontejnerů odmítne (port, který není číslo, cesta, která není absolutní, nebo síť, která už neexistuje): {0}."
   },
+  "cfg_risky": "{0} smí mnohem víc, než kontejner obvykle může: {1}. Spousta aplikací to potřebuje, takže řádek skryj, pokud mu věříš.",
+  "risk_privileged": "běží v privilegovaném režimu",
+  "risk_docker": "může řídit Docker a s ním každý další kontejner",
+  "risk_pid": "vidí každý proces na serveru",
+  "risk_caps": "má navíc práva {0}",
+  "cfg_hide": "Skrýt",
+  "cfg_hidden": {
+    "one": "{0} řádek je skrytý.",
+    "few": "{0} řádky jsou skryté.",
+    "other": "{0} řádků je skrytých."
+  },
+  "cfg_unhide": "Znovu ukázat",
   "cfg_ok": "V nastaveních, na která FireSquire hledí, není potřeba nic měnit.",
   "p_impact": "Zjišťuji, co běží z jednotlivých poolů…",
   "imp_title": "Když úložiště vypadne",

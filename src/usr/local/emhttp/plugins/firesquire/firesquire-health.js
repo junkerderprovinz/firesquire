@@ -52,6 +52,36 @@
     li.textContent = UI.t(f.key, f.args) || f.message || "";
     return li;
   }
+  /* A container with rights beyond the usual: its reasons in words and a button
+   that hides the line, since many apps need those rights. The key holds the
+   rights too, so the line comes back when they change. */
+  function hideKey(f) { return f.key === "cfg_risky" ? "cfg_risky:" + f.args[0] + ":" + f.args[1] : null; }
+  function reasons(list) {
+    return String(list).split(",").map(function (r) {
+      return r.indexOf("caps:") === 0 ? t("risk_caps", [r.slice(5).split("+").join("/")]) : t("risk_" + r);
+    }).join(", ");
+  }
+  function advice(f, state) {
+    if (f.key !== "cfg_risky") return finding(f);
+    var li = el("li", "fs-finding fs-risky fs-light-" + (STATUS[f.status] || "grey"));
+    li.appendChild(el("span", "fs-risky-text", t("cfg_risky", [f.args[0], reasons(f.args[1])])));
+    var hide = UI.button("fs-hide", "EyeOff", t("cfg_hide"));
+    hide.addEventListener("click", function () { send({ do: "hide", key: hideKey(f) }, state); });
+    li.appendChild(hide);
+    return li;
+  }
+  function send(fields, state) {
+    var f = new FormData();
+    Object.keys(fields).forEach(function (k) { f.append(k, fields[k]); });
+    f.append("csrf_token", window.csrf_token || "");
+    fetch(URL, { method: "POST", body: f, credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (s) {
+        if (s && Array.isArray(s.hidden)) state.hidden = s.hidden;
+        draw(state);
+      });
+  }
+
   function days(history, area) {
     var strip = el("span", "fs-days");
     strip.setAttribute("role", "img");
@@ -141,13 +171,22 @@
     var cfg = card(t("h_config"), "fs-card-config");
     cfg.appendChild(el("p", "fs-prose", t("h_config_lead")));
     // A check that finds nothing to change leaves only its pass line, which the picture stands for.
-    var found = (last.config || []).filter(function (f) { return f.status !== "pass"; });
+    var hidden = state.hidden || [];
+    var all = (last.config || []).filter(function (f) { return f.status !== "pass"; });
+    var found = all.filter(function (f) { return hidden.indexOf(hideKey(f)) < 0; });
     if (found.length) {
-      var advice = el("ul", "fs-findings");
-      found.forEach(function (f) { advice.appendChild(finding(f)); });
-      cfg.appendChild(advice);
+      var lines = el("ul", "fs-findings");
+      found.forEach(function (f) { lines.appendChild(advice(f, state)); });
+      cfg.appendChild(lines);
     } else {
       cfg.appendChild(empty("config", t("cfg_ok")));
+    }
+    if (all.length > found.length) {
+      var note = el("p", "fs-prose fs-hidden", t("cfg_hidden", [String(all.length - found.length)]) + " ");
+      var back = UI.button("fs-unhide", "Eye", t("cfg_unhide"));
+      back.addEventListener("click", function () { send({ do: "show" }, state); });
+      note.appendChild(back);
+      cfg.appendChild(note);
     }
     root.appendChild(cfg);
   }

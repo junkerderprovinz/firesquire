@@ -30,6 +30,26 @@ const FS_PASSING = array('array_op_running', 'mover_running', 'vms_running', 'fo
  * look on the Health tab, though it is only a note before a reboot. */
 const FS_HEALTH_STATUS = array('fortress_unanswered' => 'warn', 'fortress_skip' => 'warn');
 
+/* The container lines of the settings advice hidden on the Health tab, one key
+ * a line. A key holds the container's name and its rights, so a line comes
+ * back once they change. */
+const FS_HIDDEN = '/boot/config/plugins/firesquire/hidden';
+
+function fs_hidden($file) {
+  return array_values(array_filter(array_map('trim', (array) @file($file))));
+}
+
+function fs_hide($file, $key) {
+  if (!preg_match('/^cfg_risky:[A-Za-z0-9][A-Za-z0-9_.-]{0,127}:[A-Za-z_:,+]{1,200}$/D', $key)) return false;
+  $keys = fs_hidden($file);
+  if (!in_array($key, $keys, true)) $keys[] = $key;
+  return file_put_contents($file, implode("\n", $keys) . "\n") !== false;
+}
+
+function fs_unhide($file) {
+  return !file_exists($file) || unlink($file);
+}
+
 const FS_RANK = array('grey' => 0, 'green' => 1, 'yellow' => 2, 'red' => 3);
 
 function fs_light_of($status) {

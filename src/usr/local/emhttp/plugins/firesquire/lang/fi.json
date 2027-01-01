@@ -416,6 +416,17 @@
     "one": "Mallissa on asetus, jonka Docker hylkää, kun kontti luodaan uudelleen (portti, joka ei ole numero, polku, joka ei ole absoluuttinen, tai verkko, jota ei enää ole): {0}.",
     "other": "Malleissa on asetuksia, jotka Docker hylkää, kun kontit luodaan uudelleen (portti, joka ei ole numero, polku, joka ei ole absoluuttinen, tai verkko, jota ei enää ole): {0}."
   },
+  "cfg_risky": "{0} saa tehdä paljon enemmän kuin kontti yleensä: {1}. Monet sovellukset tarvitsevat tätä, joten piilota rivi, jos luotat siihen.",
+  "risk_privileged": "se ajetaan etuoikeutettuna",
+  "risk_docker": "se voi ohjata Dockeria ja sen kautta kaikkia muita kontteja",
+  "risk_pid": "se näkee palvelimen kaikki prosessit",
+  "risk_caps": "sillä on lisäoikeudet {0}",
+  "cfg_hide": "Piilota",
+  "cfg_hidden": {
+    "one": "{0} rivi on piilotettu.",
+    "other": "{0} riviä on piilotettu."
+  },
+  "cfg_unhide": "Näytä taas",
   "cfg_ok": "Mikään FireSquiren tarkistamista asetuksista ei kaipaa muutosta.",
   "p_impact": "Selvitetään, mitä kustakin poolista ajetaan…",
   "imp_title": "Jos tallennustila katoaa",

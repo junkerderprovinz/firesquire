@@ -551,6 +551,7 @@ health_hint
 config_shares
 config_plugins
 config_templates
+config_risky
 config_done
 fspush 96 p_impact
 impact_map

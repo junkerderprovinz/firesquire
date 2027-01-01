@@ -485,6 +485,19 @@
     "many": "Szablony zawierają ustawienia, które Docker odrzuca przy ponownym tworzeniu kontenerów (port, który nie jest liczbą, ścieżka, która nie jest bezwzględna, lub sieć, której już nie ma): {0}.",
     "other": "Szablony zawierają ustawienia, które Docker odrzuca przy ponownym tworzeniu kontenerów (port, który nie jest liczbą, ścieżka, która nie jest bezwzględna, lub sieć, której już nie ma): {0}."
   },
+  "cfg_risky": "{0} może dużo więcej, niż zwykle może kontener: {1}. Wiele aplikacji tego potrzebuje, więc ukryj wiersz, jeśli mu ufasz.",
+  "risk_privileged": "działa w trybie uprzywilejowanym",
+  "risk_docker": "może sterować Dockerem, a przez to każdym innym kontenerem",
+  "risk_pid": "widzi każdy proces na serwerze",
+  "risk_caps": "ma dodatkowe uprawnienia {0}",
+  "cfg_hide": "Ukryj",
+  "cfg_hidden": {
+    "one": "{0} wiersz jest ukryty.",
+    "few": "{0} wiersze są ukryte.",
+    "many": "{0} wierszy jest ukrytych.",
+    "other": "{0} wiersza jest ukryte."
+  },
+  "cfg_unhide": "Pokaż ponownie",
   "cfg_ok": "Nic w ustawieniach, które sprawdza FireSquire, nie wymaga zmiany.",
   "p_impact": "Ustalanie, co działa z każdej puli…",
   "imp_title": "Gdy zniknie pamięć masowa",

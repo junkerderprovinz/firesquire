@@ -416,6 +416,17 @@
     "one": "Eine Vorlage enthält eine Einstellung, die Docker beim neuen Aufsetzen des Containers ablehnt (ein Port, der keine Zahl ist, ein Pfad, der nicht absolut ist, oder ein Netz, das es nicht mehr gibt): {0}.",
     "other": "Vorlagen enthalten Einstellungen, die Docker beim neuen Aufsetzen der Container ablehnt (ein Port, der keine Zahl ist, ein Pfad, der nicht absolut ist, oder ein Netz, das es nicht mehr gibt): {0}."
   },
+  "cfg_risky": "{0} darf viel mehr als ein Container sonst: {1}. Viele Apps brauchen das, also blende die Zeile aus, wenn du diesem vertraust.",
+  "risk_privileged": "er läuft privilegiert",
+  "risk_docker": "er kann Docker steuern und damit jeden anderen Container",
+  "risk_pid": "er sieht jeden Prozess auf dem Server",
+  "risk_caps": "er hat die Zusatzrechte {0}",
+  "cfg_hide": "Ausblenden",
+  "cfg_hidden": {
+    "one": "{0} Zeile ist ausgeblendet.",
+    "other": "{0} Zeilen sind ausgeblendet."
+  },
+  "cfg_unhide": "Wieder zeigen",
   "cfg_ok": "In den Einstellungen, die FireSquire ansieht, muss nichts geändert werden.",
   "p_impact": "Prüfe, was an jedem Pool hängt…",
   "imp_title": "Wenn Speicher wegfällt",

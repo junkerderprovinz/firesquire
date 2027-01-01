@@ -452,6 +452,18 @@
     "few": "Unele șabloane conțin setări pe care Docker le refuză când containerele sunt recreate (un port care nu este număr, o cale care nu este absolută sau o rețea care nu mai există): {0}.",
     "other": "Unele șabloane conțin setări pe care Docker le refuză când containerele sunt recreate (un port care nu este număr, o cale care nu este absolută sau o rețea care nu mai există): {0}."
   },
+  "cfg_risky": "{0} poate face mult mai mult decât un container de obicei: {1}. Multe aplicații au nevoie de asta, așa că ascunde rândul dacă ai încredere în el.",
+  "risk_privileged": "rulează privilegiat",
+  "risk_docker": "poate controla Docker și prin el orice alt container",
+  "risk_pid": "vede fiecare proces de pe server",
+  "risk_caps": "are drepturile suplimentare {0}",
+  "cfg_hide": "Ascunde",
+  "cfg_hidden": {
+    "one": "{0} rând este ascuns.",
+    "few": "{0} rânduri sunt ascunse.",
+    "other": "{0} de rânduri sunt ascunse."
+  },
+  "cfg_unhide": "Arată din nou",
   "cfg_ok": "Nimic din setările la care se uită FireSquire nu trebuie schimbat.",
   "p_impact": "Se cartografiază ce rulează de pe fiecare pool…",
   "imp_title": "Dacă dispare o stocare",

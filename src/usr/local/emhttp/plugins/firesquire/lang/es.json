@@ -419,6 +419,17 @@
     "one": "Una plantilla tiene un ajuste que Docker rechaza al volver a crear el contenedor (un puerto que no es un número, una ruta que no es absoluta o una red que ya no existe): {0}.",
     "other": "Hay plantillas con ajustes que Docker rechaza al volver a crear los contenedores (un puerto que no es un número, una ruta que no es absoluta o una red que ya no existe): {0}."
   },
+  "cfg_risky": "{0} puede hacer mucho más de lo que suele poder un contenedor: {1}. Muchas apps lo necesitan, así que oculta la línea si confías en él.",
+  "risk_privileged": "se ejecuta en modo privilegiado",
+  "risk_docker": "puede manejar Docker y con él todos los demás contenedores",
+  "risk_pid": "ve todos los procesos del servidor",
+  "risk_caps": "tiene los derechos extra {0}",
+  "cfg_hide": "Ocultar",
+  "cfg_hidden": {
+    "one": "{0} línea oculta.",
+    "other": "{0} líneas ocultas."
+  },
+  "cfg_unhide": "Mostrar de nuevo",
   "cfg_ok": "Nada en los ajustes que mira FireSquire necesita un cambio.",
   "p_impact": "Viendo qué funciona desde cada pool…",
   "imp_title": "Si falta un almacenamiento",

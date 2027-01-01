@@ -346,6 +346,10 @@ html.tt-popups-on #fs-info .fs-key .fs-btn-g svg { width: 1rem; height: 1rem; }
 [dir="rtl"] #fs-info .fs-finding { padding: 3px 16px 3px 0; }
 #fs-info .fs-finding::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--fs-l); }
 #fs-info .fs-card-config .fs-findings { padding-inline-start: 0; }
+#fs-info .fs-risky { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; min-height: 44px; }
+#fs-info .fs-risky::before { top: calc(50% - 3.5px); }
+#fs-info .fs-risky-text { flex: 1 1 320px; min-width: 0; }
+#fs-info .fs-hidden { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0; color: var(--fs-dim); }
 /* Under TowerTorch an area is a list row: no line between the rows, a light
    under the pointer, and its state a mark in the state's colour beside
    neutral words. */

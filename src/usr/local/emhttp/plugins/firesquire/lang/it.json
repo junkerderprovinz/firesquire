@@ -410,6 +410,17 @@
     "one": "Un modello contiene un’impostazione che Docker rifiuta quando il container viene ricreato (una porta che non è un numero, un percorso che non è assoluto o una rete che non esiste più): {0}.",
     "other": "Alcuni modelli contengono impostazioni che Docker rifiuta quando i container vengono ricreati (una porta che non è un numero, un percorso che non è assoluto o una rete che non esiste più): {0}."
   },
+  "cfg_risky": "{0} può fare molto più di quanto possa di solito un container: {1}. Molte app ne hanno bisogno, quindi nascondi la riga se ti fidi.",
+  "risk_privileged": "gira in modalità privilegiata",
+  "risk_docker": "può comandare Docker e con esso ogni altro container",
+  "risk_pid": "vede tutti i processi del server",
+  "risk_caps": "ha i diritti extra {0}",
+  "cfg_hide": "Nascondi",
+  "cfg_hidden": {
+    "one": "{0} riga nascosta.",
+    "other": "{0} righe nascoste."
+  },
+  "cfg_unhide": "Mostra di nuovo",
   "cfg_ok": "Nelle impostazioni che FireSquire controlla non c’è niente da cambiare.",
   "p_impact": "Rilevo cosa gira su ogni pool…",
   "imp_title": "Se viene a mancare uno storage",

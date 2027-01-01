@@ -377,6 +377,17 @@
     "one": "Egy sablonban olyan beállítás van, amelyet a Docker elutasít, amikor a konténert újra létrehozza (egy port, amely nem szám, egy útvonal, amely nem abszolút, vagy egy hálózat, amely már nem létezik): {0}.",
     "other": "Sablonokban olyan beállítások vannak, amelyeket a Docker elutasít, amikor a konténereket újra létrehozza (egy port, amely nem szám, egy útvonal, amely nem abszolút, vagy egy hálózat, amely már nem létezik): {0}."
   },
+  "cfg_risky": "{0} sokkal többet tehet, mint egy konténer általában: {1}. Sok alkalmazásnak ez kell, ezért rejtsd el a sort, ha megbízol benne.",
+  "risk_privileged": "privilegizált módban fut",
+  "risk_docker": "irányíthatja a Dockert, és vele minden más konténert",
+  "risk_pid": "látja a szerver összes folyamatát",
+  "risk_caps": "megvannak a(z) {0} extra jogai",
+  "cfg_hide": "Elrejtés",
+  "cfg_hidden": {
+    "one": "{0} sor elrejtve.",
+    "other": "{0} sor elrejtve."
+  },
+  "cfg_unhide": "Újra mutasd",
   "cfg_ok": "A FireSquire által nézett beállítások közül egyiken sem kell változtatni.",
   "p_impact": "Felmérés, mi fut az egyes poolokról…",
   "imp_title": "Ha kiesik egy tároló",

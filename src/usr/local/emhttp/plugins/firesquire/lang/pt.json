@@ -419,6 +419,17 @@
     "one": "Um modelo tem uma definição que o Docker recusa quando o contentor volta a ser criado (uma porta que não é um número, um caminho que não é absoluto ou uma rede que já não existe): {0}.",
     "other": "Há modelos com definições que o Docker recusa quando os contentores voltam a ser criados (uma porta que não é um número, um caminho que não é absoluto ou uma rede que já não existe): {0}."
   },
+  "cfg_risky": "{0} pode fazer muito mais do que um contentor costuma poder: {1}. Muitas apps precisam disso, por isso esconde a linha se confias nele.",
+  "risk_privileged": "corre em modo privilegiado",
+  "risk_docker": "pode controlar o Docker e com ele todos os outros contentores",
+  "risk_pid": "vê todos os processos do servidor",
+  "risk_caps": "tem os direitos extra {0}",
+  "cfg_hide": "Esconder",
+  "cfg_hidden": {
+    "one": "{0} linha escondida.",
+    "other": "{0} linhas escondidas."
+  },
+  "cfg_unhide": "Mostrar outra vez",
   "cfg_ok": "Nada nas definições que o FireSquire analisa precisa de mudança.",
   "p_impact": "A ver o que corre em cada pool…",
   "imp_title": "Se um armazenamento falhar",

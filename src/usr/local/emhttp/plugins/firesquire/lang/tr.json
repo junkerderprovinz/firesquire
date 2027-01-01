@@ -377,6 +377,17 @@
     "one": "Bir şablon, konteyner yeniden kurulurken Docker’ın reddettiği bir ayar içeriyor (sayı olmayan bir port, mutlak olmayan bir yol ya da artık var olmayan bir ağ): {0}.",
     "other": "Şablonlar, konteynerler yeniden kurulurken Docker’ın reddettiği ayarlar içeriyor (sayı olmayan bir port, mutlak olmayan bir yol ya da artık var olmayan bir ağ): {0}."
   },
+  "cfg_risky": "{0} bir konteynerin normalde yapabileceğinden çok daha fazlasını yapabilir: {1}. Birçok uygulama buna ihtiyaç duyar, bu yüzden güveniyorsan satırı gizle.",
+  "risk_privileged": "ayrıcalıklı çalışıyor",
+  "risk_docker": "Docker’ı ve onunla diğer tüm konteynerleri yönetebilir",
+  "risk_pid": "sunucudaki her işlemi görüyor",
+  "risk_caps": "{0} ek haklarına sahip",
+  "cfg_hide": "Gizle",
+  "cfg_hidden": {
+    "one": "{0} satır gizli.",
+    "other": "{0} satır gizli."
+  },
+  "cfg_unhide": "Yeniden göster",
   "cfg_ok": "FireSquire'ın baktığı ayarlarda değişmesi gereken bir şey yok.",
   "p_impact": "Her havuzda neyin çalıştığı çıkarılıyor…",
   "imp_title": "Bir depolama ortadan kalkarsa",

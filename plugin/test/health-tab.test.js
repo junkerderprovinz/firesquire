@@ -37,20 +37,21 @@ const state = {
 function tab(answers) {
   const root = new El('div');
   root.id = 'fs-health';
-  const asked = [];
+  const asked = [], sent = [];
   const el = (tag, cls, text) => { const e = new El(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const UI = { el, t: (k, a) => (en[k] == null ? null : fill(typeof en[k] === 'object' ? en[k].other : en[k], a)), hue() {},
     button: (cls, glyph, label) => { const b = el('button', cls); b.glyph = glyph; b.appendChild(el('span', 'fs-btn-l', label)); return b; } };
   let pending = null;
   const ctx = {
-    window: { fireSquireUI: UI },
+    window: { fireSquireUI: UI, csrf_token: 'tok' },
+    FormData: class { constructor() { this.d = {}; } append(k, v) { this.d[k] = v; } },
     document: { getElementById: (id) => (id === 'fs-health' ? root : null), dispatchEvent() {} }, CustomEvent: class { constructor(t) { this.type = t; } },
-    fetch: (url) => { asked.push(url); const a = answers.shift(); return new Promise((res) => { pending = () => res({ json: () => Promise.resolve(a) }); }); },
+    fetch: (url, opts) => { asked.push(url); sent.push({ url, opts: opts || {} }); const a = answers.shift(); return new Promise((res) => { pending = () => res({ json: () => Promise.resolve(a) }); }); },
     Object, Array, String, Promise,
   };
   vm.runInNewContext(read('firesquire-health.js'), ctx);
   const answer = async () => { pending(); for (let i = 0; i < 5; i++) await Promise.resolve(); };
-  return { root, asked, answer };
+  return { root, asked, sent, answer };
 }
 
 (async () => {
@@ -91,6 +92,41 @@ function tab(answers) {
   ok('an answer that is no state says the check could not run', p.root.textContent.includes(en.h_failed));
   ok('and shows no picture, since its line is the only explanation', p.root.find('glim-empty').length === 0);
 
+  console.log('\nHiding a container line');
+  const risky = (name, why) => ({ tier: 'config', status: 'warn', id: 'risky', key: 'cfg_risky', args: [name, why] });
+  const rights = { ...state, hidden: ['cfg_risky:homarr:docker', 'cfg_risky:TrialYard:docker'],
+    last: { ...state.last, config: [state.last.config[0], risky('TrialYard', 'privileged'), risky('homarr', 'docker'), risky('Dind', 'privileged,docker,pid,caps:SYS_ADMIN+SYS_PTRACE')] } };
+  p = tab([rights, { hidden: ['cfg_risky:homarr:docker', 'cfg_risky:TrialYard:privileged'] }, { hidden: [] }]);
+  await p.answer();
+  let advice = p.root.find('fs-card-config')[0], lines = advice.find('fs-finding');
+  ok('a hidden line stays away, and one whose rights changed since comes back', lines.length === 3 && !advice.textContent.includes('homarr') &&
+    advice.textContent.includes('TrialYard'), advice.textContent);
+  ok('every reason is said in words', lines[2].find('fs-risky-text')[0].textContent ===
+    fill(en.cfg_risky, ['Dind', [en.risk_privileged, en.risk_docker, en.risk_pid, fill(en.risk_caps, ['SYS_ADMIN/SYS_PTRACE'])].join(', ')]), lines[2].textContent);
+  ok('each container line carries a button that hides it, the other advice none', lines[0].find('fs-hide').length === 0 &&
+    lines.slice(1).every((l) => l.find('fs-hide').length === 1 && l.find('fs-hide')[0].glyph === 'EyeOff' && l.find('fs-hide')[0].textContent === en.cfg_hide));
+  let note = advice.find('fs-hidden')[0];
+  ok('the card counts the hidden lines and offers them back', note && note.textContent.startsWith(fill(en.cfg_hidden.other, ['1'])) &&
+    note.find('fs-unhide')[0].glyph === 'Eye' && note.find('fs-unhide')[0].textContent === en.cfg_unhide, note && note.textContent);
+  lines[1].find('fs-hide')[0].fire('click');
+  let post = p.sent[p.sent.length - 1];
+  ok('hiding sends the line\'s key with the form token', /FireSquireHealth\.php$/.test(post.url) && post.opts.method === 'POST' &&
+    post.opts.body.d.do === 'hide' && post.opts.body.d.key === 'cfg_risky:TrialYard:privileged' && post.opts.body.d.csrf_token === 'tok', JSON.stringify(post.opts.body));
+  await p.answer();
+  advice = p.root.find('fs-card-config')[0];
+  ok('the line goes at once and the count follows', !advice.textContent.includes('TrialYard') && advice.find('fs-finding').length === 2 &&
+    advice.find('fs-hidden')[0].textContent.startsWith(fill(en.cfg_hidden.other, ['2'])), advice.textContent);
+  advice.find('fs-unhide')[0].fire('click');
+  post = p.sent[p.sent.length - 1];
+  ok('showing them again asks for every line back', post.opts.method === 'POST' && post.opts.body.d.do === 'show' && post.opts.body.d.csrf_token === 'tok');
+  await p.answer();
+  advice = p.root.find('fs-card-config')[0];
+  ok('and every line is back, without the count', advice.find('fs-finding').length === 4 && advice.find('fs-hidden').length === 0);
+  p = tab([{ ...rights, hidden: ['cfg_risky:TrialYard:privileged'], last: { ...rights.last, config: [risky('TrialYard', 'privileged')] } }]);
+  await p.answer();
+  advice = p.root.find('fs-card-config')[0];
+  ok('with every line hidden the card shows its picture and still the way back', advice.find('glim-empty').length === 1 && advice.find('fs-unhide').length === 1);
+
   console.log('\nThe empty cards');
   p = tab([{ last: null, history: state.history }]);
   await p.answer();
@@ -124,7 +160,8 @@ function tab(answers) {
     has('.fs-light-red', /var\(--fs-nogo\)/) && has('.fs-light-grey', /var\(--fs-neutral\)/));
   ok('the two cards keep the space between cards of every tab', has('#fs-info #fs-health', /gap: 40px/) && has('#fs-info #fs-health', /flex-direction: column/));
   const missing = ['t_health', 'h_title', 'h_lead', 'h_checked', 'h_never', 'h_check', 'h_checking', 'h_failed', 'h_light_green', 'h_light_yellow',
-    'h_light_red', 'h_light_grey', 'h_days', 'h_day', 'h_config', 'h_config_lead'].filter((k) => !(k in en));
+    'h_light_red', 'h_light_grey', 'h_days', 'h_day', 'h_config', 'h_config_lead',
+    'cfg_risky', 'risk_privileged', 'risk_docker', 'risk_pid', 'risk_caps', 'cfg_hide', 'cfg_hidden', 'cfg_unhide'].filter((k) => !(k in en));
   ok('every text is in en.json', missing.length === 0, missing.join(', '));
   done();
 })();

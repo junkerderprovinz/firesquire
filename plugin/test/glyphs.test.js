@@ -6,7 +6,7 @@ const table = read('firesquire-glyphs.js');
 const have = new Set([...table.matchAll(/^\s+(\w+): \["/gm)].map((m) => m[1]));
 const sources = {
   'firesquire.js': read('firesquire.js'), 'firesquire-info.js': read('firesquire-info.js'),
-  'firesquire-notify.js': read('firesquire-notify.js'),
+  'firesquire-notify.js': read('firesquire-notify.js'), 'firesquire-health.js': read('firesquire-health.js'),
 };
 
 console.log('\nThe copy names its release');

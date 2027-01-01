@@ -419,6 +419,17 @@
     "one": "Un modèle contient un réglage que Docker refuse quand le conteneur est recréé (un port qui n’est pas un nombre, un chemin qui n’est pas absolu ou un réseau disparu) : {0}.",
     "other": "Des modèles contiennent des réglages que Docker refuse quand les conteneurs sont recréés (un port qui n’est pas un nombre, un chemin qui n’est pas absolu ou un réseau disparu) : {0}."
   },
+  "cfg_risky": "{0} peut faire bien plus qu’un conteneur d’habitude : {1}. Beaucoup d’apps en ont besoin, alors masque la ligne si tu lui fais confiance.",
+  "risk_privileged": "il tourne en mode privilégié",
+  "risk_docker": "il peut piloter Docker et donc tous les autres conteneurs",
+  "risk_pid": "il voit tous les processus du serveur",
+  "risk_caps": "il a les droits supplémentaires {0}",
+  "cfg_hide": "Masquer",
+  "cfg_hidden": {
+    "one": "{0} ligne masquée.",
+    "other": "{0} lignes masquées."
+  },
+  "cfg_unhide": "Réafficher",
   "cfg_ok": "Rien à changer dans les réglages que FireSquire examine.",
   "p_impact": "Recensement de ce qui tourne sur chaque pool…",
   "imp_title": "Si un stockage disparaît",

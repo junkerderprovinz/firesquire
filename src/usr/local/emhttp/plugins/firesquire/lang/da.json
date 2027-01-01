@@ -416,6 +416,17 @@
     "one": "En skabelon har en indstilling, som Docker afviser, når containeren sættes op igen (en port, der ikke er et tal, en sti, der ikke er absolut, eller et netværk, der ikke findes længere): {0}.",
     "other": "Skabeloner har indstillinger, som Docker afviser, når containerne sættes op igen (en port, der ikke er et tal, en sti, der ikke er absolut, eller et netværk, der ikke findes længere): {0}."
   },
+  "cfg_risky": "{0} må langt mere, end en container plejer: {1}. Mange apps har brug for det, så skjul linjen, hvis du stoler på den.",
+  "risk_privileged": "den kører privilegeret",
+  "risk_docker": "den kan styre Docker og dermed alle andre containere",
+  "risk_pid": "den ser alle processer på serveren",
+  "risk_caps": "den har de ekstra rettigheder {0}",
+  "cfg_hide": "Skjul",
+  "cfg_hidden": {
+    "one": "{0} linje er skjult.",
+    "other": "{0} linjer er skjult."
+  },
+  "cfg_unhide": "Vis igen",
   "cfg_ok": "Intet i de indstillinger, FireSquire kigger på, skal ændres.",
   "p_impact": "Kortlægger, hvad der kører fra hver pool…",
   "imp_title": "Hvis lager forsvinder",

@@ -348,6 +348,16 @@
   "cfg_tpl_values": {
     "other": "有模板包含 Docker 在重新创建容器时会拒绝的设置（端口不是数字、路径不是绝对路径或网络已不存在）：{0}。"
   },
+  "cfg_risky": "{0} 能做的远超一般容器：{1}。很多应用需要这些权限，如果你信任它，就隐藏这一行。",
+  "risk_privileged": "以特权模式运行",
+  "risk_docker": "可以控制 Docker，进而控制其他所有容器",
+  "risk_pid": "能看到服务器上的所有进程",
+  "risk_caps": "拥有额外权限 {0}",
+  "cfg_hide": "隐藏",
+  "cfg_hidden": {
+    "other": "已隐藏 {0} 行。"
+  },
+  "cfg_unhide": "重新显示",
   "cfg_ok": "FireSquire 检查的设置中没有需要更改的地方。",
   "p_impact": "正在梳理每个存储池上运行的内容…",
   "imp_title": "存储消失时",
